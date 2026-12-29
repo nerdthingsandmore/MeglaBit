@@ -7,6 +7,9 @@ lets you build the node and command-line wallet, send local test payments
 and check encrypted wallet recovery. It currently runs in **regtest mode**.
 Test coins have no monetary value.
 
+The local trial also checks that failed RPC cookie writes and publication errors
+stop startup. The ordinary payment trial verifies successful cookie authentication.
+
 ## Build and test
 
 Use **Ubuntu 24.04 x86-64** with a regular user account. Allow about 4 GiB of

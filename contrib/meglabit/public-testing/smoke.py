@@ -121,6 +121,56 @@ class Node:
             self.process=None
 
 
+
+def check_cookie_failures(binary, work):
+    require(Path('/dev/full').is_char_device(), 'Cookie I/O checks require Linux /dev/full')
+    work.mkdir(mode=0o700)
+    results={}
+    for name, message in (('write','Unable to write cookie authentication file'),
+                          ('publish','Unable to rename cookie authentication file')):
+        folder=work/name
+        folder.mkdir(mode=0o700)
+        (folder/'meglabit.conf').write_text('# Disposable startup error test.\n')
+        chain=folder/'regtest'
+        chain.mkdir(mode=0o700)
+        final=chain/'cookie-test'
+        temporary=chain/'cookie-test.tmp'
+        if name=='write':
+            temporary.symlink_to('/dev/full')
+        else:
+            final.mkdir(mode=0o700)
+            (final/'keep').write_text('keep')
+        port=free_ports(1)[0]
+        args=[str(binary),'-regtest','-daemon=0','-server=1','-disablewallet=1',
+              '-datadir='+str(folder),'-listen=0','-connect=0','-dnsseed=0',
+              '-listenonion=0','-discover=0','-rpcbind=127.0.0.1',
+              '-rpcport='+str(port),'-rpccookiefile=cookie-test','-printtoconsole=1']
+        output=folder/'process.log'
+        with output.open('wb') as log:
+            process=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=log,stderr=log)
+            try:
+                try:
+                    process.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    raise RuntimeError('Cookie '+name+' failure was not refused')
+                require(process.returncode!=0,'Node accepted cookie '+name+' failure')
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try: process.wait(timeout=20)
+                    except subprocess.TimeoutExpired:
+                        process.kill();process.wait(timeout=10)
+        require(message in output.read_text(errors='replace'),'Expected cookie '+name+' error missing')
+        if name=='write':
+            require(not final.exists() and not final.is_symlink(),'Unwritten cookie was published')
+            require(not temporary.exists() and not temporary.is_symlink(),'Failed temporary cookie was retained')
+        else:
+            require(final.is_dir() and (final/'keep').read_text()=='keep','Existing cookie destination was changed')
+        results['cookie_'+name+'_failure_refused']=True
+    print('PASS RPC cookie write and publication failures refused.')
+    return results
+
+
 def run(build, work):
     require(os.geteuid()!=0,'Run as a regular user')
     binary=build/'src/meglabitd'
@@ -128,6 +178,7 @@ def run(build, work):
     require(all(p.is_file() and os.access(p,os.X_OK) for p in (binary,client)), 'Build the node and client first')
     # Never reuse, remove or import an existing test or wallet directory.
     work.mkdir(mode=0o700)
+    cookie_checks=check_cookie_failures(binary,work/'cookie-errors')
     ports=free_ports(6)
     first=Node(binary,work/'node-a','alice',ports[:2])
     second=Node(binary,work/'node-b','bob',ports[2:4],peer=ports[0])
@@ -194,6 +245,7 @@ def run(build, work):
                 'unauthenticated_rpc_refused':True,'wallet_relocked_after_restart':True,
                 'command_line_client_verified':True,
                 'public_network_tested':False}
+        result.update(cookie_checks)
         (work/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
         print('PASS local regtest: two confirmed payments, restart and encrypted backup recovery at block 103.')
         print('Test coins have no monetary value. This result does not approve a public release.')

@@ -94,6 +94,13 @@ bool GenerateAuthCookie(std::string *cookie_out) {
     }
     file << cookie;
     file.close();
+    if (!file) {
+        LogPrintf("Unable to write cookie authentication file %s\n",
+                  filepath_tmp.string());
+        boost::system::error_code error;
+        fs::remove(filepath_tmp, error);
+        return false;
+    }
 
     fs::path filepath = GetAuthCookieFile(false);
     if (!RenameOver(filepath_tmp, filepath)) {
