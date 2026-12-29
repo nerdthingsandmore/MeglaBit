@@ -1,14 +1,45 @@
 # MeglaBit
 
-MeglaBit (MEGB) is a BCHN-derived development blockchain. This source preview
-supports **local regtest only**. Test coins have no monetary value. Mainnet and
-the public testnet are disabled, and this preparation does not announce a
-public software release.
+MeglaBit (MEGB) is a BCHN-derived development blockchain. This public source
+preview supports **local regtest only**. Test coins have no monetary value.
+Mainnet and the connected public testnet remain disabled. There is no approved
+production wallet or desktop binary release.
+
+[![Local regtest preview](https://github.com/nerdthingsandmore/MeglaBit/actions/workflows/local-regtest.yml/badge.svg?branch=regtest-preview)](https://github.com/nerdthingsandmore/MeglaBit/actions/workflows/local-regtest.yml)
 
 Start with the [Ubuntu local testing guide](doc/meglabit/public-testing.md).
 It builds a command-line node and wallet without Qt, UPnP, NAT-PMP or ZeroMQ,
 then runs a disposable payment and encrypted-backup recovery trial on loopback.
 No ASIC, server login, domain, public pool or payment is needed for that trial.
+
+## Start testing on Ubuntu 24.04
+
+Open Terminal and run:
+
+```sh
+sudo apt-get update
+sudo apt-get install build-essential cmake ninja-build git pkg-config python3 \
+  python3-cryptography libboost-chrono-dev libboost-filesystem-dev \
+  libboost-test-dev libboost-thread-dev libevent-dev libssl-dev \
+  libgmp-dev zlib1g-dev libdb5.3++-dev
+git clone https://github.com/nerdthingsandmore/MeglaBit.git
+cd MeglaBit
+git rev-parse HEAD
+bash contrib/meglabit/public-testing/build.sh ../meglabit-preview-build
+python3 -IB contrib/meglabit/check_qa.py
+python3 -IB contrib/meglabit/public-testing/smoke.py \
+  --build ../meglabit-preview-build --work ../meglabit-demo-trial
+```
+
+Use new build and demo directories. Expect 82 quick checks and a final
+`PASS local regtest` message reporting two payments and encrypted recovery
+at block 103. No firewall changes or server credentials are needed. The
+script uses loopback, stops its own nodes and keeps a small `RESULT.json`.
+Keep the demo wallets and logs private. The generated demo passphrase is
+discarded, so these files are not a personal wallet or long-term backup.
+
+Read the [full guide](doc/meglabit/public-testing.md) for prerequisites,
+expected output, troubleshooting and the limits of this test.
 
 The first prepared target is Ubuntu 24.04 x86-64. Native Windows and macOS
 releases remain deferred. The desktop wallet and existing binary packages
@@ -26,8 +57,8 @@ remain held for dependency remediation and release review.
 - Independent build and security acceptance, signing, a supported reporting
   route and owner publication approval remain release prerequisites.
 
-Use the repository's bug form for ordinary testing problems after its owner
-opens public participation. Read [SECURITY.md](SECURITY.md) before reporting a
+Use the [repository's forms](https://github.com/nerdthingsandmore/MeglaBit/issues/new/choose)
+for ordinary testing problems and successful test receipts. Read [SECURITY.md](SECURITY.md) before reporting a
 security concern. Never attach wallet files, passphrases, RPC cookies or
 unredacted system logs.
 

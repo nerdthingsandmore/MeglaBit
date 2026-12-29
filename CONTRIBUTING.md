@@ -1,8 +1,8 @@
 # Contributing to MeglaBit
 
 Read [the scope](README.md) and [local testing guide](doc/meglabit/public-testing.md)
-first. Public participation begins only after the owner publishes an approved
-preview and verifies the repository's reporting channels.
+first. Ordinary source review and local regtest reports are welcome through
+this repository. Connected testnet and production release participation remain closed.
 
 For an ordinary bug, include the exact source commit, Ubuntu version, build
 command, expected result, actual result and a short redacted reproduction.

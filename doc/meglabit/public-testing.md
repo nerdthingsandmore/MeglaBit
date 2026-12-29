@@ -1,7 +1,7 @@
 # Ubuntu local testing guide
 
-**Prepared draft.** This guide is for an approved source preview after the
-owner opens participation. It exercises a private regtest on your own machine.
+This guide is for the public experimental source preview. It exercises a
+private regtest on your own machine.
 It does not connect you to MeglaBit Testnet, mainnet or an online mining pool.
 Test coins have no monetary value.
 
@@ -33,11 +33,21 @@ sudo apt-get install build-essential cmake ninja-build git pkg-config python3 \
 
 ## 2. Open the verified source directory
 
-Extract the provided source archive, then open a terminal in its top-level
-directory. It contains `README.md`, `CMakeLists.txt`, `src` and `contrib`.
+Clone the source, then open its top-level directory:
+
+```sh
+git clone https://github.com/nerdthingsandmore/MeglaBit.git
+cd MeglaBit
+git rev-parse HEAD
+```
+
+It contains `README.md`, `CMakeLists.txt`, `src` and `contrib`. Keep the full
+commit shown by the final command for your test report. If using a provided
+source archive instead, verify its expected checksum before extracting it.
 If using the prepared local Git bundle, follow the maintainer handoff to clone
 it and compare `git rev-parse HEAD` with the recorded source commit.
-The GitHub repository URL is intentionally not selected in this preparation.
+The Git route is the locally verified build procedure. Binary equality between
+Git and archive builds has not been established.
 
 ## 3. Build the node and command-line wallet
 
@@ -94,7 +104,7 @@ fixing the reported issue. The script refuses to reuse or overwrite old data.
 
 ## 6. Report the result
 
-After the owner opens the repository for reports, use its Testing result form.
+Use the repository's Testing result form.
 Include the source commit, Ubuntu version, build result, quick-check count and
 the small `RESULT.json` receipt. For failures use the Bug report form and a short
 redacted reproduction. Never include wallet files, the encrypted backup, RPC

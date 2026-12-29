@@ -5,9 +5,9 @@
   "meglabit_baseline": "46870283ee5c8822370cb29df5b21103fef2702f",
   "source_kind": "working-source-export-with-preparation-overlay",
   "history": "fresh local history; original operator history not included",
-  "repository": null,
+  "repository": "nerdthingsandmore/MeglaBit",
   "public_network_enabled": false,
-  "publication_approved": false,
+  "publication_approved": true,
   "omitted_categories": [
     "private project runbooks",
     "deployment templates",
@@ -52,19 +52,19 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "048dd34e221328f62de7246d25360e36b80edf81b5f4bc742885aeced423f3c6"
+      "sha256": "a0284223e0a4a629c42a4ec9ea5d96f96a53be9b2f498af872af6a945137bfb9"
     },
     {
       "path": "DISCLOSURE_POLICY.md",
-      "sha256": "90836f6fcf7f2dd163d8d805a6d851c25a532d646b17ff334780a4a62894c99a"
+      "sha256": "eea930c652f8323428023a7eda282d61230748837e8d02e6283c1775d4c6ccd3"
     },
     {
       "path": "README.md",
-      "sha256": "1fead2ed6b42a970bc1310b6f7069004dc127fbe503c8779ea7a65003f733a93"
+      "sha256": "07b8fd6c50f57e3f66512912bf23a9045252f463456d91526cbab1736d38d0f8"
     },
     {
       "path": "SECURITY.md",
-      "sha256": "7f8fca1320ec32547fa58e1b5905f6a25dca9d760036bf3e7e63b78e963243c9"
+      "sha256": "4393ce921d6fc033ecfce72d6034580140f374e450a52295a5c52b4567297733"
     },
     {
       "path": "contrib/meglabit/public-testing/build.sh",
@@ -84,7 +84,7 @@
     },
     {
       "path": "doc/meglabit/public-testing.md",
-      "sha256": "1ae7949769665cdc522c3c847acdd6e49e3f0eba2cd1f5b66856e01b638e6325"
+      "sha256": "900e45038c440c9b0ff37e69b544195b36af3f80ed34537a49dd6b7ac22c2160"
     },
     {
       "path": "doc/upstream-CONTRIBUTING.md",
@@ -98,5 +98,7 @@
       "path": "doc/upstream-README.md",
       "sha256": "47ee2f023d8fe6d139b5db71969942204d558a76dee50c1df68e7536e92c32ca"
     }
-  ]
+  ],
+  "publication_scope": "source-only-local-regtest",
+  "binary_release_approved": false
 }
