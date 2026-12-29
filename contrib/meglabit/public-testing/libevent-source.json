@@ -10,5 +10,7 @@
   "build": "Static, position-independent, stack protection and fortified compilation; no libevent OpenSSL support.",
   "source_license": "BSD-3-Clause and notices retained in the upstream archive",
   "distinction": "This upstream dependency key is not a MeglaBit release signing identity.",
-  "independent_release_acceptance": null
+  "independent_release_acceptance": null,
+  "test_fixture_correction": "Zero-initialize the two stack timers in test/regress_util.c; unchanged assertions and production source.",
+  "test_fixture_patch_sha256": "5777160806e9a49868729b16ebf5962e04004e08f137da33eb290444788b8db1"
 }

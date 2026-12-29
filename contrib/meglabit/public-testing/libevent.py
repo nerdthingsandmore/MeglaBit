@@ -1,5 +1,6 @@
 """Build the pinned libevent security release in a new, private build directory."""
 import argparse
+import difflib
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -67,6 +68,22 @@ def build(work, archive=None, tests=False):
     (work/ARCHIVE).write_bytes(raw)
     extract(raw,work)
     source = work/('libevent-'+VERSION)
+    patch_digest = None
+    if tests:
+        # The private timer configurator expects zero-initialized storage,
+        # matching evutil_monotonic_timer_new() and event_base allocation.
+        # Two upstream tests instead use uninitialized stack objects. Preserve
+        # all assertions and production source; correct only those fixtures.
+        fixture = source/'test/regress_util.c'
+        before = fixture.read_text()
+        declaration = 'struct evutil_monotonic_timer timer;'
+        require(before.count(declaration) == 2, 'Unexpected upstream timer fixtures')
+        after = before.replace(declaration,'struct evutil_monotonic_timer timer = {0};')
+        patch = ''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),
+            fromfile='a/test/regress_util.c',tofile='b/test/regress_util.c'))
+        (work/'UPSTREAM_TEST_PATCH.diff').write_text(patch)
+        fixture.write_text(after)
+        patch_digest = sha256(patch.encode()).hexdigest()
     output, prefix = work/'build', work/'prefix'
     command = ['cmake','-S',str(source),'-B',str(output),'-G','Ninja',
         '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_POSITION_INDEPENDENT_CODE=ON',
@@ -92,6 +109,7 @@ def build(work, archive=None, tests=False):
     receipt = dict(schema='meglabit-libevent-build-v1',version=VERSION,source_url=URL,
         source_archive_sha256=DIGEST,static_libraries=libraries,openssl_support=False,
         upstream_tests_executed=tests,license_sha256=sha256(license_path.read_bytes()).hexdigest(),
+        upstream_test_fixture_patch_sha256=patch_digest,
         release_security_approval=None)
     (work/'BUILD_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print('Built pinned libevent '+VERSION+'; system libraries were not changed.',flush=True)
