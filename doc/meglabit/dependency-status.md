@@ -7,6 +7,19 @@ The separate CVE check found 14 source-package signals needing component
 review. Three runtime packages have no matching rules in either feed.
 This keeps dependency acceptance open.
 
+The revised build script pins upstream **libevent 2.1.13-stable**, which includes
+the vendor's security fixes, and links it statically. It verifies the archive
+SHA-256 before building and rejects an unexpected system-libevent link.
+The archive's detached signature was also checked during preparation; the
+[source record](../../contrib/meglabit/public-testing/libevent-source.json)
+identifies that upstream key and the release notes. This key is separate from
+the still-unassigned MeglaBit release signer.
+
+The earlier 12-package assessment remains an exact historical record. A build
+using the revised recipe needs its own runtime inventory, static-component
+record and review. The other source-package findings, missing coverage,
+desktop Qt remediation and independent acceptance remain open.
+
 The desktop findings below were recorded on 26 December. Preserve those
 results and refresh every assessment against the final selected packages.
 

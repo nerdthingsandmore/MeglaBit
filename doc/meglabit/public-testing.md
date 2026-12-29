@@ -26,7 +26,7 @@ desktop toolkit or automatic port-mapping libraries for this preview.
 sudo apt-get update
 sudo apt-get install build-essential cmake ninja-build git pkg-config python3 \
   python3-cryptography libboost-chrono-dev libboost-filesystem-dev \
-  libboost-test-dev libboost-thread-dev libevent-dev libssl-dev \
+  libboost-test-dev libboost-thread-dev libssl-dev \
   libgmp-dev zlib1g-dev libdb5.3++-dev
 ```
 
@@ -63,13 +63,20 @@ There is no desktop GUI in this preview build. It disables Qt, UPnP, NAT-PMP
 and ZeroMQ at compile time. This reduces optional dependencies and does not
 replace the remaining dependency or independent security reviews.
 
+Use the build script for this candidate. It retrieves the exact upstream
+libevent 2.1.13 archive, verifies its pinned SHA-256 and compiles static
+libraries inside the new build directory. Its source and library receipt
+remain under that directory's `libevent` folder. System libraries are left
+unchanged, and the script rejects a system-libevent link. Direct CMake builds
+can select a different installed version and are outside this recipe's result.
+
 ## 4. Run the quick checks
 
 ```sh
 python3 -IB contrib/meglabit/check_qa.py
 ```
 
-Expect `PASS unit tests 82` for this snapshot. A different future commit may
+Expect `PASS unit tests 88` for this snapshot. A different future commit may
 have a different count. Any failed, skipped or incomplete check must be reported.
 
 ## 5. Run the local payment and recovery trial

@@ -1,0 +1,14 @@
+{
+  "version": "2.1.13-stable",
+  "source_archive": "libevent-2.1.13-stable.tar.gz",
+  "source_url": "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz",
+  "source_archive_sha256": "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c",
+  "release_notes_url": "https://github.com/libevent/libevent/releases/tag/release-2.1.13-stable",
+  "upstream_signing_fingerprint": "7A02B3521DC75C542BA015456AFEE6D49E92B601",
+  "detached_signature_verified": true,
+  "signing_key_reference": "https://support.torproject.org/little-t-tor/getting-started/verifying/",
+  "build": "Static, position-independent, stack protection and fortified compilation; no libevent OpenSSL support.",
+  "source_license": "BSD-3-Clause and notices retained in the upstream archive",
+  "distinction": "This upstream dependency key is not a MeglaBit release signing identity.",
+  "independent_release_acceptance": null
+}

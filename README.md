@@ -18,7 +18,7 @@ Open Terminal and run:
 sudo apt-get update
 sudo apt-get install build-essential cmake ninja-build git pkg-config python3 \
   python3-cryptography libboost-chrono-dev libboost-filesystem-dev \
-  libboost-test-dev libboost-thread-dev libevent-dev libssl-dev \
+  libboost-test-dev libboost-thread-dev libssl-dev \
   libgmp-dev zlib1g-dev libdb5.3++-dev
 git clone https://github.com/nerdthingsandmore/MeglaBit.git
 cd MeglaBit
@@ -32,7 +32,7 @@ python3 -IB contrib/meglabit/public-testing/smoke.py \
 The build and demo directories must be new. Keep the commit printed by
 `git rev-parse HEAD` for your test report.
 
-You should see **82 quick checks pass**, followed by:
+You should see **88 quick checks pass**, followed by:
 
 ```text
 PASS local regtest: two confirmed payments, restart and encrypted backup recovery at block 103.
@@ -46,6 +46,11 @@ wrong passphrase cannot spend. It stops its nodes when finished and writes
 No ASIC, paid mining, server login or firewall change is needed. Use only the
 disposable demo data. Its generated passphrase is discarded after the run;
 these demo wallets are not for keeping funds.
+
+The build downloads the pinned upstream libevent 2.1.13 security release,
+checks its SHA-256 and builds static libraries inside your build directory.
+It does not replace your system libevent. The script refuses an unexpected
+system-libevent link. The remaining runtime and independent reviews stay open.
 
 See the [full testing guide](doc/meglabit/public-testing.md) for the steps,
 expected output and troubleshooting.

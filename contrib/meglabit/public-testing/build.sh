@@ -6,11 +6,32 @@ source_dir=$(realpath "$(dirname "$0")/../../..")
 output=$(realpath -m -- "$1")
 test ! -e "$output"
 mkdir -- "$output"
+libevent_args=(--work "$output/libevent")
+if [ -n "${MEGB_LIBEVENT_ARCHIVE:-}" ]; then
+  libevent_args+=(--archive "$MEGB_LIBEVENT_ARCHIVE")
+fi
+if [ "${MEGB_LIBEVENT_TESTS:-0}" = 1 ]; then
+  libevent_args+=(--run-upstream-tests)
+fi
+python3 -IB "$source_dir/contrib/meglabit/public-testing/libevent.py" "${libevent_args[@]}"
 cmake -S "$source_dir" -B "$output" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS_RELEASE=-O1 -DCMAKE_CXX_FLAGS_RELEASE=-O1 \
   -DBUILD_BITCOIN_QT=OFF -DBUILD_BITCOIN_WALLET=ON -DBUILD_BITCOIN_ZMQ=OFF \
   -DENABLE_UPNP=OFF -DENABLE_NATPMP=OFF -DENABLE_QRCODE=OFF \
-  -DENABLE_HARDENING=ON -DENABLE_MAN=OFF -DENABLE_TEST=ON
+  -DENABLE_HARDENING=ON -DENABLE_MAN=OFF -DENABLE_TEST=ON \
+  -DEvent_INCLUDE_DIR="$output/libevent/prefix/include" \
+  -DEvent_event_LIBRARY="$output/libevent/prefix/lib/libevent.a" \
+  -DEvent_pthreads_LIBRARY="$output/libevent/prefix/lib/libevent_pthreads.a" \
+  -DEvent_VERSION=2.1.13-stable
 cmake --build "$output" -j2 --target bitcoind bitcoin-cli
 python3 -B "$source_dir/contrib/devtools/security-check.py" \
   "$output/src/meglabitd" "$output/src/meglabit-cli"
+python3 -IB - "$output/src/meglabitd" "$output/src/meglabit-cli" <<'PY'
+import re
+import subprocess
+import sys
+for program in sys.argv[1:]:
+    dynamic = subprocess.run(['readelf','-d',program],capture_output=True,text=True,check=True).stdout
+    if re.search(r'Shared library:\s+\[libevent',dynamic):
+        raise SystemExit('Unexpected system libevent dependency: '+program)
+PY
