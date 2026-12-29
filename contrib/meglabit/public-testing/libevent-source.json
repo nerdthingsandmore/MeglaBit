@@ -11,6 +11,6 @@
   "source_license": "BSD-3-Clause and notices retained in the upstream archive",
   "distinction": "This upstream dependency key is not a MeglaBit release signing identity.",
   "independent_release_acceptance": null,
-  "test_fixture_correction": "Zero-initialize the two stack timers in test/regress_util.c; unchanged assertions and production source.",
-  "test_fixture_patch_sha256": "5777160806e9a49868729b16ebf5962e04004e08f137da33eb290444788b8db1"
+  "test_fixture_correction": "Zero-initialize the two stack timers; queue the first DNS stress-test cancellation before dispatch. Other 999 timers, existing assertions and all production source are unchanged.",
+  "test_fixture_patch_sha256": "f419e4315a922fa143001d637d2dae876e6c025b8b6ddceb6661a4f4bacff9b4"
 }

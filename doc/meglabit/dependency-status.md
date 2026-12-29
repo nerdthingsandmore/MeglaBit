@@ -15,6 +15,12 @@ The archive's detached signature was also checked during preparation; the
 identifies that upstream key and the release notes. This key is separate from
 the still-unassigned MeglaBit release signer.
 
+The optional upstream test run applies two disclosed fixture corrections: it
+zero-initializes the two stack timers and queues the first DNS cancellation
+before dispatch. The remaining 999 stress-test timers, existing assertions
+and production library source remain unchanged. The patch and its digest
+are recorded in the build directory.
+
 The earlier 12-package assessment remains an exact historical record. A build
 using the revised recipe needs its own runtime inventory, static-component
 record and review. The other source-package findings, missing coverage,

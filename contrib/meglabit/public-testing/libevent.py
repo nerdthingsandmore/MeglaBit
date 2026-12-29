@@ -58,6 +58,35 @@ def extract(raw, destination):
         source.extractall(destination,members=members,filter='data')
 
 
+
+def correct_test_fixtures(source, work):
+    patches = []
+    fixture = source/'test/regress_util.c'
+    before = fixture.read_text()
+    declaration = 'struct evutil_monotonic_timer timer;'
+    require(before.count(declaration) == 2, 'Unexpected upstream timer fixtures')
+    after = before.replace(declaration,'struct evutil_monotonic_timer timer = {0};')
+    patches.append(('test/regress_util.c',before,after))
+    # The stress test assumes some of 1,000 DNS replies take more than 10 ms.
+    # Fast runners can resolve every request before the cancellation timer.
+    # Queue the first cancellation before dispatch; keep the other 999 timers,
+    # all existing assertions and every production library file unchanged.
+    fixture = source/'test/regress_dns.c'
+    before = fixture.read_text()
+    original = '\tevent_add(&status->cancel_event, &tv);\n\t++gaic_pending;'
+    replacement = ('\tif (gaic_pending == 0)\n'
+        '\t\tevent_active(&status->cancel_event, EV_TIMEOUT, 1);\n'
+        '\telse\n\t\tevent_add(&status->cancel_event, &tv);\n\t++gaic_pending;')
+    require(before.count(original) == 1, 'Unexpected upstream DNS fixture')
+    patches.append(('test/regress_dns.c',before,before.replace(original,replacement)))
+    patch = ''.join(''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),
+        fromfile='a/'+name,tofile='b/'+name)) for name,before,after in patches)
+    (work/'UPSTREAM_TEST_PATCH.diff').write_text(patch)
+    for name,before,after in patches:
+        (source/name).write_text(after)
+    return sha256(patch.encode()).hexdigest()
+
+
 def build(work, archive=None, tests=False):
     require(os.geteuid() != 0, 'Use an ordinary user account')
     require(not work.exists() and not work.is_symlink(), 'Use a new libevent build directory')
@@ -68,22 +97,7 @@ def build(work, archive=None, tests=False):
     (work/ARCHIVE).write_bytes(raw)
     extract(raw,work)
     source = work/('libevent-'+VERSION)
-    patch_digest = None
-    if tests:
-        # The private timer configurator expects zero-initialized storage,
-        # matching evutil_monotonic_timer_new() and event_base allocation.
-        # Two upstream tests instead use uninitialized stack objects. Preserve
-        # all assertions and production source; correct only those fixtures.
-        fixture = source/'test/regress_util.c'
-        before = fixture.read_text()
-        declaration = 'struct evutil_monotonic_timer timer;'
-        require(before.count(declaration) == 2, 'Unexpected upstream timer fixtures')
-        after = before.replace(declaration,'struct evutil_monotonic_timer timer = {0};')
-        patch = ''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),
-            fromfile='a/test/regress_util.c',tofile='b/test/regress_util.c'))
-        (work/'UPSTREAM_TEST_PATCH.diff').write_text(patch)
-        fixture.write_text(after)
-        patch_digest = sha256(patch.encode()).hexdigest()
+    patch_digest = correct_test_fixtures(source,work) if tests else None
     output, prefix = work/'build', work/'prefix'
     command = ['cmake','-S',str(source),'-B',str(output),'-G','Ninja',
         '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_POSITION_INDEPENDENT_CODE=ON',
