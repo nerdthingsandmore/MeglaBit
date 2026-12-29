@@ -14,6 +14,10 @@ if [ "${MEGB_LIBEVENT_TESTS:-0}" = 1 ]; then
   libevent_args+=(--run-upstream-tests)
 fi
 python3 -IB "$source_dir/contrib/meglabit/public-testing/libevent.py" "${libevent_args[@]}"
+# The project configures a second native build for its code generators.
+# Export discovery paths so that build uses the pinned dependency too.
+export CMAKE_PREFIX_PATH="$output/libevent/prefix${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+export PKG_CONFIG_PATH="$output/libevent/prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 cmake -S "$source_dir" -B "$output" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS_RELEASE=-O1 -DCMAKE_CXX_FLAGS_RELEASE=-O1 \
   -DBUILD_BITCOIN_QT=OFF -DBUILD_BITCOIN_WALLET=ON -DBUILD_BITCOIN_ZMQ=OFF \
@@ -27,9 +31,17 @@ cmake --build "$output" -j2 --target bitcoind bitcoin-cli
 python3 -B "$source_dir/contrib/devtools/security-check.py" \
   "$output/src/meglabitd" "$output/src/meglabit-cli"
 python3 -IB - "$output/src/meglabitd" "$output/src/meglabit-cli" <<'PY'
+from pathlib import Path
 import re
 import subprocess
 import sys
+output = Path(sys.argv[1]).parents[1]
+for cache in (output/'CMakeCache.txt',output/'native/CMakeCache.txt'):
+    values = dict(re.findall(r'^([^:#=]+):[^=]+=(.*)$',cache.read_text(),re.MULTILINE))
+    for name, relative in {'Event_INCLUDE_DIR':'include',
+            'Event_event_LIBRARY':'lib/libevent.a','Event_pthreads_LIBRARY':'lib/libevent_pthreads.a'}.items():
+        if values.get(name) != str(output/'libevent/prefix'/relative):
+            raise SystemExit('Unexpected libevent discovery in '+str(cache))
 for program in sys.argv[1:]:
     dynamic = subprocess.run(['readelf','-d',program],capture_output=True,text=True,check=True).stdout
     if re.search(r'Shared library:\s+\[libevent',dynamic):

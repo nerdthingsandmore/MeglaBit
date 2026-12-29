@@ -24,8 +24,20 @@ jobs:
       - name: Quick QA
         run: python3 -IB contrib/meglabit/check_qa.py
       - name: Build the headless wallet and node
-        env:
-          MEGB_LIBEVENT_TESTS: '1'
         run: bash contrib/meglabit/public-testing/build.sh "$RUNNER_TEMP/meglabit-preview-build"
       - name: Exercise local payments and encrypted recovery
         run: python3 -IB contrib/meglabit/public-testing/smoke.py --build "$RUNNER_TEMP/meglabit-preview-build" --work "$RUNNER_TEMP/meglabit-demo-trial"
+  libevent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified 2026-12-29
+        with:
+          persist-credentials: false
+      - name: Install vendor build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build pkg-config python3
+      - name: Run the complete pinned libevent suite
+        run: python3 -IB contrib/meglabit/public-testing/libevent.py --work "$RUNNER_TEMP/meglabit-vendor-check" --run-upstream-tests
