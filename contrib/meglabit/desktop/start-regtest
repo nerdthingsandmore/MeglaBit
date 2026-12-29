@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+umask 077
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+if [ "$#" -gt 0 ]; then
+    echo 'This offline launcher accepts no arguments.' >&2
+    exit 2
+fi
+data="${HOME:?}/.meglabit-desktop-test"
+mkdir -p -- "$data"
+exec "$here/meglabit-qt" -regtest -datadir="$data" -server=0 -listen=0 -connect=0 -dnsseed=0 -discover=0 -listenonion=0 -upnp=0 -natpmp=0

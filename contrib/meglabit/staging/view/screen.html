@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%%POLICY%%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeglaBit · Block explorer</title>
+<link rel="icon" href="data:,">
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a href="#blocks" class="brand" aria-label="MeglaBit explorer home"><img src="%%COIN%%" width="40" height="40" alt="">MeglaBit</a>
+    <span class="network">Private regtest</span>
+    <span id="when"></span>
+  </div>
+</header>
+<main>
+  <div class="sky">
+    <div class="wrap">
+      <div class="intro">
+        <div><h1>Block explorer</h1><p id="sync" aria-live="polite">Checking the index…</p></div>
+        <div class="lookup">
+          <form role="search" id="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+            <input id="term" name="term" aria-label="Block height, block hash, transaction ID or test address" placeholder="Height, block hash, transaction ID or address" type="search" required autocomplete="off" spellcheck="false" maxlength="140">
+            <button>Search</button>
+          </form>
+          <div class="examples" id="examples"></div>
+        </div>
+      </div>
+      <nav id="chain" aria-label="Most recent blocks"></nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="sheet" id="content" aria-label="Explorer results" tabindex="-1" aria-live="polite">
+       <noscript>Enable JavaScript to browse this private test history.</noscript>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><strong>Test funds only</strong><span id="foot"></span><a href="#about">How to read this data</a></footer>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

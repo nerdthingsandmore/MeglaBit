@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem in the local regtest preview.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use disposable test data. Never attach wallets, passphrases, RPC cookies or raw logs.
+        For security findings, follow SECURITY.md and the owner's verified private reporting route.
+  - type: input
+    id: source
+    attributes:
+      label: Full source commit
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and architecture
+      placeholder: Ubuntu 24.04 x86-64
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal steps and expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include a short redacted error, not the full test directory or logs.
+    validations:
+      required: true

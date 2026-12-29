@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "private-draft",
+  "project": "MeglaBit",
+  "ticker": "MEGB",
+  "network": "meglabittest",
+  "data_directory": "meglabit-test-v1",
+  "disk_magic_hex": "4d454754",
+  "encoding": {
+    "cashaddr_prefix": "meglabittest",
+    "display_decimals": 8,
+    "legacy_versions": {
+      "p2pkh": 66,
+      "p2sh": 126,
+      "wif": 194,
+      "xpub_hex": "043688cf",
+      "xpriv_hex": "04368494"
+    }
+  },
+  "connections": {
+    "p2p_magic_hex": "6d656774",
+    "p2p_tcp": 39444,
+    "rpc_tcp": 39443,
+    "onion_tcp": 39445,
+    "dns_seeds": [],
+    "fixed_seeds": []
+  },
+  "consensus": {
+    "pow_algorithm": "sha256d",
+    "target_spacing_seconds": 300,
+    "base_units_per_megb": "100000000",
+    "money_range_limit_atomic": "2100000000000000",
+    "initial_subsidy_atomic": "2500000000",
+    "first_reward_height": 1,
+    "halving_interval": 420000,
+    "first_reduction_height": 420001,
+    "genesis_subsidy_atomic": "0",
+    "genesis_hash_hex": null,
+    "genesis_bits_hex": null,
+    "block1_bits_hex": null,
+    "pow_limit_hex": null,
+    "asert_anchor_height": 1,
+    "asert_half_life_seconds": null,
+    "activation_spec_digest_sha256": null
+  }
+}

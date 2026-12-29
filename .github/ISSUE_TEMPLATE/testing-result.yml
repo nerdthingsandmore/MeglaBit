@@ -1,0 +1,38 @@
+name: Testing result
+description: Record an ordinary local regtest test result.
+title: "[Test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Record only the source identity and small test receipt. Do not attach wallets or raw logs.
+        A passing local result does not establish public-network or release acceptance.
+  - type: input
+    id: source
+    attributes:
+      label: Full source commit
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and architecture
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Passed
+        - Failed
+        - Incomplete
+    validations:
+      required: true
+  - type: textarea
+    id: receipt
+    attributes:
+      label: Build result, quick-check count and RESULT.json
+      render: text
+    validations:
+      required: true
