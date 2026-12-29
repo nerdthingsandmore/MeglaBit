@@ -1,7 +1,6 @@
 # Ubuntu local testing guide
 
-This guide is for the public experimental source preview. It exercises a
-private regtest on your own machine.
+This guide walks through a local regtest on Ubuntu 24.04.
 It does not connect you to MeglaBit Testnet, mainnet or an online mining pool.
 Test coins have no monetary value.
 
@@ -15,7 +14,7 @@ Test coins have no monetary value.
   loopback. Use a disposable VM where practical. No ASIC or purchase is needed.
 
 Never use an existing wallet, recovery phrase, production keys or real funds.
-The current preparation has open release requirements described in
+The remaining release work is listed in
 [dependency status](dependency-status.md).
 
 ## 1. Open a terminal and install build packages

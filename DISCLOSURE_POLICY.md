@@ -1,5 +1,5 @@
-# MeglaBit disclosure policy
+# Security reports
 
-Use [SECURITY.md](SECURITY.md) for this fork's current reporting scope and
-private reporting requirements. Private GitHub advisories are the reporting
-route. No response deadline or independent security acceptance has been verified.
+Follow [SECURITY.md](SECURITY.md). Use the repository's private vulnerability
+reporting form for sensitive findings. Production use and independent
+security acceptance remain outside the current regtest preview.

@@ -52,19 +52,19 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "a0284223e0a4a629c42a4ec9ea5d96f96a53be9b2f498af872af6a945137bfb9"
+      "sha256": "08eea3b5e2c195220691671871a4105bff737c3f1637690f4330fdf88c891631"
     },
     {
       "path": "DISCLOSURE_POLICY.md",
-      "sha256": "eea930c652f8323428023a7eda282d61230748837e8d02e6283c1775d4c6ccd3"
+      "sha256": "4c39eec9850f51e1d63cfba6fe8ee9b5ad536dc83a98d318fb816157c3100a2c"
     },
     {
       "path": "README.md",
-      "sha256": "07b8fd6c50f57e3f66512912bf23a9045252f463456d91526cbab1736d38d0f8"
+      "sha256": "8c255e290bc675ab05ff45507141b4ede844d2b5381996243a014347d8fa4694"
     },
     {
       "path": "SECURITY.md",
-      "sha256": "4393ce921d6fc033ecfce72d6034580140f374e450a52295a5c52b4567297733"
+      "sha256": "b5257f054e40ac74761e61b3761e5d12681d9b2479a1fbec9eae2c730c5b0dbb"
     },
     {
       "path": "contrib/meglabit/public-testing/build.sh",
@@ -84,7 +84,7 @@
     },
     {
       "path": "doc/meglabit/public-testing.md",
-      "sha256": "900e45038c440c9b0ff37e69b544195b36af3f80ed34537a49dd6b7ac22c2160"
+      "sha256": "1a9964574c67f583c8e270ce00326d1ead86b1db4d3bf3ff93a103600648e6d8"
     },
     {
       "path": "doc/upstream-CONTRIBUTING.md",

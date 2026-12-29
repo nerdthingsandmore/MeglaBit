@@ -1,18 +1,16 @@
-# Contributing to MeglaBit
+# Contributing
 
-Read [the scope](README.md) and [local testing guide](doc/meglabit/public-testing.md)
-first. Ordinary source review and local regtest reports are welcome through
-this repository. Connected testnet and production release participation remain closed.
+Start with the [README](README.md) and [testing guide](doc/meglabit/public-testing.md).
+Source reviews, local test results and reproducible bug reports are welcome.
 
-For an ordinary bug, include the exact source commit, Ubuntu version, build
-command, expected result, actual result and a short redacted reproduction.
-The issue templates separate bug reports from successful testing receipts.
-Use [private security reporting](SECURITY.md) for sensitive findings.
+For a bug, include the commit, Ubuntu version, command, expected result and
+actual result. Keep logs short and remove private information. Use
+[private reporting](SECURITY.md) for security problems.
 
-Keep changes focused. Run `python3 -IB contrib/meglabit/check_qa.py` and the
-appropriate native and local functional tests. Never test with real funds or
-existing wallet folders. Changes to consensus, public network identity,
-dependencies and release artifacts require their own explicit review.
+Keep pull requests focused. Explain what changed and how you tested it.
+Run `python3 -IB contrib/meglabit/check_qa.py` and the relevant local tests.
+Changes to consensus, network identity or dependencies need a separate review.
 
-Preserve upstream copyright and license notices. The
-[upstream guide](doc/upstream-CONTRIBUTING.md) is retained for reference.
+Preserve existing copyright and license notices. The
+[upstream contribution guide](doc/upstream-CONTRIBUTING.md) is available for
+reference.

@@ -1,18 +1,16 @@
 # MeglaBit
 
-MeglaBit (MEGB) is a BCHN-derived development blockchain. This public source
-preview supports **local regtest only**. Test coins have no monetary value.
-Mainnet and the connected public testnet remain disabled. There is no approved
-production wallet or desktop binary release.
+[![Local regtest](https://github.com/nerdthingsandmore/MeglaBit/actions/workflows/local-regtest.yml/badge.svg?branch=regtest-preview)](https://github.com/nerdthingsandmore/MeglaBit/actions/workflows/local-regtest.yml)
 
-[![Local regtest preview](https://github.com/nerdthingsandmore/MeglaBit/actions/workflows/local-regtest.yml/badge.svg?branch=regtest-preview)](https://github.com/nerdthingsandmore/MeglaBit/actions/workflows/local-regtest.yml)
+MeglaBit is a BCHN-derived blockchain in early development. This repository
+lets you build the node and command-line wallet, send local test payments
+and check encrypted wallet recovery. It currently runs in **regtest mode**.
+Test coins have no monetary value.
 
-Start with the [Ubuntu local testing guide](doc/meglabit/public-testing.md).
-It builds a command-line node and wallet without Qt, UPnP, NAT-PMP or ZeroMQ,
-then runs a disposable payment and encrypted-backup recovery trial on loopback.
-No ASIC, server login, domain, public pool or payment is needed for that trial.
+## Build and test
 
-## Start testing on Ubuntu 24.04
+Use **Ubuntu 24.04 x86-64** with a regular user account. Allow about 4 GiB of
+available memory and 4 GiB of free disk space.
 
 Open Terminal and run:
 
@@ -31,53 +29,60 @@ python3 -IB contrib/meglabit/public-testing/smoke.py \
   --build ../meglabit-preview-build --work ../meglabit-demo-trial
 ```
 
-Use new build and demo directories. Expect 82 quick checks and a final
-`PASS local regtest` message reporting two payments and encrypted recovery
-at block 103. No firewall changes or server credentials are needed. The
-script uses loopback, stops its own nodes and keeps a small `RESULT.json`.
-Keep the demo wallets and logs private. The generated demo passphrase is
-discarded, so these files are not a personal wallet or long-term backup.
+The build and demo directories must be new. Keep the commit printed by
+`git rev-parse HEAD` for your test report.
 
-Read the [full guide](doc/meglabit/public-testing.md) for prerequisites,
-expected output, troubleshooting and the limits of this test.
+You should see **82 quick checks pass**, followed by:
 
-The first prepared target is Ubuntu 24.04 x86-64. Native Windows and macOS
-releases remain deferred. The desktop wallet and existing binary packages
-remain held for dependency remediation and release review.
+```text
+PASS local regtest: two confirmed payments, restart and encrypted backup recovery at block 103.
+```
 
-## Current release boundary
+The test connects nodes on your own machine. It sends two payments, restarts
+the nodes, restores an encrypted backup and checks that a locked wallet or
+wrong passphrase cannot spend. It stops its nodes when finished and writes
+`RESULT.json` in the demo directory.
 
-- The public testnet name is MeglaBit Testnet, with `meglabittest:` addresses.
-  Its remaining network and consensus settings are not approved for startup.
-- The local profile uses `-regtest` and full `meglabitreg:` addresses.
-  Its easy, on-demand block generation is for disposable local tests.
-- Findings recorded on 26 December include required Qt updates and two
-  MiniUPnPc notices awaiting component evaluation. See the
-  [dependency review](doc/meglabit/dependency-status.md).
-- Independent build and security acceptance, signing, a supported reporting
-  route and owner publication approval remain release prerequisites.
+No ASIC, paid mining, server login or firewall change is needed. Use only the
+disposable demo data. Its generated passphrase is discarded after the run;
+these demo wallets are not for keeping funds.
 
-Use the [repository's forms](https://github.com/nerdthingsandmore/MeglaBit/issues/new/choose)
-for ordinary testing problems and successful test receipts. Read [SECURITY.md](SECURITY.md) before reporting a
-security concern. Never attach wallet files, passphrases, RPC cookies or
-unredacted system logs.
+See the [full testing guide](doc/meglabit/public-testing.md) for the steps,
+expected output and troubleshooting.
 
-Project progress: [meglabit.org/roadmap](https://meglabit.org/roadmap).
+## Report your result
 
-## Source attribution
+Open a [Testing result](https://github.com/nerdthingsandmore/MeglaBit/issues/new/choose)
+with your commit, Ubuntu version and `RESULT.json`. If something fails, use
+the Bug report form and include the command and a short, redacted error.
 
-The upstream base is Bitcoin Cash Node v29.2.0 at
-`07576013c91ff4a3a74acd85f189c69121cdad1b`.
-The MeglaBit baseline is `46870283ee5c8822370cb29df5b21103fef2702f` plus the
-working-file and preparation changes recorded in `SOURCE_PROVENANCE.json`.
-This export starts fresh local history and contains no previous operator
-history or live deployment data. Its new commit identifies this exact export.
+Keep wallet files, backups, passphrases, RPC cookies and raw logs private.
+Report security problems through [private vulnerability reporting](https://github.com/nerdthingsandmore/MeglaBit/security/advisories/new).
 
+## Current status
+
+- Mainnet and the connected public testnet are offline.
+- The tested build is the Ubuntu command-line node and wallet. Qt, UPnP,
+  NAT-PMP and ZeroMQ are disabled for this build.
+- A desktop wallet release still needs Qt updates and further dependency
+  review. Existing desktop binaries are not included here.
+- Native Windows and macOS releases are deferred.
+- Independent security review and release signing remain open.
+
+The [dependency notes](doc/meglabit/dependency-status.md) record the known
+findings. A passing local test does not make this production-ready software.
+Do not use production keys or real funds.
+
+Follow [project progress](https://meglabit.org/roadmap).
+
+## Credits and license
+
+MeglaBit is based on Bitcoin Cash Node v29.2.0, upstream commit
+`07576013c91ff4a3a74acd85f189c69121cdad1b`. `SOURCE_PROVENANCE.json` records
+the MeglaBit baseline and changes in this snapshot.
+
+See [COPYING](COPYING) and the notices included with bundled components.
 The [upstream README](doc/upstream-README.md) and
-[contribution guide](doc/upstream-CONTRIBUTING.md) remain for attribution and
-historical reference. Inherited build instructions and dependency tables may
-describe a different platform or version. Their support channels are not
-MeglaBit support channels.
-
-See [COPYING](COPYING) and the notices retained with bundled components.
-This preparation is not a legal or security approval of a future binary release.
+[contribution guide](doc/upstream-CONTRIBUTING.md) are kept for reference.
+Their support channels and historical dependency tables belong to the
+upstream project.
