@@ -37,7 +37,7 @@ import subprocess
 import sys
 output = Path(sys.argv[1]).parents[1]
 for cache in (output/'CMakeCache.txt',output/'native/CMakeCache.txt'):
-    values = dict(re.findall(r'^([^:#=]+):[^=]+=(.*)$',cache.read_text(),re.MULTILINE))
+    values = dict(re.findall(r'^([A-Za-z_][A-Za-z0-9_]*):[^=\r\n]+=([^\r\n]*)$',cache.read_text(),re.MULTILINE))
     for name, relative in {'Event_INCLUDE_DIR':'include',
             'Event_event_LIBRARY':'lib/libevent.a','Event_pthreads_LIBRARY':'lib/libevent_pthreads.a'}.items():
         if values.get(name) != str(output/'libevent/prefix'/relative):

@@ -244,7 +244,7 @@
   "contrib/meglabit/desktop/ubuntu/check.sh": "b1c7e0b79ffd5f3a1c906e1536847c3d80b382bdbef7f5c4a3027782d10ef906",
   "contrib/meglabit/desktop/ubuntu/offline.py": "d456223a6085b3d64162496eae96cc39bed6c8b4388e53f578652b2f64666cbd",
   "contrib/meglabit/first_block_wait.py": "06612243ee4dfa960148583c43240670bfbbca20d3f1c3e4d2b0cdcaca6c6e3a",
-  "contrib/meglabit/public-testing/build.sh": "a082718e77e79142ad613ca6873fe58ce6ac16b5dcff5a7a5bb029b7627bfbd2",
+  "contrib/meglabit/public-testing/build.sh": "bf3a73cebc6ed819a3cb02c2e1c0dafb7c62ab5d66deca53311f3998a513ab76",
   "contrib/meglabit/public-testing/libevent-source.json": "46d1617fa674ceb49fb3197714e773b0c298a23ec6c51e820af111db8f0dcc2b",
   "contrib/meglabit/public-testing/libevent.py": "fccce99971e3a5a6205f6bab06f4233a53c3e89743aa1df54dcdb5837cacb6fc",
   "contrib/meglabit/public-testing/smoke.py": "c6b8c2d98b4efad19fb10590d5f3b4b46a3cdc79a540d4cd346c76020c938fff",
