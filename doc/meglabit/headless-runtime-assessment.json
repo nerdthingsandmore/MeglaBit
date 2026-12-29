@@ -1,0 +1,386 @@
+{
+  "schema": "meglabit-headless-dependency-assessment-v1",
+  "date_utc": "2026-12-29",
+  "status": "component_review_required",
+  "assessed_source_commit": "aa14f3d4adcf2d2623a11df4541545dd92180615",
+  "scope": "Recorded Ubuntu 24.04 x86-64 command-line regtest candidate; not desktop or host-wide security approval",
+  "programs": {
+    "meglabitd": {
+      "sha256": "a901fcf69618d7257b6c331371db5be4d7e68678434fa6f58d577924405e8e44",
+      "bytes": 9101224,
+      "needed": [
+        "libatomic.so.1",
+        "libevent_pthreads-2.1.so.7",
+        "libevent-2.1.so.7",
+        "libcrypto.so.3",
+        "libboost_filesystem.so.1.83.0",
+        "libgmpxx.so.4",
+        "libgmp.so.10",
+        "libdb_cxx-5.3.so",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ]
+    },
+    "meglabit-cli": {
+      "sha256": "0b0c095dc53b1528a4f10cc6636e4f0164a9b61ec5e091e811595168d2927a84",
+      "bytes": 734824,
+      "needed": [
+        "libevent-2.1.so.7",
+        "libcrypto.so.3",
+        "libboost_filesystem.so.1.83.0",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ]
+    }
+  },
+  "runtime_package_versions": {
+    "libatomic1:amd64": "14.2.0-4ubuntu2~24.04.2",
+    "libboost-filesystem1.83.0:amd64": "1.83.0-2.1ubuntu3.3",
+    "libc6:amd64": "2.39-0ubuntu8.14",
+    "libdb5.3++t64:amd64": "5.3.28+dfsg2-7",
+    "libevent-2.1-7t64:amd64": "2.1.12-stable-9ubuntu2.3",
+    "libevent-core-2.1-7t64:amd64": "2.1.12-stable-9ubuntu2.3",
+    "libevent-pthreads-2.1-7t64:amd64": "2.1.12-stable-9ubuntu2.3",
+    "libgcc-s1:amd64": "14.2.0-4ubuntu2~24.04.2",
+    "libgmp10:amd64": "2:6.3.0+dfsg-2ubuntu6.1",
+    "libgmpxx4ldbl:amd64": "2:6.3.0+dfsg-2ubuntu6.1",
+    "libssl3t64:amd64": "3.0.13-0ubuntu3.18",
+    "libstdc++6:amd64": "14.2.0-4ubuntu2~24.04.2"
+  },
+  "runtime_inventory_sha256": "d05e7e32a617dbf0d0237e5b3bb5e554479ba37aa2db9e786d10d276514d3996",
+  "usn": {
+    "feed_url": "https://security-metadata.canonical.com/oval/oci.com.ubuntu.noble.usn.oval.xml.bz2",
+    "feed_timestamp": "2026-12-28T14:15:06",
+    "feed_sha256": "964cb165d154507b92539463596954d946fbdf96b62bcb101da3f2a9d23eb37e",
+    "evaluated_definitions": 1987,
+    "counts": {
+      "false": 1987
+    },
+    "source_patch_signals": 0,
+    "controls_passed": true,
+    "no_rule": [
+      "libdb5.3++t64:amd64",
+      "libgmp10:amd64",
+      "libgmpxx4ldbl:amd64"
+    ]
+  },
+  "cve": {
+    "feed_url": "https://security-metadata.canonical.com/oval/oci.com.ubuntu.noble.cve.oval.xml.bz2",
+    "feed_timestamp": "2026-12-28T14:50:09",
+    "source_feed_sha256": "f46586591a46411656b6f16ef9dbffd1e17f53c553e064e1411085e1d35838e7",
+    "source_definitions": 43601,
+    "evaluated_matching_subset": 113,
+    "counts": {
+      "false": 99,
+      "true": 14
+    },
+    "selected_feed_sha256": "efef3fbf75e7a28851e5df2d8330f71fe0bc8a07635462afe64793204f65bdef",
+    "selection_complete": true,
+    "selected_elements_match_source": true,
+    "selected_section_counts": {
+      "definitions": 113,
+      "tests": 69,
+      "objects": 37,
+      "states": 35,
+      "variables": 37
+    },
+    "controls_passed": true,
+    "no_rule": [
+      "libdb5.3++t64:amd64",
+      "libgmp10:amd64",
+      "libgmpxx4ldbl:amd64"
+    ],
+    "source_signals": [
+      {
+        "cve": "CVE-2016-20013",
+        "url": "https://ubuntu.com/security/CVE-2016-20013",
+        "source_packages": [
+          "glibc"
+        ],
+        "matched_binary_packages": [
+          "libc6:amd64"
+        ],
+        "noble_source_status": [],
+        "status_retrieval": "incomplete",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-114690",
+        "url": "https://ubuntu.com/security/CVE-2026-114690",
+        "source_packages": [
+          "gcc-14"
+        ],
+        "matched_binary_packages": [
+          "libatomic1:amd64",
+          "libgcc-s1:amd64",
+          "libstdc++6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "gcc-14",
+            "status": "Vulnerable"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-114691",
+        "url": "https://ubuntu.com/security/CVE-2026-114691",
+        "source_packages": [
+          "gcc-14"
+        ],
+        "matched_binary_packages": [
+          "libatomic1:amd64",
+          "libgcc-s1:amd64",
+          "libstdc++6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "gcc-14",
+            "status": "Vulnerable"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-115455",
+        "url": "https://ubuntu.com/security/CVE-2026-115455",
+        "source_packages": [
+          "gcc-14"
+        ],
+        "matched_binary_packages": [
+          "libatomic1:amd64",
+          "libgcc-s1:amd64",
+          "libstdc++6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "gcc-14",
+            "status": "Vulnerable"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-115456",
+        "url": "https://ubuntu.com/security/CVE-2026-115456",
+        "source_packages": [
+          "gcc-14"
+        ],
+        "matched_binary_packages": [
+          "libatomic1:amd64",
+          "libgcc-s1:amd64",
+          "libstdc++6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "gcc-14",
+            "status": "Vulnerable"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-120664",
+        "url": "https://ubuntu.com/security/CVE-2026-120664",
+        "source_packages": [
+          "openssl"
+        ],
+        "matched_binary_packages": [
+          "libssl3t64:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "openssl",
+            "status": "Needs evaluation"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-120666",
+        "url": "https://ubuntu.com/security/CVE-2026-120666",
+        "source_packages": [
+          "openssl"
+        ],
+        "matched_binary_packages": [
+          "libssl3t64:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "openssl",
+            "status": "Vulnerable work in progress in 3.0.13-0ubuntu3.19~surge1"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-121481",
+        "url": "https://ubuntu.com/security/CVE-2026-121481",
+        "source_packages": [
+          "openssl"
+        ],
+        "matched_binary_packages": [
+          "libssl3t64:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "openssl",
+            "status": "Vulnerable, fix deferred"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-121757",
+        "url": "https://ubuntu.com/security/CVE-2026-121757",
+        "source_packages": [
+          "glibc"
+        ],
+        "matched_binary_packages": [
+          "libc6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "glibc",
+            "status": "Vulnerable, fix deferred"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-125709",
+        "url": "https://ubuntu.com/security/CVE-2026-125709",
+        "source_packages": [
+          "gcc-14"
+        ],
+        "matched_binary_packages": [
+          "libatomic1:amd64",
+          "libgcc-s1:amd64",
+          "libstdc++6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "gcc-14",
+            "status": "Vulnerable"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-145112",
+        "url": "https://ubuntu.com/security/CVE-2026-145112",
+        "source_packages": [
+          "glibc"
+        ],
+        "matched_binary_packages": [
+          "libc6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "glibc",
+            "status": "Vulnerable, fix deferred"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-159686",
+        "url": "https://ubuntu.com/security/CVE-2026-159686",
+        "source_packages": [
+          "gcc-14"
+        ],
+        "matched_binary_packages": [
+          "libatomic1:amd64",
+          "libgcc-s1:amd64",
+          "libstdc++6:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "gcc-14",
+            "status": "Needs evaluation"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-63387",
+        "url": "https://ubuntu.com/security/CVE-2026-63387",
+        "source_packages": [
+          "libevent"
+        ],
+        "matched_binary_packages": [
+          "libevent-2.1-7t64:amd64",
+          "libevent-core-2.1-7t64:amd64",
+          "libevent-pthreads-2.1-7t64:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "libevent",
+            "status": "Ignored changes too intrusive"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      },
+      {
+        "cve": "CVE-2026-95690",
+        "url": "https://ubuntu.com/security/CVE-2026-95690",
+        "source_packages": [
+          "openssl"
+        ],
+        "matched_binary_packages": [
+          "libssl3t64:amd64"
+        ],
+        "noble_source_status": [
+          {
+            "source_package": "openssl",
+            "status": "Vulnerable, fix deferred"
+          }
+        ],
+        "status_retrieval": "verified status rows",
+        "application_impact": "not established by this assessment",
+        "disposition": "component review required"
+      }
+    ]
+  },
+  "report_parser_checks": 10,
+  "independent_release_acceptance": null,
+  "limitations": [
+    "A source-package signal is not a confirmed application vulnerability.",
+    "No matching rule or false result is not proof of safety.",
+    "The full CVE feed was indexed; only its complete matching subset was schema-validated and evaluated.",
+    "One matched advisory page was unavailable; its source-package status remains unverified.",
+    "Embedded components, build toolchain, licenses and independent acceptance remain open.",
+    "The desktop Qt remediation requirement remains open."
+  ]
+}
