@@ -1,1 +1,4 @@
 src/clientversion.cpp export-subst
+
+# Unified-diff context retains upstream indentation and blank context lines.
+contrib/meglabit/mining/cashstratum-mainnet.patch -whitespace

@@ -35,6 +35,10 @@
   ],
   "preparation_changes": [
     {
+      "path": ".gitattributes",
+      "sha256": "8a8ba2d542a25ac3afb4a99b56889edf527212b7603cdce5d62618fe9d2a5404"
+    },
+    {
       "path": ".github/ISSUE_TEMPLATE/bug-report.yml",
       "sha256": "4017162ad9f34b072b52827a1664ebe99aa4834cc56a4a78e86c01c270da82d6"
     },
