@@ -140,7 +140,7 @@ public_testing_intro=f'''<section class="portal" id="public-testing" aria-labell
 <div><p class="eyebrow">For public testers</p><h2 id="public-testing-title">Start with a local trial</h2>
 <p>The public preview is source software for Ubuntu 24.04 x86-64. Build a node and command-line wallet, confirm two payments and recover an encrypted backup on an isolated chain on your own computer.</p>
 <p>No miner, purchase or account is required to download and test. Allow approximately 4 GiB available memory and 4 GiB free disk. The detailed guide includes setup commands, expected output and help with common errors.</p>
-<div class="button-row"><a class="button primary" href="/testing">Read the full tester guide {arrow}</a><a class="button" href="/testing#reporting">Report your result {arrow}</a></div></div>
+<div class="button-row"><a class="button primary" href="/testing">Read the full tester guide {arrow}</a><a class="button" href="/downloads">Public downloads {arrow}</a><a class="button" href="/testing#reporting">Report your result {arrow}</a></div></div>
 <div><p class="eyebrow">Understand this preview</p><h2>What is available today?</h2>
 <p><strong>Available:</strong> unsigned source downloads, an Ubuntu local payment and recovery trial, developer examples and a read-only release metadata API. Test coins have no monetary value.</p>
 <p><strong>Not available:</strong> a connected public testnet, public mining, mainnet, public explorer or binary installers. The map shows regional staging locations; it does not show public services you can join.</p>

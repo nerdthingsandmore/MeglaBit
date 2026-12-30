@@ -1,0 +1,57 @@
+MeglaBit — public test results
+30 December 2026 UTC
+
+Public downloads: https://meglabit.org/downloads
+Tester walkthrough: https://meglabit.org/testing
+Miner guide: https://meglabit.org/mining
+Source: https://github.com/nerdthingsandmore/MeglaBit
+Dated results: https://meglabit.org/status#dec30-regression
+Current progress: https://meglabit.org/roadmap
+
+WHAT PASSED
+
+Node: fresh Ubuntu build and hardening, 88 quick checks and all 17 functional
+scenarios. Two payments, encrypted recovery and restart passed at block 103.
+Both native builds: 12 cases, 59,196 assertions and 29,105 existing external
+correctness vectors each. These are the dedicated MeglaBit native tests.
+
+Private wallet: 30 widget cases, independently decoded QR output, actual GUI
+payments, encrypted restore, restart, watch-only and IPC closure checks.
+Qt: selected complete codec/XML/DOM suites, 5,050 passes and five expected
+upstream failures. OpenSSL: 4,528 functional tests across 349 recipe files.
+TLS: eight local interoperability cases, including wrong-hostname refusal.
+
+Website and SDK: 33 site/publisher checks, five SDK cases and four source guard
+cases. Eight live pages at six widths, keyboard/menu/copy behavior, no-script
+reading and motion preferences passed. Hosted Chromium, Firefox and Linux
+WebKit passed. Sixteen live automated accessibility scans found no violations;
+gradient contrast still needs manual review. This is not certification.
+
+All five recommended unsigned public downloads matched their recorded hashes.
+The source archive contains 2,986 verified files. The current repository has
+newer website documentation; the original source release remains frozen.
+
+Three owner-managed private staging nodes matched complete chain/work/UTXO at
+block 109, passed full chain checks and answered fresh peer requests. This does
+not establish independent public participation. Retained ASIC data replayed
+through block 604 and recovered its exact state. No new ASIC session occurred.
+
+PUBLIC ACCESS
+
+Source, the local Ubuntu trial, developer examples, guides, release metadata
+and these results are public now. No account or payment is needed to download.
+The connected public testnet, public Stratum pool and mainnet are not running.
+There is no public mining URL, worker login or approved payout service yet.
+Signed binary installers are not published. Never use real funds in this trial.
+
+STILL OPEN
+
+The separate private 24-hour trial is running. At its latest checkpoint it had
+12 completed batches and 2,160 confirmed payments; full duration is not yet
+verified. Earliest full completion: 31 December 2026 at 03:55:57 UTC.
+Native Windows/macOS, fresh physical mining, component/license review,
+independent acceptance, release signing and final public-network settings
+remain outstanding. Use the live roadmap for later status changes.
+
+Machine-readable snapshot:
+https://meglabit.org/reports/qa-20261230-v1.json

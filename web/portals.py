@@ -85,6 +85,8 @@ def testing_body(arrow,data):
         'python3 -IB contrib/meglabit/check_qa.py')
     trial=command('local-trial','From the same source directory',
         'python3 -IB contrib/meglabit/public-testing/smoke.py \\\n  --build ../meglabit-preview-build --work ../meglabit-demo-trial')
+    download_rows=''.join('<tr><th scope="row"><a href="'+escape(a['url'])+'">'+escape(a['name'])+'</a></th><td>'+format(a['bytes'],',')+' bytes</td></tr>' for a in data['artifacts'])
+    checksum_rows=''.join('<dt>'+escape(a['name'])+'</dt><dd><code>'+escape(a['sha256'])+'</code></dd>' for a in data['artifacts'])
     return f'''<div class="wrap portal testing-portal">
 <section class="portal-intro"><p class="eyebrow">Public tester guide · Updated 30 December 2026</p>
 <h1>Try MeglaBit.<br>Know what to expect.</h1>
@@ -93,7 +95,13 @@ def testing_body(arrow,data):
 <a class="button" href="{escape(kit['url'])}">Download testing kit {arrow}</a></div>
 <p class="notes">No purchase, ASIC, server login or firewall change is needed. Downloads and local tests need no account. Test coins have no monetary value.</p></section>
 <div class="scope-strip" role="group" aria-label="Testing scope"><span><b>Available now</b> Local source testing</span><span><b>Platform</b> Ubuntu 24.04 x86-64</span><span><b>Public testnet</b> Closed</span><span><b>Mainnet</b> Not launched</span></div>
-<nav class="button-row" aria-label="Tester guide contents"><a class="button" href="#before-you-start">Requirements</a><a class="button" href="#testing-steps">Commands</a><a class="button" href="#expected-results">Pass checklist</a><a class="button" href="#troubleshooting">Troubleshooting</a><a class="button" href="#reporting">Send a result</a></nav>
+<nav class="button-row" aria-label="Tester guide contents"><a class="button" href="#downloads">Public downloads</a><a class="button" href="#before-you-start">Requirements</a><a class="button" href="#testing-steps">Commands</a><a class="button" href="#expected-results">Pass checklist</a><a class="button" href="#troubleshooting">Troubleshooting</a><a class="button" href="#reporting">Send a result</a></nav>
+<section id="downloads" aria-labelledby="downloads-title"><p class="eyebrow">Published and available now</p><h2 id="downloads-title">Public downloads</h2>
+<p>Download the source, offline Git history or testing kit directly. These are the verified <strong>unsigned local-regtest preview</strong> files for Ubuntu 24.04 x86-64. The kit contains instructions and developer examples; it is not a compiled wallet installer.</p>
+<table><caption>Published source preview and guide kit · no account required</caption><thead><tr><th scope="col">Download</th><th scope="col">File size</th></tr></thead><tbody>{download_rows}</tbody></table>
+<details><summary>Show SHA-256 checksums for all five files</summary><dl class="receipt">{checksum_rows}</dl><p>Compare the complete hash after downloading. An unsigned checksum checks the bytes; it does not authenticate a release signer.</p></details>
+<div class="button-row"><a class="button" href="/reports/qa-20261230-v1.txt">Read public QA report {arrow}</a><a class="button" href="/reports/qa-20261230-v1.json">QA results as JSON {arrow}</a></div>
+<p class="notes">Source and documentation are public. Connected testnet access, public mining and signed binary installers require separate release steps. <a href="/mining">Check mining availability</a> or <a href="/roadmap">follow progress</a>.</p></section>
 <div class="api-layout"><div>
 <section id="before-you-start"><p class="eyebrow">What you are testing</p><h2>A small blockchain on your computer</h2>
 <p>MeglaBit is a proof-of-work digital cash project. A node checks blocks and transactions; a wallet manages the keys used to spend coins. In this preview, <strong>regtest</strong> means an isolated test chain. The trial starts its own nodes on loopback and generates blocks in software. You are not joining an online network or mining valuable coins.</p>

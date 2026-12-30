@@ -66,3 +66,5 @@ publisher is operated outside this public source preview.
 Code follows the repository's MIT license. The map uses Natural Earth public-
 domain land polygons. Project coin and brand artwork is provided for MeglaBit.
 Third-party QA dependencies retain their own licenses.
+
+The public download entry point is https://meglabit.org/downloads, which redirects to the tester guide’s complete download section. Two aggregate-only QA snapshots are included as qa-20261230-v1.txt and qa-20261230-v1.json. The example Nginx config exposes only their exact report routes with GET/HEAD. They are dated reports, not live network state or new release approvals.

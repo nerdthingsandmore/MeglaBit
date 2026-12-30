@@ -10,6 +10,8 @@ Test coins have no monetary value.
 The local trial also checks that failed RPC cookie writes and publication errors
 stop startup. The ordinary payment trial verifies successful cookie authentication.
 
+Public resources: [downloads](https://meglabit.org/downloads), [tester guide](https://meglabit.org/testing), [miner guide](https://meglabit.org/mining) and [dated QA results](https://meglabit.org/reports/qa-20261230-v1.txt). Source and local testing are open; a connected public testnet, public mining and signed binary installers are separate release steps.
+
 ## Build and test
 
 Use **Ubuntu 24.04 x86-64** with a regular user account. Allow about 4 GiB of

@@ -1,0 +1,100 @@
+{
+  "schema": "meglabit-public-qa-v1",
+  "as_of": "2026-12-30T10:13:58.827956+00:00",
+  "scope": "Local Ubuntu regtest, private wallet trial, public website, source downloads and owner-managed private staging",
+  "source": {
+    "current_default": "db7da145f409202dbc32fb144b7908d08c554ad8",
+    "native_regression_baseline": "bb95fa2432ea92c22835e9739fdd7263e1a159b2",
+    "frozen_release": "489f9fc998e69e114bb83e90e684fe4ea5995698",
+    "repository": "https://github.com/nerdthingsandmore/MeglaBit"
+  },
+  "results": {
+    "quick_checks": 88,
+    "functional_scenarios": 17,
+    "native_cases_per_build": 12,
+    "native_assertions_per_build": 59196,
+    "external_correctness_vectors_per_build": 29105,
+    "wallet_widget_cases": 30,
+    "independent_qr_decoder": true,
+    "encrypted_recovery_and_restart": true,
+    "selected_qt_codec_xml_passes": 5050,
+    "qt_expected_upstream_failures": 5,
+    "openssl_functional_tests": 4528,
+    "openssl_recipe_files": 349,
+    "tls_interoperability_cases": 8,
+    "source_guard_cases": 4,
+    "sdk_cases": 5,
+    "site_and_publisher_cases": 33,
+    "hosted_libevent_cases": 54,
+    "public_downloads_verified": 5,
+    "exported_source_files_verified": 2986,
+    "live_web_pages": 8,
+    "live_viewport_widths": [
+      320,
+      390,
+      760,
+      761,
+      1024,
+      1440
+    ],
+    "hosted_browser_engines": [
+      "Chromium",
+      "Firefox",
+      "Linux WebKit"
+    ],
+    "live_automated_accessibility_scans": 16,
+    "reported_automated_violations": 0,
+    "manual_accessibility_review_remaining": [
+      "Gradient color contrast"
+    ],
+    "all_345_stars_checked_at_five_widths": true,
+    "three_map_pins_checked": true,
+    "retained_asic_fixture_height": 604,
+    "fresh_hardware_session": false,
+    "regional_staging_nodes": 3,
+    "regional_chain_height": 109,
+    "complete_chain_and_utxo_agreement": true
+  },
+  "ci": {
+    "node": {
+      "run": 52725476519,
+      "url": "https://github.com/nerdthingsandmore/MeglaBit/actions/runs/52725476519",
+      "result": "success"
+    },
+    "site": {
+      "run": 52725476502,
+      "url": "https://github.com/nerdthingsandmore/MeglaBit/actions/runs/52725476502",
+      "result": "success"
+    }
+  },
+  "endurance": {
+    "observed_at": "2026-12-30T10:11:07.873297+00:00",
+    "status": "running",
+    "completed_batches": 12,
+    "confirmed_payments": 2160,
+    "full_24_hours_verified": false,
+    "earliest_full_completion": "2026-12-31T03:55:57Z"
+  },
+  "availability": {
+    "source_and_local_testing": true,
+    "connected_public_testnet": false,
+    "public_mining": false,
+    "mainnet": false,
+    "signed_binary_installers": false
+  },
+  "limitations": [
+    "Native Windows and macOS are deferred.",
+    "The retained ASIC data was replayed; no new physical-miner session was performed.",
+    "Private regional hosts are managed by the project; independent public participation is not established.",
+    "Component, licensing, independent acceptance and release signing remain open.",
+    "Automated accessibility checks are not certification; gradient contrast needs manual review.",
+    "Public network settings and mining access terms remain to be finalized."
+  ],
+  "links": {
+    "downloads": "https://meglabit.org/downloads",
+    "tester_guide": "https://meglabit.org/testing",
+    "miner_guide": "https://meglabit.org/mining",
+    "results": "https://meglabit.org/status#dec30-regression",
+    "roadmap": "https://meglabit.org/roadmap"
+  }
+}

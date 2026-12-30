@@ -64,7 +64,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "2d9edd261c2911f7861b06645703de7d368a54ddf2948f94b14714839a85ad80"
+      "sha256": "596e947156c30657a40682c8b39e6dc38af770b4742a98db6b2cef0663edb9eb"
     },
     {
       "path": "SECURITY.md",
@@ -132,7 +132,7 @@
     },
     {
       "path": "web/README.md",
-      "sha256": "3169b627e139ee1f183c9f0207a0fd441ccb52c31cd69b56d9497c807cf04a5b"
+      "sha256": "e1565bc090b87926770c1cdb0f2e40a1eef20e227a4103e5020c0d97b465e755"
     },
     {
       "path": "web/apple-touch-icon.png",
@@ -140,7 +140,7 @@
     },
     {
       "path": "web/build.py",
-      "sha256": "fd63f886d4073239659a2a54c3960ddca3629a03e5df4eef932a90f72dd70e3a"
+      "sha256": "f3f41ccd56e69d100053b067793dbeaed4d71ee8f74826f1fa53f6d4f743180a"
     },
     {
       "path": "web/check_stars.py",
@@ -228,7 +228,7 @@
     },
     {
       "path": "web/nginx.conf",
-      "sha256": "196100ea6d19851b21896b49b277e7a53e09bcd7bda24d83982d3fffd06a0e7e"
+      "sha256": "ec8036734e60c47f18187e654e395aafb276093f0449da20977915deaf99d3a2"
     },
     {
       "path": "web/overview-v4.css",
@@ -240,11 +240,19 @@
     },
     {
       "path": "web/portals.py",
-      "sha256": "e42bf86bf770c1358cdbcf0392a6997a22bc12998827d38d9a786b0a42826404"
+      "sha256": "2ee4de5aebf79150f944252f4cd95d075a0f7ef342d88cfb784601c0763f9a09"
     },
     {
       "path": "web/public-release.json",
       "sha256": "0d7587a59c03194ce390b5bef55c64205f293f207db527f9c4bc2189bfad1a46"
+    },
+    {
+      "path": "web/qa-20261230-v1.json",
+      "sha256": "002c2bd43c8a3d656a6ff2ded764af64ca4f7d0913c7f2a7b85dd4ae67c8d82e"
+    },
+    {
+      "path": "web/qa-20261230-v1.txt",
+      "sha256": "6c973a3fd2124c130eaffcb17fbecadf001e5d7f2154e7cf263cec7f79e672bb"
     },
     {
       "path": "web/roadmap.ids",
