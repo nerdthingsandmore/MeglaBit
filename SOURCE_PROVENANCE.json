@@ -68,7 +68,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "027281da32297c7565e8938718151f289511d60a17d98e55ef85ee895c9aced6"
+      "sha256": "102aa39ec9c4a8b97384481f57bda19ea1b38733c11143b6d65110b794e636df"
     },
     {
       "path": "SECURITY.md",
@@ -85,6 +85,10 @@
     {
       "path": "contrib/meglabit/mining/README.md",
       "sha256": "e8e4ac509a546b9619a7f9958d08a1e474c951e6ecca1ebc901b8c599c3595c9"
+    },
+    {
+      "path": "contrib/meglabit/mining/bootstrap_mainnet.py",
+      "sha256": "57868bdd599a43ca608ae9c9e222214b9d9d87d1ceab3553748a8736ae4cf030"
     },
     {
       "path": "contrib/meglabit/mining/build_gateway.py",
@@ -112,7 +116,7 @@
     },
     {
       "path": "contrib/meglabit/public-testing/mainnet_startup.py",
-      "sha256": "72de21bcd2acbdbd04575cb99ea9397f0cb17612fd2035dccd5699108c4f907a"
+      "sha256": "9c1e24f4427a52d72367eae59e067fe77755879406f67ebbd01ef1466c040f80"
     },
     {
       "path": "contrib/meglabit/public-testing/smoke.py",
@@ -155,8 +159,12 @@
       "sha256": "46eae12e28ac7ce027687809f9a69d389481f85cb1479655a0cfc04324cbd1e0"
     },
     {
+      "path": "doc/meglabit/mainnet-production.json",
+      "sha256": "637e873d88339ac1d8b517dfb5ababc17e78c68476150ed94a975b1bf7330d05"
+    },
+    {
       "path": "doc/meglabit/mainnet-profile.md",
-      "sha256": "3a695371e1797d3f0b69dd1160a92d067df71c22f1dcd638cce6450847bf34f8"
+      "sha256": "e5af04f74fa6373459ba930c717fefbc2b240bd7ebeb19e753650eb15473b378"
     },
     {
       "path": "doc/meglabit/public-testing.md",
@@ -224,7 +232,7 @@
     },
     {
       "path": "src/meglabit_mainnet_release.cpp",
-      "sha256": "a61a1c0abd46201d074b2af760a344900dc0b53f87329d56a09fe76129ae8152"
+      "sha256": "ea7a4d56e1094130d5dd9a5de7e590af0c4fd8c5575a6b8453954170f803dfe3"
     },
     {
       "path": "src/pow.cpp",
@@ -252,11 +260,19 @@
     },
     {
       "path": "src/test/meglabit_mainnet_launch_tests.cpp",
-      "sha256": "7081b090873a05e23941a852c373d0d4d6edf07001c1df056d1e696daabe0334"
+      "sha256": "eb798715f2ead97f20d8a72ebf17426e52114c10159b86c479eae5e28769ebc7"
     },
     {
       "path": "src/test/meglabit_mainnet_profile_tests.cpp",
-      "sha256": "c94f8b0ba099194ab991b45d74602efb73f2adc637078b486bc63c02a2e60e41"
+      "sha256": "f22267e391f9eff6516b3fbc5f69e401811310a6c76c43f50649a0c4665c015b"
+    },
+    {
+      "path": "src/test/meglabit_tests.cpp",
+      "sha256": "66672987bdf428439ea6b4d847da3dd54b79fd1510e11a851af8b89e0e01d175"
+    },
+    {
+      "path": "test/functional/feature_meglabit_regtest.py",
+      "sha256": "748c65d9de9697ae6f23fd1ad6d6fa52b51262177d926b80431636ab69936935"
     },
     {
       "path": "web/.gitignore",
@@ -479,7 +495,7 @@
       "sha256": "ceafa26ffd923884b1d147537eb5a75d3f01347635971e1045a1627172ae8905"
     }
   ],
-  "publication_scope": "source-only-local-regtest",
+  "publication_scope": "source-only-mainnet-activation",
   "binary_release_approved": false,
   "public_platform_overlay": {
     "base_source": "489f9fc998e69e114bb83e90e684fe4ea5995698",
@@ -505,8 +521,15 @@
     "public_network_enabled": false
   },
   "mainnet_launch_overlay": {
-    "scope": "Canonical beacon/genesis verification and trusted-profile startup integration under development",
-    "production_profile_populated": false,
+    "scope": "Owner-authorized compiled mainnet activation; public future-round proof remains required",
+    "production_profile_populated": true,
     "real_mainnet_live": false
+  },
+  "mainnet_activation_overlay": {
+    "compiled_production_profile": true,
+    "future_round": 35287912,
+    "public_commitment": "2ca91a9fe3b945e0757cc8ad1ec3b90b703a7e32fb0733cfd62543e6fddce838",
+    "real_mainnet_live": false,
+    "independent_acceptance_claimed": false
   }
 }

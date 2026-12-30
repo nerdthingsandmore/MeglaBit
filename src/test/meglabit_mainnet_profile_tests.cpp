@@ -132,7 +132,7 @@ BOOST_AUTO_TEST_CASE(network_inputs_and_known_collision_checks) {
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
         n = CandidateNetwork(); n.p2p_port = p->GetDefaultPort();
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-        n = CandidateNetwork(); n.rpc_port = CreateBaseChainParams(chain)->RPCPort();
+        n = CandidateNetwork(); n.rpc_port = CreateInheritedBaseChainParams(chain)->RPCPort();
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
         // Different address/key roles must not reuse another network's bytes either.
         for (size_t own = 0; own < n.base58_prefixes.size(); ++own) {
@@ -178,6 +178,8 @@ BOOST_AUTO_TEST_CASE(candidate_construction_cannot_select_a_network) {
     BOOST_CHECK(Params().GenesisBlock().GetHash() == before);
     BOOST_CHECK_EQUAL(Params().NetworkIDString(), CBaseChainParams::REGTEST);
     BOOST_CHECK_EQUAL(BaseParams().RPCPort(), 29443);
-    BOOST_CHECK_THROW(SelectBaseParams(CBaseChainParams::MAIN), std::runtime_error);
+    BOOST_CHECK_NO_THROW(SelectBaseParams(CBaseChainParams::MAIN));
+    BOOST_CHECK_EQUAL(BaseParams().RPCPort(), 19332);
+    SelectParams(CBaseChainParams::REGTEST);
 }
 BOOST_AUTO_TEST_SUITE_END()

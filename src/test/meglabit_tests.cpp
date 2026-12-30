@@ -29,6 +29,21 @@
 
 const std::function<std::string(const char *)> G_TRANSLATION_FUN = nullptr;
 
+namespace {
+struct IsolatedMainnetTestData {
+    fs::path path;
+    IsolatedMainnetTestData() {
+        path = fs::temp_directory_path() / fs::unique_path("megb-native-%%%%-%%%%");
+        fs::create_directory(path); gArgs.ForceSetArg("-datadir", path.string()); ClearDatadirCache();
+    }
+    ~IsolatedMainnetTestData() {
+        SelectParams(CBaseChainParams::REGTEST);
+        gArgs.ClearArg("-datadir"); ClearDatadirCache(); fs::remove_all(path);
+    }
+};
+}
+BOOST_GLOBAL_FIXTURE(IsolatedMainnetTestData);
+
 BOOST_AUTO_TEST_SUITE(meglabit_tests)
 
 namespace {

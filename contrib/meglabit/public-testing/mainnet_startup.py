@@ -105,10 +105,10 @@ def run(build,work):
     for i,arg in enumerate(OVERRIDES):
         refusal(f'cli-override-{i}',extra=(arg+'=0',))
         refusal(f'config-override-{i}',config='[main]\n'+arg[1:]+'=0\n')
-    # The normal release has no selected production profile, even with a valid fixture proof.
+    # The real production profile must refuse the historical fixture proof.
     ordinary=work/'ordinary';ordinary.mkdir(mode=0o700);(ordinary/'mainnet.proof').write_bytes(proof)
     r=subprocess.run([str(build/'src/meglabitd'),'-datadir='+str(ordinary),'-listen=0','-connect=0'],capture_output=True,text=True,timeout=15)
-    require(r.returncode==1 and 'supports only -regtest' in r.stderr and not (ordinary/'mainnet').exists(),'A fixture enabled the ordinary release')
+    require(r.returncode==1 and 'Wrong mainnet proof domain, commitment or round' in r.stderr and not (ordinary/'mainnet').exists(),'A fixture enabled the ordinary release')
     public_tool=work/'ordinary-tool-proof';r=subprocess.run([str(build/'src/meglabit-proof'),str(beacon),str(public_tool)],capture_output=True,text=True,timeout=15)
     require(r.returncode==1 and not public_tool.exists(),'Normal proof utility used unaccepted fixture inputs')
     p=ports(4);nodes=[Node(build,work/'node-a',proof,p[0],p[1]),Node(build,work/'node-b',proof,p[2],p[3])]
@@ -151,7 +151,7 @@ def run(build,work):
         result={'schema':'meglabit-mainnet-startup-fixture-v1','scope':'historical isolated fixture only','native_network_id':'main','proof_verified_before_startup':True,'prestartup_negative_cases':negative,
                 'proof_utility_invalid_cases':len(bad_records)+1,'genesis':GENESIS,'matching_peers':2,'height':0,'first_reward_bits':'1d00ffff','first_reward_atomic':2500000000,
                 'first_template_verified':True,'one_day_delayed_first_job_verified':True,'default_stale_tip_refused':True,'expired_bootstrap_grace_refused':True,'disconnected_template_refused':True,'mainnet_cashaddr_verified':True,'encrypted_backup_created':True,'mainnet_cli_verified':True,
-                'proof_required_again_after_restart':True,'normal_release_not_enabled':True,'real_mainnet_tested':False,'hardware_work_tested':False,'public_mining_started':False}
+                'proof_required_again_after_restart':True,'normal_release_rejects_historical_fixture':True,'real_mainnet_tested':False,'hardware_work_tested':False,'public_mining_started':False}
         (work/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS isolated compiled-profile startup, first job, peer agreement, wallet/CLI and proof/override refusals.')
     finally:
         for node in reversed(nodes):node.stop()

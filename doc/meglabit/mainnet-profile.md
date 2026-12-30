@@ -2,7 +2,7 @@
 
 `meglabit_mainnet_profile` constructs explicit candidate consensus settings and
 checks connection/encoding metadata. It does not select a network or enable
-mainnet. The default daemon remains regtest-only.
+mainnet. The activation branch now includes the production profile in `mainnet-production.json`; ordinary startup still requires its actual verified proof.
 
 This replaces reliance on inherited upstream mainnet defaults for the parameter
 construction layer. Inputs are required for initial work, ASERT half-life,
@@ -31,11 +31,10 @@ bytes. Address/key collision checks compare every encoding role across inherited
 profiles, including a new address prefix matching an inherited script prefix.
 
 
-The release source returns no compiled production profile until its actual fields
-and future-round commitment are accepted. Config files, environment variables and
+The owner requested activation on 30 December 2026. The release source contains
+the published production profile and future-round commitment. Config files, environment variables and
 CLI arguments cannot replace that profile. A populated source profile is verified
-before mainnet chain parameters/data are selected. The normal release keeps its
-regtest behavior while the profile is absent.
+before mainnet chain parameters/data are selected. Regtest remains separately available with `-regtest`.
 
 `mainnet.proof` is an exact 128-byte regular file: ASCII `MBMN0002`, raw 32-byte
 commitment SHA-256, uint64 big-endian round, compressed 48-byte signature and raw
@@ -74,7 +73,7 @@ release evidence; a digest alone does not establish them.
 The separate `meglabit-proof` utility accepts `BEACON_JSON NEW_OUTPUT_PROOF`.
 It uses only the compiled profile, validates the exact public JSON fields and BLS
 proof, reconstructs genesis, then writes an owner-only new file. Existing outputs
-are preserved. It refuses operation while the actual release profile is absent.
+are preserved. It refuses any beacon not matching the compiled release profile.
 No external verifier executable, URL, private key or runtime profile is trusted.
 
 `meglabit-mainnet-fixture`, `meglabit-mainnet-client-fixture` and
@@ -94,3 +93,10 @@ checked for bounded canonical/routable entries but does not enter the commitment
 The historical test checks fresh, one-day-delayed and expired bootstrap cases.
 An operator may set a bounded 172800-second tip-age policy during bootstrap; this
 does not relax work validation. Default stale-tip protection remains unchanged.
+
+Production activation uses 300-second spacing, a 7200-second ASERT half-life,
+first rewarded bits 1a280830 and the 6 TH/s planning reference. The first target
+is fixed; later ASERT targets use the committed genesis clock. A late first
+miner can therefore encounter faster subsequent blocks during catch-up. Reward
+maturity is 100 blocks, not a guaranteed wall-clock duration. The real future
+proof, production deployment and actual ASIC results are separate evidence.

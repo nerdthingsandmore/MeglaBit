@@ -138,8 +138,17 @@ BOOST_AUTO_TEST_CASE(proof_file_shape_and_type) {
     BOOST_CHECK_THROW(megb::ReadMainnetProof(path), std::invalid_argument);
 #endif
 }
-BOOST_AUTO_TEST_CASE(production_profile_is_not_filled_with_fixture_values) {
-    BOOST_CHECK(!megb::CompiledMainnetProfile());
+BOOST_AUTO_TEST_CASE(production_profile_is_distinct_and_commitment_checked) {
+    BOOST_REQUIRE(megb::CompiledMainnetProfile());
+    const auto &production = *megb::CompiledMainnetProfile();
+    BOOST_CHECK_EQUAL(HexStr(megb::MainnetCommitmentDigest(production)),
+                      "2ca91a9fe3b945e0757cc8ad1ec3b90b703a7e32fb0733cfd62543e6fddce838");
+    BOOST_CHECK(production.commitment_sha256 == megb::MainnetCommitmentDigest(production));
+    BOOST_CHECK_NO_THROW(megb::ValidateMainnetNetwork(production.network));
+    BOOST_CHECK_NO_THROW(megb::ValidateMainnetConsensusPolicy(production.work, production.activation));
+    BOOST_CHECK(production.commitment_sha256 != megb_fixture::Profile().commitment_sha256);
+    BOOST_CHECK_EQUAL(production.work.first_reward_bits, 0x1a280830U);
+    BOOST_CHECK_THROW(megb::VerifyMainnetGenesis(production, megb_fixture::Proof(megb_fixture::Profile())), std::invalid_argument);
     SelectParams(CBaseChainParams::REGTEST);
     const auto before = Params().GenesisBlock().GetHash();
     BOOST_CHECK_THROW(SelectParams(CBaseChainParams::MAIN), std::runtime_error);

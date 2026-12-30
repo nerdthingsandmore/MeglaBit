@@ -1,0 +1,79 @@
+{
+  "schema": "meglabit-mainnet-commitment-v2",
+  "network": "main",
+  "cashaddr_prefix": "meglabit",
+  "beacon_chain": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+  "beacon_scheme": "bls-unchained-g1-rfc9380",
+  "beacon_round": 35287912,
+  "beacon_utc": "2026-12-30T21:45:00+00:00",
+  "header_time": 1798667100,
+  "commitment_sha256": "2ca91a9fe3b945e0757cc8ad1ec3b90b703a7e32fb0733cfd62543e6fddce838",
+  "commitment_bytes": 640,
+  "economics": {
+    "spacing_seconds": 300,
+    "genesis_reward_atomic": 0,
+    "initial_reward_atomic": 2500000000,
+    "rewarded_halving_interval": 420000,
+    "maximum_atomic": 2100000000000000
+  },
+  "work": {
+    "pow_limit": "00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "first_reward_bits": "1a280830",
+    "asert_half_life_seconds": 7200,
+    "reference_hashrate_th_s": 6,
+    "connected_hashrate_verified": false
+  },
+  "activation": {
+    "bip16": 0,
+    "bip34": 1,
+    "bip65": 0,
+    "bip66": 0,
+    "csv": 1,
+    "uahf": 0,
+    "daa": 0,
+    "magnetic": 0,
+    "graviton": 0,
+    "phonon": 0,
+    "upgrade9": 0,
+    "upgrade10": 0,
+    "upgrade11": 0,
+    "upgrade12": 0
+  },
+  "activation_time": {
+    "axion": 0,
+    "upgrade2027": 4294967296
+  },
+  "block_size_floor": 32000000,
+  "generated_block_percent": 50,
+  "network_identity": {
+    "disk_magic": "ce4d4742",
+    "wire_magic": "d74d4742",
+    "p2p_port": 19333,
+    "rpc_port": 19332,
+    "onion_port": 19334,
+    "legacy_pubkey": "32",
+    "legacy_script": "3f",
+    "private_key": "b2",
+    "extended_public": "0470bc01",
+    "extended_secret": "0470bc02"
+  },
+  "genesis": {
+    "message": "MeglaBit public mining starts at block 1",
+    "bits": "1f0fffff",
+    "work_limit": "000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "counters": 4096,
+    "nonces_per_counter": 4096,
+    "reward_atomic": 0
+  },
+  "discovery": {
+    "fixed_peers": [
+      "135.126.197.16:19333",
+      "169.58.9.231:19333",
+      "66.42.52.242:19333"
+    ],
+    "excluded_from_commitment": true
+  },
+  "launch_authorization": "Owner requested activation of all services on 30 December 2026",
+  "release_signing_or_independent_acceptance_claimed": false,
+  "mainnet_live_at_publication": false
+}

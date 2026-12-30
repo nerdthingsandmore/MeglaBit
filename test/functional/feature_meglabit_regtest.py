@@ -181,7 +181,7 @@ class MeglaBitRegtest(BitcoinTestFramework):
             result = subprocess.run([self.options.bitcoind, f"-datadir={unsupported}", *flags],
                                     capture_output=True, text=True, timeout=15)
             assert result.returncode != 0
-            assert "supports only -regtest" in result.stderr
+            assert ("proof" in result.stderr.lower()) if not flags else ("supports only -regtest" in result.stderr)
         for option in ("-axionactivationtime", "-upgrade2027activationtime"):
             result = subprocess.run([self.options.bitcoind, f"-datadir={unsupported}",
                                      "-regtest", f"{option}=0"],
