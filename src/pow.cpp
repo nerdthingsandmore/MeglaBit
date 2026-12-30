@@ -418,9 +418,13 @@ bool CheckProofOfWork(const BlockHash &hash, uint32_t nBits,
 
     bnTarget.SetCompact(nBits, &fNegative, &fOverflow);
 
+    // A committed MEGB ceremony limit applies only to its exact genesis hash.
+    // Every other header, including height one, uses the ordinary work limit.
+    const uint256 &limit = params.genesisPowLimit && hash == params.hashGenesisBlock
+        ? *params.genesisPowLimit : params.powLimit;
     // Check range
     if (fNegative || bnTarget == 0 || fOverflow ||
-        bnTarget > UintToArith256(params.powLimit)) {
+        bnTarget > UintToArith256(limit)) {
         return false;
     }
 

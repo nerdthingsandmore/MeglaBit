@@ -46,6 +46,8 @@ private:
  */
 std::unique_ptr<CBaseChainParams>
 CreateBaseChainParams(const std::string &chain);
+// Original defaults for collision checks only; never selects an active chain.
+std::unique_ptr<CBaseChainParams> CreateInheritedBaseChainParams(const std::string &chain);
 
 /**
  * Set the arguments for chainparams.

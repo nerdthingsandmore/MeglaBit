@@ -42,8 +42,8 @@ bool SeedName(const std::string &name) {
 } // namespace
 
 namespace megb {
-Consensus::Params BuildMainnetConsensus(const MainnetWorkPolicy &work,
-                                      const MainnetActivationPolicy &activation) {
+void ValidateMainnetConsensusPolicy(const MainnetWorkPolicy &work,
+                                   const MainnetActivationPolicy &activation) {
     const auto limit = UintToArith256(work.pow_limit);
     Require(limit > 0 && (limit >> 224) == 0,
             "Mainnet work limit must satisfy the existing ASERT representation bound");
@@ -54,13 +54,8 @@ Consensus::Params BuildMainnetConsensus(const MainnetWorkPolicy &work,
             target.GetCompact() == work.first_reward_bits,
             "Mainnet first reward target is invalid, noncanonical or exceeds its limit");
     Require(work.asert_half_life_seconds > 0, "Mainnet ASERT half-life is missing or invalid");
-    Require(!work.committed_genesis_hash.IsNull(), "Mainnet genesis commitment is missing");
     Require(work.genesis_time > 0 && work.genesis_time <= std::numeric_limits<uint32_t>::max(),
             "Mainnet genesis time must fit the block header");
-    for (const auto &chain : InheritedNetworks()) {
-        Require(work.committed_genesis_hash != CreateChainParams(chain)->GetConsensus().hashGenesisBlock,
-                "Mainnet must not reuse an inherited or development genesis");
-    }
     const std::array<int, 14> heights{
         activation.bip16, activation.bip34, activation.bip65, activation.bip66, activation.csv,
         activation.uahf, activation.daa, activation.magnetic, activation.graviton, activation.phonon,
@@ -77,6 +72,22 @@ Consensus::Params BuildMainnetConsensus(const MainnetWorkPolicy &work,
             activation.generated_block_percent > 0 && activation.generated_block_percent <= 100,
             "Mainnet generated-block percentage is invalid");
 
+}
+
+Consensus::Params BuildMainnetConsensus(const MainnetWorkPolicy &work,
+                                      const MainnetActivationPolicy &activation) {
+    ValidateMainnetConsensusPolicy(work, activation);
+    Require(!work.committed_genesis_hash.IsNull(), "Mainnet genesis commitment is missing");
+    for (const auto &chain : InheritedNetworks()) {
+        Require(work.committed_genesis_hash != CreateChainParams(chain)->GetConsensus().hashGenesisBlock,
+                "Mainnet must not reuse an inherited or development genesis");
+    }
+    return MainnetConsensusTemplate(work, activation);
+}
+
+Consensus::Params MainnetConsensusTemplate(const MainnetWorkPolicy &work,
+                                         const MainnetActivationPolicy &activation) {
+    ValidateMainnetConsensusPolicy(work, activation);
     auto result = Consensus::Params();
     result.hashGenesisBlock = work.committed_genesis_hash;
     result.nSubsidyHalvingInterval = 420000;
@@ -117,7 +128,9 @@ void ValidateMainnetNetwork(const MainnetNetworkPolicy &network) {
             network.disk_magic != network.wire_magic, "Mainnet disk/wire identities are incomplete or equal");
     Require(network.p2p_port >= 1024 && network.p2p_port <= 65535 &&
             network.rpc_port >= 1024 && network.rpc_port <= 65535 &&
-            network.p2p_port != network.rpc_port, "Mainnet listener ports are invalid or equal");
+            network.onion_port >= 1024 && network.onion_port <= 65535 &&
+            network.p2p_port != network.rpc_port && network.onion_port != network.p2p_port &&
+            network.onion_port != network.rpc_port, "Mainnet listener ports are invalid or equal");
     Require(network.cashaddr_prefix == "meglabit", "Mainnet requires the confirmed meglabit CashAddr prefix");
     std::set<std::vector<uint8_t>> encodings;
     for (size_t i = 0; i < network.base58_prefixes.size(); ++i) {
@@ -133,12 +146,12 @@ void ValidateMainnetNetwork(const MainnetNetworkPolicy &network) {
     }
     for (const auto &chain : InheritedNetworks()) {
         const auto params = CreateChainParams(chain);
-        const auto base = CreateBaseChainParams(chain);
+        const auto base = CreateInheritedBaseChainParams(chain);
         Require(network.disk_magic != params->DiskMagic() && network.disk_magic != params->NetMagic() &&
                 network.wire_magic != params->DiskMagic() && network.wire_magic != params->NetMagic(),
                 "Mainnet identity collides with an inherited or development network");
         for (const int port : {params->GetDefaultPort(), int(base->RPCPort()), int(base->OnionServiceTargetPort())}) {
-            Require(network.p2p_port != port && network.rpc_port != port,
+            Require(network.p2p_port != port && network.rpc_port != port && network.onion_port != port,
                     "Mainnet port collides with an inherited or development default");
         }
         for (const auto &prefix : network.base58_prefixes) {

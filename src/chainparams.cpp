@@ -6,6 +6,7 @@
 
 #include <chainparams.h>
 #include <rehearsal.h>
+#include <meglabit_mainnet_launch.h>
 
 #include <chainparamsconstants.h>
 #include <chainparamsseeds.h>
@@ -1291,6 +1292,16 @@ std::unique_ptr<CChainParams> CreateChainParams(const std::string &chain) {
 }
 
 void SelectParams(const std::string &network) {
+    if (network == CBaseChainParams::MAIN && megb::CompiledMainnetProfile()) {
+        gArgs.SelectConfigNetwork(network);
+        megb::RejectMainnetConsensusOverrides();
+        // Verify before selecting global parameters or creating chain/wallet data.
+        const auto proof = megb::ReadMainnetProof(GetDataDir(false) / "mainnet.proof");
+        auto verified = megb::CreateVerifiedMainnetParams(*megb::CompiledMainnetProfile(), proof);
+        SelectBaseParams(network);
+        globalChainParams = std::move(verified);
+        return;
+    }
     SelectBaseParams(network);
     globalChainParams = CreateChainParams(network);
 }

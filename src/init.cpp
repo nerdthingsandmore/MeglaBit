@@ -15,6 +15,7 @@
 #include <banman.h>
 #include <chain.h>
 #include <chainparams.h>
+#include <meglabit_mainnet_launch.h>
 #include <checkpoints.h>
 #include <compat/sanity.h>
 #include <config.h>
@@ -386,7 +387,9 @@ void SetupServerArgs() {
     const auto regtestBaseParams = CreateBaseChainParams(CBaseChainParams::REGTEST);
     const auto scalenetBaseParams = CreateBaseChainParams(CBaseChainParams::SCALENET);
     const auto chipnetBaseParams = CreateBaseChainParams(CBaseChainParams::CHIPNET);
-    const auto defaultChainParams = CreateChainParams(CBaseChainParams::MAIN);
+    const auto defaultChainParams = megb::CompiledMainnetProfile()
+        ? megb::CreateMainnetHelpParams(*megb::CompiledMainnetProfile())
+        : CreateChainParams(CBaseChainParams::MAIN);
     const auto testnetChainParams = CreateChainParams(CBaseChainParams::TESTNET);
     const auto testnet4ChainParams = CreateChainParams(CBaseChainParams::TESTNET4);
     const auto regtestChainParams = CreateChainParams(CBaseChainParams::REGTEST);

@@ -28,7 +28,7 @@ struct MainnetActivationPolicy {
 };
 struct MainnetNetworkPolicy {
     CMessageHeader::MessageMagic disk_magic{}, wire_magic{};
-    int p2p_port{0}, rpc_port{0};
+    int p2p_port{0}, rpc_port{0}, onion_port{0};
     std::string cashaddr_prefix;
     std::array<std::vector<uint8_t>, CChainParams::MAX_BASE58_TYPES> base58_prefixes{};
     std::vector<std::string> dns_seeds;
@@ -39,6 +39,12 @@ struct MainnetNetworkPolicy {
  * This does not verify a serialized genesis, a beacon proof, a release signature
  * or acceptance evidence, and cannot select or start a network.
  */
+/** Validate numeric/activation settings before a future genesis is known. */
+void ValidateMainnetConsensusPolicy(const MainnetWorkPolicy &work,
+                                   const MainnetActivationPolicy &activation);
+/** Numeric defaults for help; this does not verify a genesis identity. */
+Consensus::Params MainnetConsensusTemplate(const MainnetWorkPolicy &work,
+                                         const MainnetActivationPolicy &activation);
 Consensus::Params BuildMainnetConsensus(const MainnetWorkPolicy &work,
                                       const MainnetActivationPolicy &activation);
 /** Validate connection/encoding shape and collisions with inherited profiles.

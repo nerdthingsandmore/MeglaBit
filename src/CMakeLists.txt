@@ -33,6 +33,7 @@ option(ENABLE_CLANG_TIDY "Enable clang-tidy checks for Bitcoin Cash Node" OFF)
 option(ENABLE_PROFILING "Select the profiling tool to use" OFF)
 option(USE_JEMALLOC_EXPERIMENTAL "Use jemalloc as an allocation library (experimental)" OFF)
 option(ENABLE_TEST "Enable tests and benchmarks" ON)
+set(MEGB_BLST_DIR "" CACHE PATH "Pinned blst source/build directory")
 
 if(${CMAKE_SYSTEM_NAME} MATCHES "Linux")
   set(DEFAULT_ENABLE_DBUS_NOTIFICATIONS ON)
@@ -491,6 +492,8 @@ add_library(common
   cashaddrenc.cpp
   chainparams.cpp
   meglabit_mainnet_profile.cpp
+  meglabit_mainnet_launch.cpp
+  meglabit_mainnet_release.cpp
   config.cpp
   consensus/abla.cpp
   consensus/merkle.cpp
@@ -516,6 +519,12 @@ add_library(common
 )
 
 target_link_libraries(common util secp256k1)
+if(MEGB_BLST_DIR)
+  set_source_files_properties(meglabit_mainnet_launch.cpp PROPERTIES COMPILE_DEFINITIONS MEGB_HAVE_BLST)
+  target_include_directories(common SYSTEM PRIVATE "${MEGB_BLST_DIR}/bindings")
+  target_link_libraries(common "${MEGB_BLST_DIR}/libblst.a")
+  native_add_cmake_flags("-DMEGB_BLST_DIR=${MEGB_BLST_DIR}")
+endif()
 
 # script library
 add_library(script
@@ -786,7 +795,6 @@ if(BUILD_BITCOIN_DAEMON)
 
   install_target(bitcoind)
 
-  set(MEGB_BLST_DIR "" CACHE PATH "Pinned blst tree for offline rehearsal only")
   if(MEGB_BLST_DIR)
     # A separate chainparams object keeps the genesis-only test profile out of libcommon.
     add_executable(meglabit-startuptest EXCLUDE_FROM_ALL bitcoind.cpp chainparams.cpp rehearsal.cpp test/meglabit_startup.cpp)

@@ -76,6 +76,8 @@ struct Params {
 
     /** Proof of work parameters */
     uint256 powLimit;
+    // Explicit MEGB height-zero exception, bound to hashGenesisBlock only.
+    std::optional<uint256> genesisPowLimit;
     bool fPowAllowMinDifficultyBlocks;
     bool fPowNoRetargeting;
     int64_t nPowTargetSpacing;

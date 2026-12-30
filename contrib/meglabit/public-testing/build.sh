@@ -14,6 +14,12 @@ if [ "${MEGB_LIBEVENT_TESTS:-0}" = 1 ]; then
   libevent_args+=(--run-upstream-tests)
 fi
 python3 -IB "$source_dir/contrib/meglabit/public-testing/libevent.py" "${libevent_args[@]}"
+blst_args=(--work "$output/blst")
+if [ -n "${MEGB_BLST_ARCHIVE:-}" ]; then
+  blst_args+=(--archive "$MEGB_BLST_ARCHIVE")
+fi
+python3 -IB "$source_dir/contrib/meglabit/public-testing/blst.py" "${blst_args[@]}"
+
 # The project configures a second native build for its code generators.
 # Export discovery paths so that build uses the pinned dependency too.
 export CMAKE_PREFIX_PATH="$output/libevent/prefix${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
@@ -23,6 +29,7 @@ cmake -S "$source_dir" -B "$output" -G Ninja \
   -DBUILD_BITCOIN_QT=OFF -DBUILD_BITCOIN_WALLET=ON -DBUILD_BITCOIN_ZMQ=OFF \
   -DENABLE_UPNP=OFF -DENABLE_NATPMP=OFF -DENABLE_QRCODE=OFF \
   -DENABLE_HARDENING=ON -DENABLE_MAN=OFF -DENABLE_TEST=ON \
+  -DMEGB_BLST_DIR="$output/blst/blst-e7f90de551e8df682f3cc99067d204d8b90d27ad" \
   -DEvent_INCLUDE_DIR="$output/libevent/prefix/include" \
   -DEvent_event_LIBRARY="$output/libevent/prefix/lib/libevent.a" \
   -DEvent_pthreads_LIBRARY="$output/libevent/prefix/lib/libevent_pthreads.a" \

@@ -40,7 +40,7 @@ jobs:
           from pathlib import Path
           import re,sys
           result=re.sub(r'\x1b\[[0-9;]*m','',Path(sys.argv[1]).read_text())
-          assert '18 test cases out of 18 passed' in result
+          assert '25 test cases out of 25 passed' in result
           assert 'Checked 29105 ASERT targets' in result and 'External vectors omitted' not in result
           PY_NATIVE
       - name: Exercise local payments and encrypted recovery

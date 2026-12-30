@@ -35,7 +35,7 @@ megb::MainnetNetworkPolicy CandidateNetwork() {
     megb::MainnetNetworkPolicy n;
     n.disk_magic = {{0x9a, 0xc3, 0x51, 0xe7}};
     n.wire_magic = {{0x91, 0xc3, 0x52, 0xe7}};
-    n.p2p_port = 30011; n.rpc_port = 30012;
+    n.p2p_port = 30011; n.rpc_port = 30012; n.onion_port = 30013;
     n.cashaddr_prefix = "meglabit";
     n.base58_prefixes = {{{50}, {63}, {178}, {0x04, 0x70, 0xaa, 0x01}, {0x04, 0x70, 0xaa, 0x02}}};
     n.dns_seeds = {"seed-one.example.invalid", "seed-two.example.invalid"};

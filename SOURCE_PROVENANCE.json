@@ -48,7 +48,7 @@
     },
     {
       "path": ".github/workflows/local-regtest.yml",
-      "sha256": "5465ecae70ed3c6d8c8d0dabc7634bd8dbbf1601ceb56b2d1163e8b89afd61d4"
+      "sha256": "659fa41a5ecfb61f445ed7201eb1f6d952e39a281e1849b052f2218a8d3f6965"
     },
     {
       "path": ".github/workflows/public-site.yml",
@@ -71,8 +71,12 @@
       "sha256": "b5257f054e40ac74761e61b3761e5d12681d9b2479a1fbec9eae2c730c5b0dbb"
     },
     {
+      "path": "contrib/meglabit/public-testing/blst.py",
+      "sha256": "86e2eee6bd5438b96a05e209e7679ec681daf8a2bb9d3a3931ecdf4c89bd5d0a"
+    },
+    {
       "path": "contrib/meglabit/public-testing/build.sh",
-      "sha256": "bf3a73cebc6ed819a3cb02c2e1c0dafb7c62ab5d66deca53311f3998a513ab76"
+      "sha256": "a01b90011a89424d0bb730e31c6d94a7f277f862cd4faf5daf06fa7d234bce92"
     },
     {
       "path": "contrib/meglabit/public-testing/smoke.py",
@@ -112,7 +116,7 @@
     },
     {
       "path": "doc/meglabit/mainnet-profile.md",
-      "sha256": "72fab015a5dafb151d621230e9e847154319fd251c0c236764219a3e76cc5d37"
+      "sha256": "339fe2df5aba57667ee81901402664186b5a2f7ffb63f0f894ba359049d0da36"
     },
     {
       "path": "doc/meglabit/public-testing.md",
@@ -132,27 +136,71 @@
     },
     {
       "path": "src/CMakeLists.txt",
-      "sha256": "ed3e8a1c62c7987b8e918f87e6b4c39b114c02a955c74355499223d742dc346c"
+      "sha256": "3891e813b1dd72f2ee22358695cad52071dd275c42016712a7c7874bbede03cc"
+    },
+    {
+      "path": "src/chainparams.cpp",
+      "sha256": "e8dfc0a036f650de07c678772ce6106fb26b1d9d1ec94ee677701dc599518149"
+    },
+    {
+      "path": "src/chainparamsbase.cpp",
+      "sha256": "feba070a3ddeb8f0e8090e90509c0e0232d323fce8f9a3c229949f576bd239d5"
+    },
+    {
+      "path": "src/chainparamsbase.h",
+      "sha256": "4ad3e5ae88252294e25abc9b66147b6f65dcf36cec778a33a1da9f9bb369f5ad"
+    },
+    {
+      "path": "src/consensus/params.h",
+      "sha256": "fd1e577786a7239261a0a4feb6ffb72eb96d8af51252b8fc8d2eea43ed527174"
+    },
+    {
+      "path": "src/init.cpp",
+      "sha256": "efba704bb6ff7d082379263db404de6f617e824725caaa82558247409850f8fd"
+    },
+    {
+      "path": "src/meglabit_mainnet_launch.cpp",
+      "sha256": "1c30148b436f069770662aaf64fe605a6698f81824b932249f2b0761cc7b8a0d"
+    },
+    {
+      "path": "src/meglabit_mainnet_launch.h",
+      "sha256": "aa55aa907f821e4c572127168a2dacf06a4b40651806d13413aa7f0880fd2aa1"
     },
     {
       "path": "src/meglabit_mainnet_profile.cpp",
-      "sha256": "004260be01c72dd1c43e4ffc95abdb642c38cc11404b17df70a6b4266bcf8173"
+      "sha256": "b8edd9a8879620de4db230f9175e8d817cd672fd6124c1bd864f3b2b885263d0"
     },
     {
       "path": "src/meglabit_mainnet_profile.h",
-      "sha256": "c1e5d7d1a99419152a4bb39f62da75060cb042e36e31e1cb4a353db421742086"
+      "sha256": "31e2cc4bb6aec349ea4da06745a696f122f499fe6225053badf0423f44b9ab7b"
+    },
+    {
+      "path": "src/meglabit_mainnet_release.cpp",
+      "sha256": "a61a1c0abd46201d074b2af760a344900dc0b53f87329d56a09fe76129ae8152"
+    },
+    {
+      "path": "src/pow.cpp",
+      "sha256": "ba58406040d0c11f71cd3ca09ae699d2512559cd85e8e987874ed2c7eb05ee28"
     },
     {
       "path": "src/test/CMakeLists.txt",
-      "sha256": "476042e45465c34cafd4f92bf7975d18c28a7c8ddc001633cae02a4692ac2118"
+      "sha256": "860ac3c6a7da87ca55a68e717a96141d348f4ed2030996bda62e46f6411366bd"
     },
     {
       "path": "src/test/data/meglabit_asert_vectors.txt",
       "sha256": "7bb9505c8d845088ca94313e3f9d032e4fbed9953b08521f401530fe15f86d40"
     },
     {
+      "path": "src/test/meglabit_mainnet_fixture.h",
+      "sha256": "6eb3763f6d93c4e2df9c2583da11c49728e1b7437f2cb193f57110875fbbdc22"
+    },
+    {
+      "path": "src/test/meglabit_mainnet_launch_tests.cpp",
+      "sha256": "20c106689f43f18bd800c8b454a5bd5049eb9b254baacbd134c779af651ceab5"
+    },
+    {
       "path": "src/test/meglabit_mainnet_profile_tests.cpp",
-      "sha256": "811a779bdc45529acd48c12bce91955f76ee9d34e54746ee9e5367a5bd4c7aba"
+      "sha256": "c94f8b0ba099194ab991b45d74602efb73f2adc637078b486bc63c02a2e60e41"
     },
     {
       "path": "web/.gitignore",
@@ -399,5 +447,10 @@
     "production_values_selected": false,
     "genesis_or_signatures_verified": false,
     "public_network_enabled": false
+  },
+  "mainnet_launch_overlay": {
+    "scope": "Canonical beacon/genesis verification and trusted-profile startup integration under development",
+    "production_profile_populated": false,
+    "real_mainnet_live": false
   }
 }
