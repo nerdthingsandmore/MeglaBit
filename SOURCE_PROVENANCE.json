@@ -340,7 +340,7 @@
     },
     {
       "path": "web/mainnet_public.py",
-      "sha256": "fc5b24460257a36da8a0dfc7954d6ad1c53983a2394d5f9ffc8ffc07c0875cbc"
+      "sha256": "5f32ba6fefc6c7cab6197091bffd88f74889d7583ba6954bc3fb479b28062023"
     },
     {
       "path": "web/meglabit-animated-v1.webp",
@@ -392,7 +392,7 @@
     },
     {
       "path": "web/overview-v4.css",
-      "sha256": "946e0d032b34eedf25d6884284dd83311b3fbb07e16a88c5ab9d21d3225948f0"
+      "sha256": "9c7702cbb0c94b3873543b87b53d627a6dee00f79be91d99bd2f49016b2decff"
     },
     {
       "path": "web/portal.css",

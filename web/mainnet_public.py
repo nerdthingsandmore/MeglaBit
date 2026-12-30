@@ -55,11 +55,11 @@ def banner(d):
     if not d:
         return ''
     if d['phase'] == 'starting':
-        return ('<div class="wrap"><p class="notes"><strong>Mainnet startup is scheduled for '
+        return ('<div class="wrap mainnet-banner"><p class="notes"><strong>Mainnet startup is scheduled for '
                 '30 December, 21:45 UTC.</strong> Services are waiting for the committed '
                 '<a href="/mainnet-commitment-20261230.json">public beacon proof</a>. '
                 'Mining connection values will follow verified startup.</p></div>')
-    return ('<div class="wrap"><p class="notes"><strong>Mainnet and public solo mining are open.</strong> '
+    return ('<div class="wrap mainnet-banner"><p class="notes"><strong>Mainnet and public solo mining are open.</strong> '
             '<a href="/mining">Miner settings and wallet instructions</a>. '
             'Physical ASIC acceptance and independent release review remain pending.</p></div>')
 
