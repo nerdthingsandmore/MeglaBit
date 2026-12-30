@@ -4,7 +4,7 @@ import argparse,base64,http.client,json,os,secrets,socket,stat,subprocess,time
 from pathlib import Path
 from hashlib import sha256
 
-GENESIS='00047474bf82579c8d44ba15c5f46da21e7a383b7da1351627047167b6acc1cd'
+GENESIS='000fb479dbf6e90d95e98e36def4b8e92211be84ef22919a9affd9834ce7f56a'
 BEACON={'round':34930100,'signature':'a3365b51aa45bef1d2d6a92f4ff06f78a222af01e59c7a02d4c69f953202dd5a38ede65401dbc758b6e71649fd790dbc','randomness':'f327b826b3ccb7cfee7c5d955384d150cd2654e4a7b1237da4faf72a49c79d3a'}
 OVERRIDES=('-axionactivationtime','-upgrade9activationheight','-upgrade10activationheight','-upgrade11activationheight','-upgrade12activationheight','-upgrade2027activationtime','-forceblocksize','-mocktime')
 

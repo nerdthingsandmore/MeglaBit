@@ -34,10 +34,10 @@ cmake -S "$source_dir" -B "$output" -G Ninja \
   -DEvent_event_LIBRARY="$output/libevent/prefix/lib/libevent.a" \
   -DEvent_pthreads_LIBRARY="$output/libevent/prefix/lib/libevent_pthreads.a" \
   -DEvent_VERSION=2.1.13-stable
-cmake --build "$output" -j2 --target bitcoind bitcoin-cli
+cmake --build "$output" -j2 --target bitcoind bitcoin-cli meglabit-proof
 python3 -B "$source_dir/contrib/devtools/security-check.py" \
-  "$output/src/meglabitd" "$output/src/meglabit-cli"
-python3 -IB - "$output/src/meglabitd" "$output/src/meglabit-cli" <<'PY'
+  "$output/src/meglabitd" "$output/src/meglabit-cli" "$output/src/meglabit-proof"
+python3 -IB - "$output/src/meglabitd" "$output/src/meglabit-cli" "$output/src/meglabit-proof" <<'PY'
 from pathlib import Path
 import re
 import subprocess

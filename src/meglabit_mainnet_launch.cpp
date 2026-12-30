@@ -146,7 +146,8 @@ CBlock VerifyMainnetGenesis(const MainnetLaunchProfile &p, const MainnetProof &p
         tx.nVersion = 1; tx.vin.resize(1);
         tx.vin[0].scriptSig = CScript() << std::vector<uint8_t>(p.genesis.message.begin(), p.genesis.message.end())
             << std::vector<uint8_t>(randomness.begin(), randomness.end()) << encoded;
-        tx.vout.emplace_back(Amount::zero(), CScript() << OP_RETURN);
+        tx.vout.emplace_back(Amount::zero(), CScript() << OP_RETURN
+            << std::vector<uint8_t>(p.commitment_sha256.begin(), p.commitment_sha256.end()));
         block.vtx = {MakeTransactionRef(std::move(tx))};
         block.hashMerkleRoot = BlockMerkleRoot(block);
         for (uint32_t nonce = 0; nonce < p.genesis.nonces_per_counter; ++nonce) {

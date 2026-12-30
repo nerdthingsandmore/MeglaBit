@@ -46,7 +46,9 @@ symlinks, directories, pipes, short/trailing data; it performs no HTTP requests.
 Genesis construction uses the first successful counter/nonce in committed order,
 with no more than 16,777,216 trials. Each coinbase has a null input, canonical pushes
 of the printable message, raw randomness and a four-byte little-endian counter,
-a zero-value OP_RETURN output, version 1 and locktime zero. The header has version
+a zero-value OP_RETURN output containing the raw 32-byte commitment digest,
+version 1 and locktime zero. Different commitments produce different genesis
+identities even when the same public beacon is repackaged. The header has version
 1 and a zero previous hash. Exact serialized-byte validation rejects alternatives.
 
 An explicit genesis work limit is included in the commitment. If it differs from
@@ -65,3 +67,20 @@ beacon identity/key/scheme and timing, fixed economics, work/activation settings
 all connection/encoding metadata and all genesis reconstruction fields. Artifact
 signatures and actual pre-round publication/independent acceptance remain separate
 release evidence; a digest alone does not establish them.
+
+
+The separate `meglabit-proof` utility accepts `BEACON_JSON NEW_OUTPUT_PROOF`.
+It uses only the compiled profile, validates the exact public JSON fields and BLS
+proof, reconstructs genesis, then writes an owner-only new file. Existing outputs
+are preserved. It refuses operation while the actual release profile is absent.
+No external verifier executable, URL, private key or runtime profile is trusted.
+
+`meglabit-mainnet-fixture`, `meglabit-mainnet-client-fixture` and
+`meglabit-proof-fixture` are EXCLUDE_FROM_ALL integration targets. Only these
+explicit targets link the historical test factory. It refuses host/public network
+namespaces, and its simulated clock is restored after normal parameter handling.
+The ordinary daemon, CLI and proof tool never link this factory. The integration
+checks canonical proof-before-startup behavior, two matching peers, normal IBD and
+peer requirements, the height-one job, mainnet CashAddr, encrypted backup and CLI
+cookie handling, restart proof requirements, config/CLI overrides and malformed
+inputs. It produces no rewarded blocks and is not actual mainnet/hardware evidence.

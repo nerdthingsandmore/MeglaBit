@@ -13,7 +13,7 @@ QA = ROOT/'contrib/meglabit'
 UNIT = ('test_first_block_wait', 'staging/test_bootstrap_record', 'staging/test_history',
         'staging/test_revision', 'staging/regional/test_agreement',
         'staging/regional/test_monitor_history', 'staging/regional/test_watch',
-        'staging/test_runtime_patches', 'public-testing/test_libevent')
+        'staging/test_runtime_patches', 'public-testing/test_libevent', 'public-testing/test_blst')
 RPC = ('regtest', 'wallet_formats', 'wallet_history', 'recovery', 'forkchoice', 'template',
        'gateway', 'submission', 'settlement', 'explorer', 'reward_fees', 'sustained')
 CLI = ('regtest', 'wallet_formats', 'submission', 'reward_fees', 'sustained')

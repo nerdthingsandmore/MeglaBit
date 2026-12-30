@@ -26,16 +26,21 @@ BOOST_AUTO_TEST_CASE(canonical_historical_proof_has_one_zero_reward_genesis) {
     // Independent Python serialization, not a digest copied from this function.
     BOOST_CHECK_EQUAL(HexStr(p.commitment_sha256), "da45b351dd435db1157f1f17f21cbc2eb84437886671af2c5a831be09f83aa9a");
     const auto block = megb::VerifyMainnetGenesis(p, proof);
-    BOOST_CHECK_EQUAL(block.GetHash().GetHex(), "00047474bf82579c8d44ba15c5f46da21e7a383b7da1351627047167b6acc1cd");
-    BOOST_CHECK_EQUAL(block.nNonce, 204U);
+    BOOST_CHECK_EQUAL(block.GetHash().GetHex(), "000fb479dbf6e90d95e98e36def4b8e92211be84ef22919a9affd9834ce7f56a");
+    BOOST_CHECK_EQUAL(block.nNonce, 233U);
     BOOST_CHECK(block.hashPrevBlock.IsNull());
     BOOST_REQUIRE_EQUAL(block.vtx.size(), 1U);
     const auto &tx = *block.vtx[0];
+    BOOST_CHECK_EQUAL(ReadLE32(tx.vin[0].scriptSig.data()+tx.vin[0].scriptSig.size()-4), 6U);
     BOOST_CHECK(tx.IsCoinBase()); BOOST_CHECK_EQUAL(tx.nVersion, 1); BOOST_CHECK_EQUAL(tx.nLockTime, 0U);
     BOOST_REQUIRE_EQUAL(tx.vout.size(), 1U); BOOST_CHECK(tx.vout[0].nValue == Amount::zero());
-    BOOST_CHECK(tx.vout[0].scriptPubKey == (CScript() << OP_RETURN));
+    BOOST_CHECK(tx.vout[0].scriptPubKey == (CScript() << OP_RETURN << std::vector<uint8_t>(p.commitment_sha256.begin(), p.commitment_sha256.end())));
     BOOST_CHECK_EQUAL(tx.vin[0].nSequence, std::numeric_limits<uint32_t>::max());
     BOOST_CHECK(block.hashMerkleRoot == BlockMerkleRoot(block));
+    BOOST_CHECK_EQUAL(block.hashMerkleRoot.GetHex(), "8e0d7c80f4ba6eed384cd8e1194dcd7eb6b4f21914b5b81f996ae148bb729f92");
+    const auto serialized = Bytes(block); std::array<uint8_t, 32> serialized_sha{};
+    CSHA256().Write(serialized.data(), serialized.size()).Finalize(serialized_sha.data());
+    BOOST_CHECK_EQUAL(HexStr(serialized_sha), "be2134635ada80e0829b70632c9609364dfc0ae83bcfbde11f049f31e331235d");
     BOOST_CHECK_NO_THROW(megb::VerifySerializedMainnetGenesis(p, proof, Bytes(block)));
     auto raw = Bytes(block); raw.back() ^= 1;
     BOOST_CHECK_THROW(megb::VerifySerializedMainnetGenesis(p, proof, raw), std::invalid_argument);
@@ -56,6 +61,9 @@ BOOST_AUTO_TEST_CASE(beacon_and_network_commitment_rejections) {
     BOOST_CHECK_THROW(megb::VerifyMainnetGenesis(other, megb_fixture::Proof(other)), std::invalid_argument);
     other = p; other.network.p2p_port += 100; other.commitment_sha256 = megb::MainnetCommitmentDigest(other);
     BOOST_CHECK_THROW(megb::VerifyMainnetGenesis(other, megb_fixture::Proof(p)), std::invalid_argument);
+    // Repackaging the same beacon for a different commitment yields a distinct genesis.
+    BOOST_CHECK(megb::VerifyMainnetGenesis(other, megb_fixture::Proof(other)).GetHash() !=
+                megb::VerifyMainnetGenesis(p, megb_fixture::Proof(p)).GetHash());
     other = p; other.work.first_reward_bits = 0x1c00ffff;
     BOOST_CHECK_THROW(megb::VerifyMainnetGenesis(other, megb_fixture::Proof(p)), std::invalid_argument);
 }
@@ -75,7 +83,7 @@ BOOST_AUTO_TEST_CASE(commitment_and_reconstruction_bounds) {
     q = p; q.work.committed_genesis_hash = BlockHash::fromHex("0000000000000000000000000000000000000000000000000000000000000001"); rejected(q);
     q = p; q.work.first_reward_bits = 0x1f0fffff; rejected(q);
     q = p; q.activation.bip34 = -1; rejected(q);
-    q = p; q.genesis.counters = 23; q.commitment_sha256 = megb::MainnetCommitmentDigest(q);
+    q = p; q.genesis.counters = 1; q.genesis.nonces_per_counter = 1; q.genesis.bits = 0x01010000; q.commitment_sha256 = megb::MainnetCommitmentDigest(q);
     BOOST_CHECK_THROW(megb::VerifyMainnetGenesis(q, megb_fixture::Proof(q)), std::runtime_error);
 }
 BOOST_AUTO_TEST_CASE(independent_parameters_enforce_rewarded_block_work) {

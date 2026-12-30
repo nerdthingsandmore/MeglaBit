@@ -37,6 +37,7 @@ def build(work,archive=None):
     source=work/('blst-'+COMMIT)
     subprocess.run(['sh','build.sh'],cwd=source,check=True,timeout=180)
     library=source/'libblst.a';require(library.is_file() and not library.is_symlink(),'Static library missing')
+    licenses=work/'licenses';licenses.mkdir(mode=0o700);(licenses/'blst-LICENSE').write_bytes((source/'LICENSE').read_bytes())
     record={'schema':'meglabit-blst-build-v1','version':VERSION,'commit':COMMIT,'source_url':URL,'source_sha256':DIGEST,
             'library_sha256':sha256(library.read_bytes()).hexdigest(),'license_sha256':sha256((source/'LICENSE').read_bytes()).hexdigest(),
             'production_release_acceptance':None}
