@@ -48,7 +48,7 @@
     },
     {
       "path": ".github/workflows/local-regtest.yml",
-      "sha256": "099ef0a161e02783653503850908282922f5407e6d3dd1534adb587214984ab9"
+      "sha256": "5465ecae70ed3c6d8c8d0dabc7634bd8dbbf1601ceb56b2d1163e8b89afd61d4"
     },
     {
       "path": ".github/workflows/public-site.yml",
@@ -112,7 +112,7 @@
     },
     {
       "path": "doc/meglabit/mainnet-profile.md",
-      "sha256": "6c9bdb58d4912429739f91496e5d13a783cebe32e0930bc305db5d84f2cbb4c6"
+      "sha256": "72fab015a5dafb151d621230e9e847154319fd251c0c236764219a3e76cc5d37"
     },
     {
       "path": "doc/meglabit/public-testing.md",
@@ -136,7 +136,7 @@
     },
     {
       "path": "src/meglabit_mainnet_profile.cpp",
-      "sha256": "1fa7d3f687e2373cc3d936625190c2f2cf9829b26f0cf8aca9d0be10f9b41860"
+      "sha256": "004260be01c72dd1c43e4ffc95abdb642c38cc11404b17df70a6b4266bcf8173"
     },
     {
       "path": "src/meglabit_mainnet_profile.h",
@@ -147,8 +147,12 @@
       "sha256": "476042e45465c34cafd4f92bf7975d18c28a7c8ddc001633cae02a4692ac2118"
     },
     {
+      "path": "src/test/data/meglabit_asert_vectors.txt",
+      "sha256": "7bb9505c8d845088ca94313e3f9d032e4fbed9953b08521f401530fe15f86d40"
+    },
+    {
       "path": "src/test/meglabit_mainnet_profile_tests.cpp",
-      "sha256": "3c5d0034f93c5c971a8306d397310f407a2eff4c8d60461850686dcb8f4b4b3d"
+      "sha256": "811a779bdc45529acd48c12bce91955f76ee9d34e54746ee9e5367a5bd4c7aba"
     },
     {
       "path": "web/.gitignore",

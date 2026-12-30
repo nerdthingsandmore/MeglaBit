@@ -29,6 +29,20 @@ jobs:
         run: python3 -IB contrib/meglabit/check_qa.py
       - name: Build the headless wallet and node
         run: bash contrib/meglabit/public-testing/build.sh "$RUNNER_TEMP/meglabit-preview-build"
+      - name: Run native consensus and candidate parameter checks
+        run: |
+          set -euo pipefail
+          cmake --build "$RUNNER_TEMP/meglabit-preview-build" -j2 --target test_meglabit
+          export MEGB_ASERT_VECTORS="$GITHUB_WORKSPACE/src/test/data/meglabit_asert_vectors.txt"
+          export LD_LIBRARY_PATH="$RUNNER_TEMP/meglabit-preview-build/src"
+          "$RUNNER_TEMP/meglabit-preview-build/src/test/test_meglabit" --log_level=message --report_level=detailed 2>&1 | tee "$RUNNER_TEMP/meglabit-native-tests.log"
+          python3 -IB - "$RUNNER_TEMP/meglabit-native-tests.log" <<'PY_NATIVE'
+          from pathlib import Path
+          import re,sys
+          result=re.sub(r'\x1b\[[0-9;]*m','',Path(sys.argv[1]).read_text())
+          assert '18 test cases out of 18 passed' in result
+          assert 'Checked 29105 ASERT targets' in result and 'External vectors omitted' not in result
+          PY_NATIVE
       - name: Exercise local payments and encrypted recovery
         run: python3 -IB contrib/meglabit/public-testing/smoke.py --build "$RUNNER_TEMP/meglabit-preview-build" --work "$RUNNER_TEMP/meglabit-demo-trial"
   libevent:

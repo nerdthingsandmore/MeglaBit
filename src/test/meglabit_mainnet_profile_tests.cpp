@@ -134,8 +134,15 @@ BOOST_AUTO_TEST_CASE(network_inputs_and_known_collision_checks) {
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
         n = CandidateNetwork(); n.rpc_port = CreateBaseChainParams(chain)->RPCPort();
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-        n = CandidateNetwork(); n.base58_prefixes[CChainParams::PUBKEY_ADDRESS] = p->Base58Prefix(CChainParams::PUBKEY_ADDRESS);
-        BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
+        // Different address/key roles must not reuse another network's bytes either.
+        for (size_t own = 0; own < n.base58_prefixes.size(); ++own) {
+            for (size_t other = 0; other < n.base58_prefixes.size(); ++other) {
+                const auto &inherited = p->Base58Prefix(CChainParams::Base58Type(other));
+                if (inherited.size() != CandidateNetwork().base58_prefixes[own].size()) continue;
+                n = CandidateNetwork(); n.base58_prefixes[own] = inherited;
+                BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
+            }
+        }
     }
     for (const int port : {-1, 0, 1023, 65536}) {
         auto n = CandidateNetwork(); n.p2p_port = port;

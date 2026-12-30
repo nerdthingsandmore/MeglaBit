@@ -141,9 +141,11 @@ void ValidateMainnetNetwork(const MainnetNetworkPolicy &network) {
             Require(network.p2p_port != port && network.rpc_port != port,
                     "Mainnet port collides with an inherited or development default");
         }
-        for (size_t i = 0; i < network.base58_prefixes.size(); ++i) {
-            Require(network.base58_prefixes[i] != params->Base58Prefix(CChainParams::Base58Type(i)),
-                    "Mainnet legacy encoding collides with an inherited or development network");
+        for (const auto &prefix : network.base58_prefixes) {
+            for (size_t i = 0; i < network.base58_prefixes.size(); ++i) {
+                Require(prefix != params->Base58Prefix(CChainParams::Base58Type(i)),
+                        "Mainnet legacy encoding collides with an inherited or development network");
+            }
         }
     }
 }
