@@ -1,0 +1,45 @@
+name: Public site and developer examples
+on:
+  push:
+    paths:
+      - 'web/**'
+      - 'contrib/meglabit/sdk/**'
+      - '.github/workflows/public-site.yml'
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'contrib/meglabit/sdk/**'
+      - '.github/workflows/public-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and validate public pages
+        working-directory: web
+        run: |
+          python3 -B build.py
+          python3 -B -m unittest test_overview test_portals
+      - name: Check developer client boundaries
+        run: python3 -B -m unittest discover -s contrib/meglabit/sdk -p 'test_*.py'
+      - name: Install pinned browser QA dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site-qa"
+          "$RUNNER_TEMP/site-qa/bin/pip" install --require-hashes -r web/tests/requirements.txt
+          "$RUNNER_TEMP/site-qa/bin/python" -m playwright install --with-deps chromium firefox webkit
+      - name: Check Chromium layouts, interactions and accessibility
+        run: |
+          "$RUNNER_TEMP/site-qa/bin/python" -IB web/tests/fetch_axe.py
+          "$RUNNER_TEMP/site-qa/bin/python" -IB web/tests/browser.py
+      - name: Check Firefox and WebKit
+        run: '"$RUNNER_TEMP/site-qa/bin/python" -IB web/tests/compatibility.py'

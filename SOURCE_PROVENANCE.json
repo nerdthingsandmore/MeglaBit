@@ -1,6 +1,6 @@
 {
   "schema": "meglabit-source-preparation-v1",
-  "prepared_utc": "2026-12-29",
+  "prepared_utc": "2026-12-30",
   "upstream_revision": "07576013c91ff4a3a74acd85f189c69121cdad1b",
   "meglabit_baseline": "46870283ee5c8822370cb29df5b21103fef2702f",
   "source_kind": "working-source-export-with-preparation-overlay",
@@ -10,7 +10,7 @@
   "publication_approved": true,
   "omitted_categories": [
     "private project runbooks",
-    "deployment templates",
+    "private deployment templates and operator configuration",
     "untracked gateway work",
     "build artifacts",
     "original Git history"
@@ -48,7 +48,11 @@
     },
     {
       "path": ".github/workflows/local-regtest.yml",
-      "sha256": "0859ee746b982383442411b94a9be4de7a024043c470fb818eb045edcbe8fd6a"
+      "sha256": "4cddd47322b189302c42ceb72db7358fd38f00ba18b9983f7814aee985eda70c"
+    },
+    {
+      "path": ".github/workflows/public-site.yml",
+      "sha256": "5539281785a867655ea85edebd01489066b11aeac59390d97edda0cb7dc5838c"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -60,7 +64,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "8c255e290bc675ab05ff45507141b4ede844d2b5381996243a014347d8fa4694"
+      "sha256": "67db3d46d0c0a1a838875d3f523c857bda119c978d88df0072e2303ca7ff3d77"
     },
     {
       "path": "SECURITY.md",
@@ -68,11 +72,27 @@
     },
     {
       "path": "contrib/meglabit/public-testing/build.sh",
-      "sha256": "bf6bf0f05ce1f7630f347e109fd6f70092e216ac139bbf7c69d42ef84367205d"
+      "sha256": "bf3a73cebc6ed819a3cb02c2e1c0dafb7c62ab5d66deca53311f3998a513ab76"
     },
     {
       "path": "contrib/meglabit/public-testing/smoke.py",
-      "sha256": "c6b8c2d98b4efad19fb10590d5f3b4b46a3cdc79a540d4cd346c76020c938fff"
+      "sha256": "0e7adb3f8cc3263b12ceef8cb2363f72d520cc8612fd8f08f17155f89966a53f"
+    },
+    {
+      "path": "contrib/meglabit/sdk/README.md",
+      "sha256": "3b50c7c991262224757baea2ad80a3bbda21513c8d9618e0a4a05bd85bbf91f1"
+    },
+    {
+      "path": "contrib/meglabit/sdk/release_metadata.py",
+      "sha256": "7f802a0adafeba8b392c33a7bf40504f67f6a6b07e5032ac32d298949a972448"
+    },
+    {
+      "path": "contrib/meglabit/sdk/rpc_readonly.py",
+      "sha256": "b8c7ab2e574937e905be2cf6570039a4578608b345dd46303460fa3395a6c0ff"
+    },
+    {
+      "path": "contrib/meglabit/sdk/test_release_metadata.py",
+      "sha256": "095ba54fdead6d81d6cc733aa6cebaaefd7c0c9490bf6579586510a3fc75ff06"
     },
     {
       "path": "doc/dependencies.md",
@@ -80,11 +100,11 @@
     },
     {
       "path": "doc/meglabit/dependency-status.md",
-      "sha256": "9f65ae57b220cc4c249742a46731e0f4edf55456ad546316ec7f37b38bf82cf5"
+      "sha256": "46eae12e28ac7ce027687809f9a69d389481f85cb1479655a0cfc04324cbd1e0"
     },
     {
       "path": "doc/meglabit/public-testing.md",
-      "sha256": "1a9964574c67f583c8e270ce00326d1ead86b1db4d3bf3ff93a103600648e6d8"
+      "sha256": "45bd6fc445454db1350cb9060c67bdaa0614c7822d52f3d48e1d9ab2dac1e073"
     },
     {
       "path": "doc/upstream-CONTRIBUTING.md",
@@ -97,8 +117,225 @@
     {
       "path": "doc/upstream-README.md",
       "sha256": "47ee2f023d8fe6d139b5db71969942204d558a76dee50c1df68e7536e92c32ca"
+    },
+    {
+      "path": "web/.gitignore",
+      "sha256": "ea7cb8e0b7b65c53ed318fb71b3ee382d7aad032db63b57fb83d56be0a098fbe"
+    },
+    {
+      "path": "web/README.md",
+      "sha256": "af39c513a77d01944398d7afa18a2e5e3cedc4faa942df62b9405907dc94f11e"
+    },
+    {
+      "path": "web/apple-touch-icon.png",
+      "sha256": "00d4f34356d08a823d6136739ad95b89e3dbbdd0d39de0342dfb0aff638dfb9b"
+    },
+    {
+      "path": "web/build.py",
+      "sha256": "f46cfb6f962a678acaa8413ca4091ad7954433dbbfa2928b15f8ce61f400666a"
+    },
+    {
+      "path": "web/check_stars.py",
+      "sha256": "61c5d6c618eaa01309e8ca695fd8a4bd8c9b2837a83deb2250435b9b92f85380"
+    },
+    {
+      "path": "web/coin-v3.webp",
+      "sha256": "bd4d0835a6a54b7e1a59ba33d43f46cc9794e2c6089efa06234d3b05d3a42628"
+    },
+    {
+      "path": "web/favicon-v1.svg",
+      "sha256": "4eb3923fccfd28798200b4334b5206a7b1ca0ff4181e20d9d14c17e30384ebad"
+    },
+    {
+      "path": "web/favicon.ico",
+      "sha256": "2b7a884d10d52bce50b7eba2a3358c9726eb34b990e7ab54a54585b4c4879fdd"
+    },
+    {
+      "path": "web/fingerprint.py",
+      "sha256": "2c874c6803032948b1ccffaae88d9c19bd74d85d4fcccb40feb11ad54fd383dc"
+    },
+    {
+      "path": "web/frame.py",
+      "sha256": "5bd0cc0006bb12a3e174c02a6c63e0d28c8433cdce4ab427fdd066fa3f0a83c0"
+    },
+    {
+      "path": "web/guide-v1.css",
+      "sha256": "aabacaa5ff99d3da099a889db44e2f53bb937218e79d3b9ba5c2384ff5f84ada"
+    },
+    {
+      "path": "web/icon-192-v1.png",
+      "sha256": "d9f3361dcd00dee71df0b709f807002a4084774793b456abbd8bc8db3a803ad0"
+    },
+    {
+      "path": "web/icon-32-v1.png",
+      "sha256": "584df1f3bf3499e53201626a02cd4a2d07fa9548115a1f520e1b94ed96088469"
+    },
+    {
+      "path": "web/icon-512-v1.png",
+      "sha256": "fcabba2271754c8b1efba61158c282b2e2fa16ee17de319975b0cbdf53f770b6"
+    },
+    {
+      "path": "web/launch_guide.py",
+      "sha256": "ba25f5a79ce095a58868969e329f4e364e13e176fc3c80b322904b088ccef676"
+    },
+    {
+      "path": "web/meglabit-animated-v1.webp",
+      "sha256": "a6d0fd9989da5ec08b5c862a229a4c2e5462195a99a59267d2f62ef540c57404"
+    },
+    {
+      "path": "web/milestones-v4.js",
+      "sha256": "9bc13c25e71f790b864d74cd93af83b1b23395c71536079fdaceddf8953f07bc"
+    },
+    {
+      "path": "web/mining_guide.py",
+      "sha256": "18b661b69595b5fd15c8ccfcad5f8f2e7305f692674a8fd510e0e4d5d18c24af"
+    },
+    {
+      "path": "web/network-map-v1.webp",
+      "sha256": "872cc442f03cbc4647d9b7024a4a4e8955ac0a3cf7d8e7a6ed6b3ea52c7d24d9"
+    },
+    {
+      "path": "web/network-map.css",
+      "sha256": "bbb92b929d220e0dce51163149134d04feacac0501a5666b4c25881f890a27aa"
+    },
+    {
+      "path": "web/network-motion.js",
+      "sha256": "d67861bb6d0d987d18a6cb9da9e66bf39503bea0e998922addea83c5bd8d3a78"
+    },
+    {
+      "path": "web/network-v3.css",
+      "sha256": "561a69707520d2edef590e3c1c70c129b6a5a01e8936e7689b08be8c85dd27eb"
+    },
+    {
+      "path": "web/network_regions.py",
+      "sha256": "afaa55ba45f8ac1e97adaba0cd615ab96fc3ba945b60b31b96c6850d338c7dcd"
+    },
+    {
+      "path": "web/nginx.conf",
+      "sha256": "68be6afcdab80131d1f950e7056ed8e833c4c00a4a37d44ea709e71b02f201af"
+    },
+    {
+      "path": "web/overview-v4.css",
+      "sha256": "946e0d032b34eedf25d6884284dd83311b3fbb07e16a88c5ab9d21d3225948f0"
+    },
+    {
+      "path": "web/portal.css",
+      "sha256": "8bb4cdc27741439bbf71d28c2dc94d32ce9b99ad6535f9cba1e1ff659771579c"
+    },
+    {
+      "path": "web/portals.py",
+      "sha256": "a628b501277b7119fd766a007ac20133f5492ba446a9ea9ca981ce225b070234"
+    },
+    {
+      "path": "web/public-release.json",
+      "sha256": "0d7587a59c03194ce390b5bef55c64205f293f207db527f9c4bc2189bfad1a46"
+    },
+    {
+      "path": "web/roadmap.ids",
+      "sha256": "ef0ed0438bba208c60a699335f73c09960aea7af98e69d997f914c1e2b942653"
+    },
+    {
+      "path": "web/roadmap.tsv",
+      "sha256": "5b5c503f0dd93e74851dcac2a85a110c06451d8ae4c7a5d4ed10b7f41e6dd5c7"
+    },
+    {
+      "path": "web/robots.txt",
+      "sha256": "2aaeb1ad3360620e5f046480feda5e93cafec39d0204c074a537798d4ef89eaa"
+    },
+    {
+      "path": "web/script_policy.py",
+      "sha256": "c04b73e2016b081b40ea928eea3940c87f2919459ac5b64b612ca9bd5745062f"
+    },
+    {
+      "path": "web/share-home-v1.jpg",
+      "sha256": "b1602b249bfb01cb4d29353dc5f05eb16cb70e6510e135222ec1289981ac4e31"
+    },
+    {
+      "path": "web/share-roadmap-v1.jpg",
+      "sha256": "d653a6df14123f4e492a30171b2aeb65f6902bf79a05d0239e7aa00d45017677"
+    },
+    {
+      "path": "web/share-status-v1.jpg",
+      "sha256": "62b7d87ffe2380155e55fe11733878df4149fb459d39cf630fae7bf31c3bf07c"
+    },
+    {
+      "path": "web/share-v1.css",
+      "sha256": "61326931482d664146450aa55821f1075e64600f459db78d1338cb7cce33cf0a"
+    },
+    {
+      "path": "web/share-v1.js",
+      "sha256": "dcb85e9d70a27492b798a941d5e0c3e477a8f6f9ad0bba70ac928a958db0bb54"
+    },
+    {
+      "path": "web/site-ui.js",
+      "sha256": "6f04932cd3e3a96dd284fd1abe1129a3f968358bb459f4e3cf8320d11bcd8b55"
+    },
+    {
+      "path": "web/site.webmanifest",
+      "sha256": "dbc05d0a4e5cd96fbc4bc70998218842a5621a589127ae125eb4d5bc44b88bfa"
+    },
+    {
+      "path": "web/sitemap.xml",
+      "sha256": "aa0c03648c2ca5038a10665a5827eec2d36834380e2d2236bf1c4b993182876e"
+    },
+    {
+      "path": "web/stars-v2.js",
+      "sha256": "6e6018539dd84afc7e26b4f8a7c4b770c588ad3f18340a519e2faec8db6a1988"
+    },
+    {
+      "path": "web/test_overview.py",
+      "sha256": "a179d564035d1a492b90458e4862f622ef781aad26bf6186a02c0bf21ba4c3db"
+    },
+    {
+      "path": "web/test_portals.py",
+      "sha256": "b6b09303c7ae422fce1d43c3df1c5ec8a21d8a8ad27367d9b8383590611720de"
+    },
+    {
+      "path": "web/tests/browser.py",
+      "sha256": "30552ed3a8f9b05a209d27e90cb0b2844e5bf34bc3518d5765f1cae05ac3a58d"
+    },
+    {
+      "path": "web/tests/compatibility.py",
+      "sha256": "3cb20039ca34bbb1594183b684375eb6c3176c98f30e715e7a9896088b29f4b2"
+    },
+    {
+      "path": "web/tests/fetch_axe.py",
+      "sha256": "e47e33e0a31ae55becba1be3f5d82ec4ac53d54edbadf3efcdc0b1ba993175cf"
+    },
+    {
+      "path": "web/tests/preview.py",
+      "sha256": "860751de9bf45b2d813eb2fc0c2af3348b3806b7f1b660604c8cc4bf3cadbcb8"
+    },
+    {
+      "path": "web/tests/requirements.txt",
+      "sha256": "786c3327863086c6e97e9bfdf1a7e60dc4539ce3c3f6067ff88d0acd3b87c967"
+    },
+    {
+      "path": "web/tracker-v1.css",
+      "sha256": "ccec4f87f17f2676ee8f7fbbb3cab1beafdd999b7a544b560585e1ef74ef4648"
+    },
+    {
+      "path": "web/tracker-v1.js",
+      "sha256": "1e4fff276e74473e1193addd6a1592dd9beb37dd2928226862c75de1799123bf"
+    },
+    {
+      "path": "web/tracker.py",
+      "sha256": "ceafa26ffd923884b1d147537eb5a75d3f01347635971e1045a1627172ae8905"
     }
   ],
   "publication_scope": "source-only-local-regtest",
-  "binary_release_approved": false
+  "binary_release_approved": false,
+  "public_platform_overlay": {
+    "base_source": "489f9fc998e69e114bb83e90e684fe4ea5995698",
+    "scope": [
+      "public website source",
+      "read-only release metadata",
+      "developer examples",
+      "browser CI"
+    ],
+    "node_consensus_or_crypto_changed": false,
+    "public_network_enabled": false,
+    "production_server_configuration_included": false,
+    "immutable_release_tag": "regtest-preview-20261229"
+  }
 }

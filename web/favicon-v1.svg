@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+ <title>MeglaBit</title>
+ <defs>
+  <radialGradient id="navy" cy="30%" r="73%">
+   <stop stop-color="#113669"/><stop offset="1" stop-color="#020e24"/>
+  </radialGradient>
+  <linearGradient id="gold" x2=".36" y2="1">
+   <stop stop-color="#ffda76"/><stop offset=".54" stop-color="#ffb21a"/><stop offset="1" stop-color="#ffe59e"/>
+  </linearGradient>
+  <linearGradient id="silver" x2=".28" y2="1">
+   <stop stop-color="white"/><stop offset=".48" stop-color="#d4e2f6"/><stop offset="1" stop-color="white"/>
+  </linearGradient>
+ </defs>
+ <circle cx="32" cy="32" r="30.3" fill="url(#navy)" stroke="url(#gold)" stroke-width="3.4"/>
+ <path d="M16 18 32 8l16 10h-8l-8-5-10 6zM17 36l4 3v5l11 7 8-5h8L32 56 17 47z" fill="url(#gold)"/>
+ <path fill="url(#silver)" d="M9 43V20l12 10 12-11v21l-5 5V30l-7 7-7-6v14zM36 21h10q8 0 8 6 0 3-3 5 4 1 4 5 0 7-9 7H35l5-5h6q4 0 4-2.5T46 34H35l4-4h6q4 0 4-2.3T45 25h-9z"/>
+</svg>

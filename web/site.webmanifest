@@ -1,0 +1,12 @@
+{
+  "name": "MeglaBit",
+  "short_name": "MeglaBit",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "icons": [
+    {"src": "/icon-192-v1.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "/icon-512-v1.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}

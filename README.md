@@ -83,6 +83,15 @@ Do not use production keys or real funds.
 
 Follow [project progress](https://meglabit.org/roadmap).
 
+## Website and developer examples
+
+The [website source](web/README.md) includes the public testing hub, developer
+reference and reviewed release metadata. The public-site workflow checks
+responsive layouts, keyboard navigation and accessibility with pinned tooling.
+[Developer examples](contrib/meglabit/sdk/README.md) use Python's standard
+library and the built CLI. They are source examples, not a stable language SDK.
+The immutable tagged source preview remains the supported local-test download.
+
 ## Credits and license
 
 MeglaBit is based on Bitcoin Cash Node v29.2.0, upstream commit

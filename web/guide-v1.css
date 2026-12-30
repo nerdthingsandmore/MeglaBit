@@ -1,0 +1,32 @@
+.handbook .availability div {gap:14px;flex-wrap:wrap}
+.handbook .availability dd {margin-left:auto}
+.handbook .topics {max-width:770px}
+.handbook .topic + .topic {border-top:1px solid var(--line);padding-top:42px;margin-top:46px}
+.handbook .topic small:before {display:none}
+.handbook .topic h2 {max-width:690px;line-height:1.16}
+.handbook ol {padding:0;margin:0 0 22px;list-style:none;counter-reset:item}
+.handbook li {display:grid;grid-template-columns:26px 1fr;gap:5px 12px;counter-increment:item}
+.handbook li + li {margin-top:22px}
+.handbook li::before {content:counter(item);border:1px solid #405371;color:#acd4ff;
+  border-radius:50%;font:600 12px/24px monospace;text-align:center;height:24px;width:24px}
+.handbook h3 {font-size:19px;letter-spacing:-.02em}
+.handbook li p {grid-column:2;max-width:66ch}
+.handbook code {color:#b0dcff;font-size:.97em;overflow-wrap:anywhere}
+.handbook .topic .text {font-size:15px;margin-left:38px}
+.handbook .topic p a {text-decoration:underline;text-underline-offset:4px}
+.mining-guide table {width:100%;border-collapse:collapse;margin:20px 0 24px;font-size:16px;line-height:1.6}
+.mining-guide caption {text-align:left;color:var(--muted);font-size:14px;padding-bottom:10px}
+.mining-guide th,.mining-guide td {padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.mining-guide thead th {color:var(--light);border-bottom-color:#405371}
+.mining-guide tbody th {width:32%;color:var(--light);font-weight:600}
+.mining-guide td {color:var(--slate)}
+.mining-guide .topic>p+p {margin-top:16px}
+@media(max-width:540px) {
+ .mining-guide th,.mining-guide td {padding:11px 7px;font-size:14px}
+ .handbook .availability dd {margin-left:0}
+ .handbook .availability div {gap:4px 14px}
+ .handbook .topic + .topic {padding-top:30px;margin-top:36px}
+ .handbook li {gap:7px 10px}
+ .handbook li p {grid-column:1/-1;font-size:15px}
+ .handbook .topic .text {margin-left:0}
+}

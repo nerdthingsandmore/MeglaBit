@@ -1,0 +1,96 @@
+{
+  "schema": "meglabit-public-release-v1",
+  "as_of": "2026-12-30",
+  "phase": "local-regtest-preview",
+  "source": {
+    "commit": "489f9fc998e69e114bb83e90e684fe4ea5995698",
+    "tag": "regtest-preview-20261229",
+    "repository": "https://github.com/nerdthingsandmore/MeglaBit",
+    "release_url": "https://github.com/nerdthingsandmore/MeglaBit/releases/tag/regtest-preview-20261229"
+  },
+  "platform": {
+    "os": "Ubuntu 24.04",
+    "architecture": "x86-64",
+    "interface": "node and command-line wallet"
+  },
+  "availability": {
+    "local_regtest": true,
+    "connected_public_testnet": false,
+    "public_mining": false,
+    "mainnet": false,
+    "public_binaries": false,
+    "stable_language_sdk": false
+  },
+  "artifacts": [
+    {
+      "name": "meglabit-regtest-source.tar.gz",
+      "kind": "source",
+      "url": "https://github.com/nerdthingsandmore/MeglaBit/releases/download/regtest-preview-20261229/meglabit-regtest-source.tar.gz",
+      "sha256": "7e480ee4ee86ba1797b25d91144c8fe340dde4199f5411ecd6890f950ef1bb68",
+      "bytes": 58779530,
+      "signed": false
+    },
+    {
+      "name": "meglabit-source.bundle",
+      "kind": "source-history",
+      "url": "https://github.com/nerdthingsandmore/MeglaBit/releases/download/regtest-preview-20261229/meglabit-source.bundle",
+      "sha256": "45834ff5a8c166503ac8f4f0db205a9669900636867a7b3678fe0c32ada96304",
+      "bytes": 51548754,
+      "signed": false
+    },
+    {
+      "name": "SOURCE_SHA256SUMS",
+      "kind": "source-checksums",
+      "url": "https://github.com/nerdthingsandmore/MeglaBit/releases/download/regtest-preview-20261229/SOURCE_SHA256SUMS",
+      "sha256": "a411ccce249c2a7f2699b14892f6dfa5f98f3a3c3bd8782dd619b3b6c680465f",
+      "bytes": 186,
+      "signed": false
+    },
+    {
+      "name": "meglabit-public-testing-kit-20261230-final.zip",
+      "kind": "developer-kit",
+      "url": "https://github.com/nerdthingsandmore/MeglaBit/releases/download/regtest-preview-20261229/meglabit-public-testing-kit-20261230-final.zip",
+      "sha256": "707fb5df2e7f4725b0d52e5569e18b55e9b70db240fb9144ebd5ba8fa9d8c881",
+      "bytes": 10133,
+      "signed": false
+    },
+    {
+      "name": "TESTING_KIT_20261230_FINAL_SHA256SUMS",
+      "kind": "kit-checksums",
+      "url": "https://github.com/nerdthingsandmore/MeglaBit/releases/download/regtest-preview-20261229/TESTING_KIT_20261230_FINAL_SHA256SUMS",
+      "sha256": "6368bcf9895eff047bbb17396197ea121cce6b54ed117f1921535bbf45af3307",
+      "bytes": 113,
+      "signed": false
+    }
+  ],
+  "checks": {
+    "quick_checks": 88,
+    "functional_scenarios": 17,
+    "vendor_ctests": 54,
+    "payment_recovery_height": 103,
+    "source_ci": "https://github.com/nerdthingsandmore/MeglaBit/actions/runs/52673051703",
+    "tag_ci": "https://github.com/nerdthingsandmore/MeglaBit/actions/runs/52679667592",
+    "independent_acceptance": false
+  },
+  "accounts": {
+    "provider": "GitHub",
+    "purpose": "test and bug reports",
+    "downloads_require_account": false,
+    "site_stores_passwords": false,
+    "signup_url": "https://github.com/signup",
+    "signin_url": "https://github.com/login?return_to=%2Fnerdthingsandmore%2FMeglaBit%2Fissues%2Fnew%2Fchoose",
+    "report_url": "https://github.com/nerdthingsandmore/MeglaBit/issues/new/choose"
+  },
+  "links": {
+    "testing": "https://meglabit.org/testing",
+    "developers": "https://meglabit.org/developers",
+    "roadmap": "https://meglabit.org/roadmap",
+    "status": "https://meglabit.org/status#dec30-source",
+    "security": "https://github.com/nerdthingsandmore/MeglaBit/security/advisories/new"
+  },
+  "limitations": {
+    "signature": "Unsigned source preview; no publisher signing identity is established.",
+    "scope": "Reviewed release snapshot; not a live blockchain, wallet or mining API.",
+    "runtime_review": "13 source-package flags and 3 coverage gaps remain against the retained 28 December feed snapshot. Independent component and license acceptance remain open."
+  }
+}

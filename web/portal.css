@@ -1,0 +1,122 @@
+/* Public testing desk: the same navy, gold and ice as the MB coin and map. */
+:root {--panel:#0e172b;--ice:#a6cfff}
+header .wrap {gap:18px;position:relative}
+header .main-nav {gap:20px;white-space:nowrap;font-size:14px}
+header .brand {flex:none}
+header .brand img,footer .brand img {clip-path:none}
+header .mobile-menu {display:none;margin:0;padding:0;border:0}
+.site-footer {flex-wrap:wrap}
+.site-footer .footer-links {display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px}
+.site-footer .footer-links a {padding-block:8px}
+.report p a {text-decoration:underline;text-underline-offset:4px}
+.scene[data-motion="paused"] .orbit,
+.scene[data-motion="paused"] .art::before,
+.scene[data-motion="paused"] .art::after,
+.scene[data-motion="paused"] .trail use {animation-play-state:paused}
+.portal {padding:0 0 72px}
+.portal h1,.portal h2,.portal h3 {font-family:'Trebuchet MS','Avenir Next',sans-serif}
+.portal h1 {max-width:850px;font-size:clamp(43px,6vw,80px);line-height:1.06;letter-spacing:-.055em;margin:20px 0}
+.portal h2 {font-size:clamp(29px,3vw,42px);line-height:1.18;letter-spacing:-.04em;margin:0 0 18px}
+.portal h3 {font-size:23px;line-height:1.25}
+.portal p,.portal li {font-family:'Segoe UI',Arial,sans-serif}
+.portal a:not(.button) {text-decoration:underline;text-underline-offset:4px}
+.portal .eyebrow {color:var(--gold);font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}
+.portal .eyebrow::before {display:none}
+.portal .portal-intro {position:relative;padding:58px 0 38px;border:0}
+.portal-intro::before {content:'';position:absolute;z-index:-1;inset:-30px 0 0;background:radial-gradient(ellipse at 80% 15%,#19417366,transparent 68%);pointer-events:none}
+.portal-intro>p {max-width:760px;font-size:18px}
+.portal .button-row {display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.portal .button {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 18px;border:1px solid #485b76;border-radius:9px;background:#111e33;color:var(--light);font:600 15px/1.45 'Segoe UI',Arial,sans-serif;text-decoration:none}
+.portal .button.primary {background:var(--gold);border-color:var(--gold);color:#111724}
+.portal .button:hover {border-color:var(--gold);filter:brightness(1.1)}
+.portal .button svg {width:18px;height:18px}
+.portal .scope-strip {display:flex;gap:8px 24px;flex-wrap:wrap;padding:17px 0;border-top:1px solid #344862;border-bottom:1px solid #344862;color:#cbd9ec;font-size:14px}
+.portal .scope-strip b {color:var(--ice);font-weight:600}
+.portal .desk {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:42px;margin-top:42px;align-items:start}
+.portal .workflow {list-style:none;padding:0;margin:0;counter-reset:workflow}
+.portal .workflow>li {position:relative;padding:0 0 38px 49px;counter-increment:workflow}
+.portal .workflow>li::before {content:counter(workflow);position:absolute;left:0;top:0;display:grid;place-items:center;width:29px;height:29px;background:#112b45;border:1px solid #5a87ad;border-radius:50%;color:#cae7ff;font:600 13px ui-monospace,monospace}
+.portal .workflow>li:not(:last-child)::after {content:'';position:absolute;left:14px;top:37px;bottom:9px;width:1px;background:linear-gradient(#5a87ad,#243349)}
+.portal .workflow h3 {margin-bottom:12px}
+.portal .workflow p+p {margin-top:12px}
+.portal .command {margin:18px 0 12px;border:1px solid #354b6a;border-radius:10px;overflow:hidden;background:#070f1d}
+.portal .command-top {display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:#13223a;border-bottom:1px solid #354b6a;gap:10px}
+.portal .command-top span {font:12px/1.4 ui-monospace,monospace;color:#bbcee8}
+.portal .command button {min-height:38px;padding:6px 10px;white-space:nowrap;font:600 13px 'Segoe UI',Arial,sans-serif;color:var(--ice);border:1px solid #577493;border-radius:6px;background:#0c1729;cursor:pointer}
+.portal [hidden] {display:none!important}
+.portal .command button:hover {color:var(--gold);border-color:var(--gold)}
+.portal .command pre {margin:0;padding:17px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e8ff;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.portal .command [role="status"] {min-height:24px;font-size:12px;color:#b8d2ed;padding:0 13px 6px;margin:0}
+.portal .receipt {padding:25px;border:1px solid #426081;border-top:3px solid var(--gold);background:linear-gradient(145deg,#14253b,#0b1425);border-radius:0 0 14px 14px}
+.portal .receipt h2 {font-size:28px}
+.portal .receipt h3 {font-size:17px;margin:22px 0 9px}
+.portal .receipt dl {margin:20px 0 0}
+.portal .receipt dl>div {padding:12px 0;border-top:1px solid #344b67}
+.portal .receipt dt {font-size:12px;color:#b1c2dc;margin-bottom:5px}
+.portal .receipt dd {margin:0;color:var(--light);font-size:14px;overflow-wrap:anywhere}
+.portal .receipt code {font-size:12px;line-height:1.7;color:#bfdcff}
+.portal .receipt p {font-size:14px}
+.portal .receipt .button {width:100%;margin-top:14px}
+.portal .reporting {display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:35px 0;margin-top:16px;border-top:1px solid #344862;border-bottom:1px solid #344862}
+.portal .reporting p+p {margin-top:13px}
+.portal .reporting h2 {font-size:29px}
+.portal .notes {font-size:14px;color:#b7c8e0;line-height:1.8}
+.portal .requirements {padding:14px 0 0 19px;margin:0;color:var(--muted);line-height:1.9}
+.portal .api-layout {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:36px;margin-top:40px}
+.portal .api-layout>div,.portal .api-layout>aside {min-width:0}
+.portal .api-layout section {padding:0 0 32px;margin:0 0 32px;border-bottom:1px solid #344862}
+.portal .api-layout h3 {margin:23px 0 12px}
+.portal .api-layout p+p {margin-top:14px}
+.portal .api-layout ul {padding-left:20px;color:var(--muted);line-height:1.9}
+.portal table {width:100%;border-collapse:collapse;margin:20px 0;line-height:1.7;font-size:14px}
+.portal table caption {text-align:left;color:#bbcee8;padding-bottom:12px}
+.portal th,.portal td {text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid #354b6a;overflow-wrap:anywhere}
+.portal th {color:#dce9fc}.portal td {color:var(--muted)}
+.portal .api-layout .receipt {position:sticky;top:24px}
+.portal .notice {border-left:3px solid #7db3ed;padding:4px 0 4px 16px;font-size:14px;margin-top:22px}
+@media(min-width:1201px) {.desktop-word {display:inline}}
+@media(max-width:1200px) {
+ header .main-nav {display:none}
+ header .mobile-menu {display:block;margin-left:auto}
+ header .mobile-menu summary {font:600 14px/1.4 'Segoe UI',Arial,sans-serif;padding:10px 12px;border:1px solid #465b77;border-radius:8px;gap:10px;min-height:42px}
+ header .mobile-menu summary::after {font-size:20px}
+ header .mobile-menu nav {position:absolute;z-index:8;left:0;right:0;top:calc(100% - 5px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:14px;background:#0c1729;border:1px solid #465b77;border-radius:10px;box-shadow:0 12px 30px #0008;width:auto}
+ header .mobile-menu nav a {padding:12px;border-radius:6px;color:#d3e3f8;font-size:15px}
+ header .mobile-menu nav a:hover {background:#1b304e;color:var(--gold)}
+}
+@media(max-width:760px) {
+ header .wrap {gap:10px;flex-wrap:nowrap;padding:12px 0;min-height:70px}
+ header .brand {font-size:20px;gap:5px}
+ header .brand img {width:33px}
+ header .mobile-menu summary {padding:8px 9px;font-size:13px;min-height:37px}
+ .header-actions {gap:8px}
+ .header-actions .desktop-word {display:none}
+ .header-actions .status {gap:0;white-space:nowrap;padding:8px 10px}
+ .header-actions .status svg {display:none}
+ .portal .portal-intro {padding:35px 0 27px}
+ .portal-intro>p {font-size:16px}
+ .portal .scope-strip {gap:8px 17px;font-size:13px}
+ .portal .desk,.portal .api-layout {grid-template-columns:1fr;gap:15px;margin-top:30px}
+ .portal .desk>.receipt {margin-bottom:18px}
+ .portal .receipt {padding:21px}
+ .portal .workflow>li {padding-left:42px;padding-bottom:28px}
+ .portal .workflow>li::before {width:28px;height:28px}
+ .portal .workflow>li:not(:last-child)::after {left:13px}
+ .portal .reporting {grid-template-columns:1fr;gap:25px}
+ .portal .api-layout .receipt {position:static}
+ .portal .command pre {padding:13px;font-size:12px}
+ .site-footer .footer-links {width:100%}
+}
+@media(max-width:360px) {
+ header .wrap {gap:7px}
+ header .brand {font-size:18px}
+ header .brand img {width:29px}
+ .header-actions {gap:6px}
+ .portal .workflow>li {padding-left:37px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .portal .portal-intro {animation:portal-entry .45s ease-out both}
+ .portal .receipt {animation:portal-entry .55s .08s ease-out both}
+ @keyframes portal-entry {from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
