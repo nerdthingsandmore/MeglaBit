@@ -77,7 +77,7 @@ Consensus::Params BuildMainnetConsensus(const MainnetWorkPolicy &work,
             activation.generated_block_percent > 0 && activation.generated_block_percent <= 100,
             "Mainnet generated-block percentage is invalid");
 
-    Consensus::Params result{};
+    auto result = Consensus::Params();
     result.hashGenesisBlock = work.committed_genesis_hash;
     result.nSubsidyHalvingInterval = 420000;
     result.BIP16Height = activation.bip16;

@@ -136,7 +136,7 @@
     },
     {
       "path": "src/meglabit_mainnet_profile.cpp",
-      "sha256": "e139448a133ac113388e8c568e948dbd3d8a71a2fa49508708cb657d21d5bf85"
+      "sha256": "1fa7d3f687e2373cc3d936625190c2f2cf9829b26f0cf8aca9d0be10f9b41860"
     },
     {
       "path": "src/meglabit_mainnet_profile.h",
