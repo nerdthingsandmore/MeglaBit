@@ -148,7 +148,7 @@
     },
     {
       "path": "src/test/meglabit_mainnet_profile_tests.cpp",
-      "sha256": "3aa79e457c1e26ceb069dda8d74905620f104385df65db5204ec0c68c6c83e0a"
+      "sha256": "3c5d0034f93c5c971a8306d397310f407a2eff4c8d60461850686dcb8f4b4b3d"
     },
     {
       "path": "web/.gitignore",

@@ -31,7 +31,7 @@ megb::MainnetActivationPolicy Activation() {
     a.generated_block_percent = 50;
     return a;
 }
-megb::MainnetNetworkPolicy Network() {
+megb::MainnetNetworkPolicy CandidateNetwork() {
     megb::MainnetNetworkPolicy n;
     n.disk_magic = {{0x9a, 0xc3, 0x51, 0xe7}};
     n.wire_magic = {{0x91, 0xc3, 0x52, 0xe7}};
@@ -122,52 +122,52 @@ BOOST_AUTO_TEST_CASE(explicit_activation_policy_required) {
     BOOST_CHECK_THROW(megb::BuildMainnetConsensus(Work(), a), std::invalid_argument);
 }
 BOOST_AUTO_TEST_CASE(network_inputs_and_known_collision_checks) {
-    BOOST_CHECK_NO_THROW(megb::ValidateMainnetNetwork(Network()));
+    BOOST_CHECK_NO_THROW(megb::ValidateMainnetNetwork(CandidateNetwork()));
     BOOST_CHECK_THROW(megb::ValidateMainnetNetwork({}), std::invalid_argument);
     for (const auto &chain : Chains()) {
         const auto p = CreateChainParams(chain);
-        auto n = Network(); n.wire_magic = p->NetMagic();
+        auto n = CandidateNetwork(); n.wire_magic = p->NetMagic();
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-        n = Network(); n.disk_magic = p->DiskMagic();
+        n = CandidateNetwork(); n.disk_magic = p->DiskMagic();
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-        n = Network(); n.p2p_port = p->GetDefaultPort();
+        n = CandidateNetwork(); n.p2p_port = p->GetDefaultPort();
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-        n = Network(); n.rpc_port = CreateBaseChainParams(chain)->RPCPort();
+        n = CandidateNetwork(); n.rpc_port = CreateBaseChainParams(chain)->RPCPort();
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-        n = Network(); n.base58_prefixes[CChainParams::PUBKEY_ADDRESS] = p->Base58Prefix(CChainParams::PUBKEY_ADDRESS);
+        n = CandidateNetwork(); n.base58_prefixes[CChainParams::PUBKEY_ADDRESS] = p->Base58Prefix(CChainParams::PUBKEY_ADDRESS);
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
     }
     for (const int port : {-1, 0, 1023, 65536}) {
-        auto n = Network(); n.p2p_port = port;
+        auto n = CandidateNetwork(); n.p2p_port = port;
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
     }
-    auto n = Network(); n.rpc_port = n.p2p_port;
+    auto n = CandidateNetwork(); n.rpc_port = n.p2p_port;
     BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-    n = Network(); n.disk_magic = n.wire_magic;
+    n = CandidateNetwork(); n.disk_magic = n.wire_magic;
     BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-    n = Network(); n.cashaddr_prefix = "meglabitreg";
+    n = CandidateNetwork(); n.cashaddr_prefix = "meglabitreg";
     BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-    n = Network(); n.base58_prefixes[0].clear();
+    n = CandidateNetwork(); n.base58_prefixes[0].clear();
     BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-    n = Network(); n.base58_prefixes[1] = n.base58_prefixes[0];
+    n = CandidateNetwork(); n.base58_prefixes[1] = n.base58_prefixes[0];
     BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
 }
 BOOST_AUTO_TEST_CASE(seed_input_is_not_a_resolution_or_authorization_action) {
     const std::vector<std::string> bad_names{"", "https://example.invalid", "example..invalid", "-bad.example", "bad-.example", "UPPER.example", "name:123", "name\nvalue", "name.example.", std::string(64, 'a') + ".invalid"};
     for (const auto &name : bad_names) {
-        auto n = Network(); n.dns_seeds = {name};
+        auto n = CandidateNetwork(); n.dns_seeds = {name};
         BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
     }
-    auto n = Network(); n.dns_seeds.push_back(n.dns_seeds.front());
+    auto n = CandidateNetwork(); n.dns_seeds.push_back(n.dns_seeds.front());
     BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(n), std::invalid_argument);
-    n = Network(); n.dns_seeds.clear();
+    n = CandidateNetwork(); n.dns_seeds.clear();
     BOOST_CHECK_NO_THROW(megb::ValidateMainnetNetwork(n)); // explicit manual peer discovery is separate
 }
 BOOST_AUTO_TEST_CASE(candidate_construction_cannot_select_a_network) {
     SelectParams(CBaseChainParams::REGTEST);
     const auto before = Params().GenesisBlock().GetHash();
     BOOST_CHECK_NO_THROW(megb::BuildMainnetConsensus(Work(), Activation()));
-    BOOST_CHECK_NO_THROW(megb::ValidateMainnetNetwork(Network()));
+    BOOST_CHECK_NO_THROW(megb::ValidateMainnetNetwork(CandidateNetwork()));
     BOOST_CHECK(Params().GenesisBlock().GetHash() == before);
     BOOST_CHECK_EQUAL(Params().NetworkIDString(), CBaseChainParams::REGTEST);
     BOOST_CHECK_EQUAL(BaseParams().RPCPort(), 29443);
