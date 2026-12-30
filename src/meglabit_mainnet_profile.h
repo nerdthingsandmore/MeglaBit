@@ -32,6 +32,7 @@ struct MainnetNetworkPolicy {
     std::string cashaddr_prefix;
     std::array<std::vector<uint8_t>, CChainParams::MAX_BASE58_TYPES> base58_prefixes{};
     std::vector<std::string> dns_seeds;
+    std::vector<std::string> fixed_seeds;
 };
 /**
  * Build independent candidate consensus settings, not inherited BCH mainnet

@@ -24,7 +24,7 @@ The public pool, payout policy and outside hardware checks are separate work.
 
 Do not remove the current startup restriction to use inherited CMainParams.
 
-CI builds the native test target and requires all 25 cases, including the existing
+CI builds the native test target and requires all 26 cases, including the existing
 29,105 ASERT correctness vectors. The retained numeric fixture is checked into
 `src/test/data/meglabit_asert_vectors.txt`; the source manifest covers its exact
 bytes. Address/key collision checks compare every encoding role across inherited
@@ -37,7 +37,7 @@ CLI arguments cannot replace that profile. A populated source profile is verifie
 before mainnet chain parameters/data are selected. The normal release keeps its
 regtest behavior while the profile is absent.
 
-`mainnet.proof` is an exact 128-byte regular file: ASCII `MBMN0001`, raw 32-byte
+`mainnet.proof` is an exact 128-byte regular file: ASCII `MBMN0002`, raw 32-byte
 commitment SHA-256, uint64 big-endian round, compressed 48-byte signature and raw
 32-byte randomness. The pinned Quicknet key/scheme verify the round digest through
 blst 0.3.16 at commit e7f90de551e8df682f3cc99067d204d8b90d27ad. Proof loading refuses
@@ -58,13 +58,15 @@ This is an available candidate mechanism, not approval of a production exception
 Legacy networks have no such optional limit. Production cannot use testing
 activation, force-block-size or mock-time arguments, including config entries.
 
-The commitment digest is single SHA-256 over the v1 field order in
+The commitment digest is single SHA-256 over the v2 field order in
 MainnetCommitmentDigest, using BCHN serialization (little-endian fixed integers,
 CompactSize-prefixed strings/vectors and fixed arrays without a length prefix).
 The generation percentage is committed as its IEEE-754 binary64 bit pattern.
 The digest excludes itself and the future genesis hash. It includes the pinned
 beacon identity/key/scheme and timing, fixed economics, work/activation settings,
-all connection/encoding metadata and all genesis reconstruction fields. Artifact
+stable wire/encoding/default-port metadata and all genesis reconstruction fields.
+DNS and numeric bootstrap peers are deliberately outside consensus identity, so
+new servers can be added without replacing genesis. Artifact
 signatures and actual pre-round publication/independent acceptance remain separate
 release evidence; a digest alone does not establish them.
 
@@ -84,3 +86,11 @@ checks canonical proof-before-startup behavior, two matching peers, normal IBD a
 peer requirements, the height-one job, mainnet CashAddr, encrypted backup and CLI
 cookie handling, restart proof requirements, config/CLI overrides and malformed
 inputs. It produces no rewarded blocks and is not actual mainnet/hardware evidence.
+
+
+The v2 preparation adds numeric fixed-seed discovery and explicit RPC identity
+fields (`cashaddr_prefix` and mainnet-only `chain_commitment_sha256`). Seed data is
+checked for bounded canonical/routable entries but does not enter the commitment.
+The historical test checks fresh, one-day-delayed and expired bootstrap cases.
+An operator may set a bounded 172800-second tip-age policy during bootstrap; this
+does not relax work validation. Default stale-tip protection remains unchanged.

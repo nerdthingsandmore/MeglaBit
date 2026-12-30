@@ -24,23 +24,23 @@ BOOST_AUTO_TEST_CASE(canonical_historical_proof_has_one_zero_reward_genesis) {
     const auto p = megb_fixture::Profile(); const auto proof = megb_fixture::Proof(p);
     BOOST_REQUIRE(megb::MainnetBeaconVerifierAvailable());
     // Independent Python serialization, not a digest copied from this function.
-    BOOST_CHECK_EQUAL(HexStr(p.commitment_sha256), "da45b351dd435db1157f1f17f21cbc2eb84437886671af2c5a831be09f83aa9a");
+    BOOST_CHECK_EQUAL(HexStr(p.commitment_sha256), "4bf0c27de1cb9a1e7a4c5fe90daf345cd3a814de4067d5740f2872160c9abc68");
     const auto block = megb::VerifyMainnetGenesis(p, proof);
-    BOOST_CHECK_EQUAL(block.GetHash().GetHex(), "000fb479dbf6e90d95e98e36def4b8e92211be84ef22919a9affd9834ce7f56a");
-    BOOST_CHECK_EQUAL(block.nNonce, 233U);
+    BOOST_CHECK_EQUAL(block.GetHash().GetHex(), "0003876b1e0c544514aaa0ba7f412a6003f6446240ef4d6e03c556202632acac");
+    BOOST_CHECK_EQUAL(block.nNonce, 63U);
     BOOST_CHECK(block.hashPrevBlock.IsNull());
     BOOST_REQUIRE_EQUAL(block.vtx.size(), 1U);
     const auto &tx = *block.vtx[0];
-    BOOST_CHECK_EQUAL(ReadLE32(tx.vin[0].scriptSig.data()+tx.vin[0].scriptSig.size()-4), 6U);
+    BOOST_CHECK_EQUAL(ReadLE32(tx.vin[0].scriptSig.data()+tx.vin[0].scriptSig.size()-4), 15U);
     BOOST_CHECK(tx.IsCoinBase()); BOOST_CHECK_EQUAL(tx.nVersion, 1); BOOST_CHECK_EQUAL(tx.nLockTime, 0U);
     BOOST_REQUIRE_EQUAL(tx.vout.size(), 1U); BOOST_CHECK(tx.vout[0].nValue == Amount::zero());
     BOOST_CHECK(tx.vout[0].scriptPubKey == (CScript() << OP_RETURN << std::vector<uint8_t>(p.commitment_sha256.begin(), p.commitment_sha256.end())));
     BOOST_CHECK_EQUAL(tx.vin[0].nSequence, std::numeric_limits<uint32_t>::max());
     BOOST_CHECK(block.hashMerkleRoot == BlockMerkleRoot(block));
-    BOOST_CHECK_EQUAL(block.hashMerkleRoot.GetHex(), "8e0d7c80f4ba6eed384cd8e1194dcd7eb6b4f21914b5b81f996ae148bb729f92");
+    BOOST_CHECK_EQUAL(block.hashMerkleRoot.GetHex(), "998b0d21e8aab37e7c426284787e912ae7d05251b71c239dfbdf8b138dd17007");
     const auto serialized = Bytes(block); std::array<uint8_t, 32> serialized_sha{};
     CSHA256().Write(serialized.data(), serialized.size()).Finalize(serialized_sha.data());
-    BOOST_CHECK_EQUAL(HexStr(serialized_sha), "be2134635ada80e0829b70632c9609364dfc0ae83bcfbde11f049f31e331235d");
+    BOOST_CHECK_EQUAL(HexStr(serialized_sha), "20a2c8a5b47c05acaf88b2fb5af8e6a07c92b00bad377ab67952d63e8f247d22");
     BOOST_CHECK_NO_THROW(megb::VerifySerializedMainnetGenesis(p, proof, Bytes(block)));
     auto raw = Bytes(block); raw.back() ^= 1;
     BOOST_CHECK_THROW(megb::VerifySerializedMainnetGenesis(p, proof, raw), std::invalid_argument);
@@ -105,6 +105,20 @@ BOOST_AUTO_TEST_CASE(independent_parameters_enforce_rewarded_block_work) {
     CBlockIndex rewarded(first); rewarded.nHeight = 1; rewarded.pprev = &genesis;
     CBlockHeader next; next.nTime = first.nTime + 300;
     BOOST_CHECK_EQUAL(GetNextWorkRequired(&rewarded, &next, rules), p.work.first_reward_bits);
+}
+BOOST_AUTO_TEST_CASE(discovery_updates_keep_the_same_consensus_identity) {
+    const auto p = megb_fixture::Profile(); auto extended = p;
+    extended.network.dns_seeds = {"seed-one.example.invalid", "seed-two.example.invalid"};
+    extended.network.fixed_seeds = {"8.8.8.8:30011"}; // Parsing fixture only; no connection.
+    BOOST_CHECK(megb::MainnetCommitmentDigest(extended) == p.commitment_sha256);
+    BOOST_CHECK(megb::VerifyMainnetGenesis(extended, megb_fixture::Proof(extended)).GetHash() ==
+                megb::VerifyMainnetGenesis(p, megb_fixture::Proof(p)).GetHash());
+    auto bad = extended; bad.network.fixed_seeds.push_back(bad.network.fixed_seeds[0]);
+    BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(bad.network), std::invalid_argument);
+    bad = extended; bad.network.fixed_seeds = {"127.0.0.1:30011"};
+    BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(bad.network), std::invalid_argument);
+    bad = extended; bad.network.fixed_seeds = {"seed.example.invalid:30011"};
+    BOOST_CHECK_THROW(megb::ValidateMainnetNetwork(bad.network), std::invalid_argument);
 }
 BOOST_AUTO_TEST_CASE(proof_file_shape_and_type) {
 #ifndef WIN32

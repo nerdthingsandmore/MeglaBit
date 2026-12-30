@@ -60,7 +60,7 @@ void Validate(const megb::MainnetLaunchProfile &p) {
             megb::MainnetCommitmentDigest(p) == p.commitment_sha256, "Mainnet commitment digest mismatch");
 }
 std::array<uint8_t, 32> VerifyBeacon(const megb::MainnetLaunchProfile &p, const megb::MainnetProof &proof) {
-    Require(std::memcmp(proof.data(), "MBMN0001", 8) == 0 &&
+    Require(std::memcmp(proof.data(), "MBMN0002", 8) == 0 &&
             std::equal(p.commitment_sha256.begin(), p.commitment_sha256.end(), proof.begin() + 8) &&
             ReadBE64(proof.data() + 40) == p.genesis.beacon_round, "Wrong mainnet proof domain, commitment or round");
     std::array<uint8_t, 32> randomness{};
@@ -93,7 +93,9 @@ std::unique_ptr<CChainParams> MakeMainnetDescription(const megb::MainnetLaunchPr
             consensus = rules; genesis = block; strNetworkID = CBaseChainParams::MAIN;
             diskMagic = p.network.disk_magic; netMagic = p.network.wire_magic; nDefaultPort = p.network.p2p_port;
             nPruneAfterHeight = 1000; m_assumed_blockchain_size = 0; m_assumed_chain_state_size = 0;
-            vSeeds = p.network.dns_seeds; vFixedSeeds.clear(); cashaddrPrefix = p.network.cashaddr_prefix;
+            vSeeds = p.network.dns_seeds;
+            vFixedSeeds.clear(); for (const auto &endpoint : p.network.fixed_seeds) vFixedSeeds.emplace_back(endpoint);
+            cashaddrPrefix = p.network.cashaddr_prefix;
             for (size_t i = 0; i < p.network.base58_prefixes.size(); ++i) base58Prefixes[i] = p.network.base58_prefixes[i];
             fDefaultConsistencyChecks = false; fRequireStandard = true; m_is_test_chain = false;
             checkpointData = {{{0, genesis.GetHash()}}}; chainTxData = ChainTxData{0, 0, 0};
@@ -106,7 +108,7 @@ std::unique_ptr<CChainParams> MakeMainnetDescription(const megb::MainnetLaunchPr
 namespace megb {
 std::array<uint8_t, 32> MainnetCommitmentDigest(const MainnetLaunchProfile &p) {
     CDataStream bytes(SER_NETWORK, 0);
-    bytes << std::string("MeglaBit/mainnet/commitment/v1") << std::string(QUICKNET_CHAIN)
+    bytes << std::string("MeglaBit/mainnet/commitment/v2") << std::string(QUICKNET_CHAIN)
           << std::string(QUICKNET_SCHEME) << std::string(QUICKNET_KEY) << uint64_t(QUICKNET_START) << uint32_t(3);
     bytes << uint32_t(300) << uint32_t(420000) << int64_t(2500000000) << int64_t(0) << int64_t(2100000000000000);
     bytes << p.work.pow_limit << p.work.first_reward_bits << p.work.asert_half_life_seconds << p.work.genesis_time;
@@ -120,7 +122,8 @@ std::array<uint8_t, 32> MainnetCommitmentDigest(const MainnetLaunchProfile &p) {
     const auto &n = p.network;
     bytes << n.disk_magic << n.wire_magic << int32_t(n.p2p_port) << int32_t(n.rpc_port) << int32_t(n.onion_port) << n.cashaddr_prefix;
     for (const auto &prefix : n.base58_prefixes) bytes << prefix;
-    bytes << n.dns_seeds;
+    // Bootstrap hosts are operational discovery data, not chain identity.
+    // A later source release can add peers without replacing genesis.
     const auto &g = p.genesis;
     bytes << g.beacon_round << g.header_time << g.bits << g.work_limit << g.counters << g.nonces_per_counter << g.message;
     std::array<uint8_t, 32> digest{};

@@ -32,7 +32,7 @@ inline megb::MainnetLaunchProfile Profile() {
 }
 inline megb::MainnetProof Proof(const megb::MainnetLaunchProfile &p) {
     megb::MainnetProof proof{};
-    std::memcpy(proof.data(), "MBMN0001", 8);
+    std::memcpy(proof.data(), "MBMN0002", 8);
     std::copy(p.commitment_sha256.begin(), p.commitment_sha256.end(), proof.begin()+8);
     WriteBE64(proof.data()+40, p.genesis.beacon_round);
     const auto bytes = ParseHex("a3365b51aa45bef1d2d6a92f4ff06f78a222af01e59c7a02d4c69f953202dd5a38ede65401dbc758b6e71649fd790dbcf327b826b3ccb7cfee7c5d955384d150cd2654e4a7b1237da4faf72a49c79d3a");

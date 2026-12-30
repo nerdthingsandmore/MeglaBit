@@ -9,6 +9,7 @@
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
+#include <charconv>
 #include <stdexcept>
 
 const std::optional<megb::MainnetLaunchProfile> &megb::CompiledMainnetProfile() {
@@ -32,5 +33,13 @@ const std::optional<megb::MainnetLaunchProfile> &megb::CompiledMainnetProfile() 
 }
 
 void RestoreMainnetFixtureClock() {
-    SetMockTime(megb::CompiledMainnetProfile()->genesis.header_time + 300);
+    int64_t age = 300;
+    if (const char *value = std::getenv("MEGB_TEST_FIXTURE_AGE")) {
+        const char *end = value + std::strlen(value);
+        const auto parsed = std::from_chars(value, end, age);
+        if (parsed.ec != std::errc() || parsed.ptr != end || age < 0 || age > 7*86400) {
+            std::fprintf(stderr, "Invalid historical fixture clock age\n"); std::exit(1);
+        }
+    }
+    SetMockTime(megb::CompiledMainnetProfile()->genesis.header_time + age);
 }

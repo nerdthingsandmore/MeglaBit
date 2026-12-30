@@ -4,7 +4,7 @@ import argparse,base64,http.client,json,os,secrets,socket,stat,subprocess,time
 from pathlib import Path
 from hashlib import sha256
 
-GENESIS='000fb479dbf6e90d95e98e36def4b8e92211be84ef22919a9affd9834ce7f56a'
+GENESIS='0003876b1e0c544514aaa0ba7f412a6003f6446240ef4d6e03c556202632acac'
 BEACON={'round':34930100,'signature':'a3365b51aa45bef1d2d6a92f4ff06f78a222af01e59c7a02d4c69f953202dd5a38ede65401dbc758b6e71649fd790dbc','randomness':'f327b826b3ccb7cfee7c5d955384d150cd2654e4a7b1237da4faf72a49c79d3a'}
 OVERRIDES=('-axionactivationtime','-upgrade9activationheight','-upgrade10activationheight','-upgrade11activationheight','-upgrade12activationheight','-upgrade2027activationtime','-forceblocksize','-mocktime')
 
@@ -30,16 +30,20 @@ def ports(count):
         for s in opened:s.close()
 
 class Node:
-    def __init__(self,build,folder,proof,p2p,rpc):
+    def __init__(self,build,folder,proof,p2p,rpc,age=300,max_tip_age=None):
+        self.age=age;self.max_tip_age=max_tip_age
         self.build=build;self.folder=folder;self.p2p=p2p;self.rpc=rpc;self.proc=None;self.log=None
         folder.mkdir(mode=0o700);(folder/'mainnet.proof').write_bytes(proof);(folder/'meglabit.conf').write_text('# Isolated historical fixture only.\n')
     def start(self):
         cmd=[str(self.build/'src/meglabit-mainnet-fixture'),'-datadir='+str(self.folder),'-server=1','-daemon=0',
              '-port='+str(self.p2p),'-rpcport='+str(self.rpc),'-bind=127.0.0.1','-rpcbind=127.0.0.1','-rpcallowip=127.0.0.1',
              '-connect=0','-dnsseed=0','-discover=0','-listenonion=0','-upnp=0','-natpmp=0','-printtoconsole=0']
-        self.log=(self.folder/'process.log').open('ab');self.proc=subprocess.Popen(cmd,stdin=subprocess.DEVNULL,stdout=self.log,stderr=self.log)
+        if self.max_tip_age is not None:cmd+=['-maxtipage='+str(self.max_tip_age)]
+        env=dict(os.environ,MEGB_TEST_FIXTURE_AGE=str(self.age))
+        self.log=(self.folder/'process.log').open('ab');self.proc=subprocess.Popen(cmd,stdin=subprocess.DEVNULL,stdout=self.log,stderr=self.log,env=env)
         wait(lambda:self.proc.poll() is None and self.call('getblockchaininfo')['chain']=='main','mainnet fixture startup')
         require(self.call('getblockhash',[0])==GENESIS,'Wrong derived fixture genesis')
+        info=self.call('getblockchaininfo');require(info['cashaddr_prefix']=='meglabit' and len(info['chain_commitment_sha256'])==64,'Missing or wrong mainnet profile identity')
         require(stat.S_IMODE((self.folder/'mainnet/.cookie').stat().st_mode)==0o600,'Wrong cookie mode')
     def call(self,method,params=None,error=None,wallet=False):
         cookie=(self.folder/'mainnet/.cookie').read_text().strip();c=http.client.HTTPConnection('127.0.0.1',self.rpc,timeout=10)
@@ -128,9 +132,25 @@ def run(build,work):
         a.stop();(a.folder/'mainnet.proof').unlink()
         r=subprocess.run([str(exe),'-datadir='+str(a.folder),'-listen=0','-connect=0','-server=0'],capture_output=True,text=True,timeout=15)
         require(r.returncode==1 and not list(a.folder.rglob('.cookie')),'Existing chain bypassed missing proof on restart')
+        b.stop()
+        # Ordinary stale-tip protection remains active; an explicit bounded
+        # bootstrap policy permits the expected one-day hardware delay.
+        for label,age,limit,allowed in (('default-stale',86400+300,None,False),
+                                      ('delayed-bootstrap',86400+300,172800,True),
+                                      ('expired-bootstrap',172800+1,172800,False)):
+            q=ports(4)
+            pair=[Node(build,work/(label+'-'+str(i)),proof,q[2*i],q[2*i+1],age,limit) for i in range(2)]
+            nodes.extend(pair);left,right=pair;left.start();right.start()
+            require(left.call('getblockchaininfo')['initialblockdownload']==(not allowed),'Wrong bootstrap-age download state')
+            left.call('addnode',['127.0.0.1:'+str(right.p2p),'onetry']);left.call('ping')
+            wait(lambda:any(x.get('pingtime',0)>0 for x in left.call('getpeerinfo')),'delayed peer handshake')
+            if allowed:
+                delayed=left.call('getblocktemplate');require(delayed['height']==1 and delayed['bits']=='1d00ffff','Delayed first job unavailable')
+            else:left.call('getblocktemplate',error=-10)
+            left.stop();right.stop()
         result={'schema':'meglabit-mainnet-startup-fixture-v1','scope':'historical isolated fixture only','native_network_id':'main','proof_verified_before_startup':True,'prestartup_negative_cases':negative,
                 'proof_utility_invalid_cases':len(bad_records)+1,'genesis':GENESIS,'matching_peers':2,'height':0,'first_reward_bits':'1d00ffff','first_reward_atomic':2500000000,
-                'first_template_verified':True,'disconnected_template_refused':True,'mainnet_cashaddr_verified':True,'encrypted_backup_created':True,'mainnet_cli_verified':True,
+                'first_template_verified':True,'one_day_delayed_first_job_verified':True,'default_stale_tip_refused':True,'expired_bootstrap_grace_refused':True,'disconnected_template_refused':True,'mainnet_cashaddr_verified':True,'encrypted_backup_created':True,'mainnet_cli_verified':True,
                 'proof_required_again_after_restart':True,'normal_release_not_enabled':True,'real_mainnet_tested':False,'hardware_work_tested':False,'public_mining_started':False}
         (work/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS isolated compiled-profile startup, first job, peer agreement, wallet/CLI and proof/override refusals.')
     finally:

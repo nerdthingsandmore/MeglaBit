@@ -9,6 +9,7 @@
 #include <amount.h>
 #include <chain.h>
 #include <chainparams.h>
+#include <meglabit_mainnet_launch.h>
 #include <checkpoints.h>
 #include <coins.h>
 #include <coinstats.h>
@@ -1501,6 +1502,8 @@ UniValue getblockchaininfo(const Config &config,
             "{\n"
             "  \"chain\": \"xxxx\",              (string) current network name "
             "as defined in BIP70 (main, test, regtest)\n"
+            "  \"cashaddr_prefix\": \"...\", (string) active full CashAddr network prefix\n"
+            "  \"chain_commitment_sha256\": \"...\", (string) mainnet-only frozen consensus commitment\n"
             "  \"blocks\": xxxxxx,             (numeric) the current number of "
             "blocks processed in the server\n"
             "  \"headers\": xxxxxx,            (numeric) the current number of "
@@ -1553,6 +1556,10 @@ UniValue getblockchaininfo(const Config &config,
     obj.reserve(fPruneMode ? automatic_pruning ? 16 : 15 : 13);
 
     obj.emplace_back("chain", config.GetChainParams().NetworkIDString());
+    obj.emplace_back("cashaddr_prefix", config.GetChainParams().CashAddrPrefix());
+    if (config.GetChainParams().NetworkIDString() == CBaseChainParams::MAIN && megb::CompiledMainnetProfile()) {
+        obj.emplace_back("chain_commitment_sha256", HexStr(megb::CompiledMainnetProfile()->commitment_sha256));
+    }
     obj.emplace_back("blocks", ::ChainActive().Height());
     obj.emplace_back("headers", pindexBestHeader ? pindexBestHeader->nHeight : -1);
     obj.emplace_back("bestblockhash", tip->GetBlockHash().GetHex());

@@ -48,7 +48,7 @@
     },
     {
       "path": ".github/workflows/local-regtest.yml",
-      "sha256": "1b82d576d9e1f600caddacbc9d16e09f0ee79b33cf42ead39b11796f8ea9b3e3"
+      "sha256": "362ca03834f6539dcc45ef1901c6ba41cd89984ba31c32ad266cae48656c6852"
     },
     {
       "path": ".github/workflows/public-site.yml",
@@ -84,7 +84,7 @@
     },
     {
       "path": "contrib/meglabit/public-testing/mainnet_startup.py",
-      "sha256": "4ebde6113f5c2b0e91d54a075edcad643db657c05f00dc0136d7bbf5c551df9d"
+      "sha256": "72de21bcd2acbdbd04575cb99ea9397f0cb17612fd2035dccd5699108c4f907a"
     },
     {
       "path": "contrib/meglabit/public-testing/smoke.py",
@@ -128,7 +128,7 @@
     },
     {
       "path": "doc/meglabit/mainnet-profile.md",
-      "sha256": "afa092d5fc51a4f8d12d1cf855a7203ab2138694822e28ef57cb890d75143b5e"
+      "sha256": "3a695371e1797d3f0b69dd1160a92d067df71c22f1dcd638cce6450847bf34f8"
     },
     {
       "path": "doc/meglabit/public-testing.md",
@@ -176,7 +176,7 @@
     },
     {
       "path": "src/meglabit_mainnet_launch.cpp",
-      "sha256": "b68ba1cf798c99f6f2c8a969679e4af095b2aad366d910f984bcacad1a0c2cbc"
+      "sha256": "a58796f5a910581c54312abda79d82aa5f4d3af1bf01a60eb361fef2a53f9817"
     },
     {
       "path": "src/meglabit_mainnet_launch.h",
@@ -184,15 +184,15 @@
     },
     {
       "path": "src/meglabit_mainnet_profile.cpp",
-      "sha256": "b8edd9a8879620de4db230f9175e8d817cd672fd6124c1bd864f3b2b885263d0"
+      "sha256": "6a3aa425b5ea6f05fc188fdff5fa92c993c131a3f8be37dc7a660aa77c0203b6"
     },
     {
       "path": "src/meglabit_mainnet_profile.h",
-      "sha256": "31e2cc4bb6aec349ea4da06745a696f122f499fe6225053badf0423f44b9ab7b"
+      "sha256": "ec0307c4fce50e05d8f9974070c306b31f9f8cc1d3d30372cd7ccce7cab28036"
     },
     {
       "path": "src/meglabit_mainnet_proof.cpp",
-      "sha256": "6f46605aa163150ebbd93489c318c346f319aa2e4b03f8fc970d71aebd4d82a4"
+      "sha256": "c72cb2cb18895c0f0381c0650f63b2364ffb7c8eb2cdbc898323a13b0c086696"
     },
     {
       "path": "src/meglabit_mainnet_release.cpp",
@@ -201,6 +201,10 @@
     {
       "path": "src/pow.cpp",
       "sha256": "ba58406040d0c11f71cd3ca09ae699d2512559cd85e8e987874ed2c7eb05ee28"
+    },
+    {
+      "path": "src/rpc/blockchain.cpp",
+      "sha256": "da69934d9d2bd58ca5391beeba2ad29811aae854025315e29a6a7452a95d370a"
     },
     {
       "path": "src/test/CMakeLists.txt",
@@ -212,15 +216,15 @@
     },
     {
       "path": "src/test/meglabit_mainnet_factory.cpp",
-      "sha256": "3b0a658a268b250d63cce2b1d747ae85697115f5f219f16a2ddaf8bb49fd8320"
+      "sha256": "bc118da5e7808be8df5f41b9c046d0d19690b3aa9c4f10b28270ef213d33c921"
     },
     {
       "path": "src/test/meglabit_mainnet_fixture.h",
-      "sha256": "6eb3763f6d93c4e2df9c2583da11c49728e1b7437f2cb193f57110875fbbdc22"
+      "sha256": "f0ac41bae2a91b035b7b4d94be1d1dc702709f446a448ada693f04b190979d04"
     },
     {
       "path": "src/test/meglabit_mainnet_launch_tests.cpp",
-      "sha256": "c8c38be37bb8b8a468c0f4e382f5c4e7d5dd4aaac97a115c300423f41f4f2b51"
+      "sha256": "7081b090873a05e23941a852c373d0d4d6edf07001c1df056d1e696daabe0334"
     },
     {
       "path": "src/test/meglabit_mainnet_profile_tests.cpp",

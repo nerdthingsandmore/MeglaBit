@@ -73,7 +73,7 @@ int main(int argc, char **argv) {
         Require(record.at("round").isNum() && record.at("round").get_int64() > 0 &&
                 uint64_t(record.at("round").get_int64()) == profile->genesis.beacon_round, "Wrong committed beacon round");
         const auto signature = Hex(record, "signature", 48), randomness = Hex(record, "randomness", 32);
-        megb::MainnetProof proof{}; std::memcpy(proof.data(), "MBMN0001", 8);
+        megb::MainnetProof proof{}; std::memcpy(proof.data(), "MBMN0002", 8);
         std::copy(profile->commitment_sha256.begin(), profile->commitment_sha256.end(), proof.begin()+8);
         WriteBE64(proof.data()+40, profile->genesis.beacon_round);
         std::copy(signature.begin(), signature.end(), proof.begin()+48);

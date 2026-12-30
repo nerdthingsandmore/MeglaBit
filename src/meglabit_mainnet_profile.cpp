@@ -144,6 +144,13 @@ void ValidateMainnetNetwork(const MainnetNetworkPolicy &network) {
     for (const auto &name : network.dns_seeds) {
         Require(SeedName(name) && names.insert(name).second, "Mainnet seed names must be bounded canonical names");
     }
+    Require(network.fixed_seeds.size() <= 64, "Mainnet fixed seed list exceeds the reviewed bound");
+    std::set<std::string> endpoints;
+    for (const auto &endpoint : network.fixed_seeds) {
+        const SeedSpec6 seed(endpoint); // Numeric only; constructor refuses non-routable peers.
+        Require(seed.ToStringIPPort() == endpoint && endpoints.insert(endpoint).second,
+                "Mainnet fixed seeds must be unique canonical numeric endpoints");
+    }
     for (const auto &chain : InheritedNetworks()) {
         const auto params = CreateChainParams(chain);
         const auto base = CreateInheritedBaseChainParams(chain);
