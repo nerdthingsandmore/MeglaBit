@@ -48,11 +48,11 @@
     },
     {
       "path": ".github/workflows/local-regtest.yml",
-      "sha256": "4cddd47322b189302c42ceb72db7358fd38f00ba18b9983f7814aee985eda70c"
+      "sha256": "099ef0a161e02783653503850908282922f5407e6d3dd1534adb587214984ab9"
     },
     {
       "path": ".github/workflows/public-site.yml",
-      "sha256": "5539281785a867655ea85edebd01489066b11aeac59390d97edda0cb7dc5838c"
+      "sha256": "3ca366140947258222f535e352b3baac5657408dfb2f6b020b6eb8c8ccfa62b7"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -93,6 +93,14 @@
     {
       "path": "contrib/meglabit/sdk/test_release_metadata.py",
       "sha256": "095ba54fdead6d81d6cc733aa6cebaaefd7c0c9490bf6579586510a3fc75ff06"
+    },
+    {
+      "path": "contrib/meglabit/test_verify_source.py",
+      "sha256": "ebbce6c5b9043a8273d7f863accc1634d33b837e8388a4dc13d95a8c67ad0ae4"
+    },
+    {
+      "path": "contrib/meglabit/verify_source.py",
+      "sha256": "0f68924945853a26b5022cdbaf5fe704bf6909ccb1d3c8d7b146dea1be08c5c0"
     },
     {
       "path": "doc/dependencies.md",
@@ -336,6 +344,8 @@
     "node_consensus_or_crypto_changed": false,
     "public_network_enabled": false,
     "production_server_configuration_included": false,
-    "immutable_release_tag": "regtest-preview-20261229"
+    "immutable_release_tag": "regtest-preview-20261229",
+    "canonical_source_manifest": "SOURCE_MANIFEST.json",
+    "manifest_verification_in_all_workflows": true
   }
 }
