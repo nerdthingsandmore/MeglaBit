@@ -21,6 +21,10 @@
 .mining-guide tbody th {width:32%;color:var(--light);font-weight:600}
 .mining-guide td {color:var(--slate)}
 .mining-guide .topic>p+p {margin-top:16px}
+.mining-guide figure {margin:24px 0 32px}
+.mining-guide figure img {display:block;width:100%;height:auto;border:1px solid #405371;border-radius:10px}
+.mining-guide figcaption {margin-top:12px;color:var(--muted);font-size:14px;line-height:1.7}
+.mining-guide figcaption a {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:540px) {
  .mining-guide th,.mining-guide td {padding:11px 7px;font-size:14px}
  .handbook .availability dd {margin-left:0}

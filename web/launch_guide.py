@@ -51,7 +51,7 @@ def guide_body(arrow):
                        f'<a class="text" href="/roadmap#step-{step}">{link} {arrow}</a></article>')
     return f'''<div class="wrap"><section class="report handbook">
 <div class="bulletin"><div><small><i></i>Public local testing · 30 Dec 2026</small><h1>Launch guide</h1>
-<p>The source prerelease and developer testing kit are available for local regtest on Ubuntu. There is no public download of release binaries, public mining or connected testnet to join. Start with the testing kit in the software section.</p>
+<p>The source prerelease and developer testing kit are available for local regtest on Ubuntu. Start with the <a href="/testing">complete public tester walkthrough</a> for requirements, commands, expected results and troubleshooting. The chapters below explain future launch prerequisites. There is no public download of release binaries, public mining or connected testnet to join.</p>
 <a class="text" href="/status">Check network status {arrow}</a></div>
 <dl class="availability"><div><dt>First platform</dt><dd>Ubuntu 24.04 x86-64</dd></div>
 <div><dt>Testnet</dt><dd>Closed</dd></div><div><dt>Mainnet</dt><dd>Not launched</dd></div>

@@ -92,6 +92,11 @@ responsive layouts, keyboard navigation and accessibility with pinned tooling.
 library and the built CLI. They are source examples, not a stable language SDK.
 The immutable tagged source preview remains the supported local-test download.
 
+Use the [complete Ubuntu tester guide](https://meglabit.org/testing) for setup
+commands and expected results, or the [public miner guide](https://meglabit.org/mining)
+for hardware preparation, pool-field examples and accepted-work checks.
+Public mining remains closed; the illustrated settings are placeholders.
+
 ## Credits and license
 
 MeglaBit is based on Bitcoin Cash Node v29.2.0, upstream commit

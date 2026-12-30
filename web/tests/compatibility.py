@@ -23,6 +23,10 @@ with sync_playwright() as p:
                 assert page.goto('https://meglabit.org'+route,wait_until='networkidle').ok
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(engine,width,route)
                 assert page.locator('h1').count()==1
+                if route=='/mining':
+                    for img in page.locator('#visual-guide img').all():
+                        img.scroll_into_view_if_needed()
+                        page.wait_for_function('(src)=>{const i=document.querySelector(`img[src="${src}"]`);return i.complete&&i.naturalWidth===1280&&i.naturalHeight===900}',arg=img.get_attribute('src'))
                 if route=='/testing':
                     assert page.get_by_role('link',name='Create a GitHub account',exact=True).get_attribute('href')=='https://github.com/signup'
                 if width<=1200:

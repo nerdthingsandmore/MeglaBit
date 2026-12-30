@@ -48,7 +48,7 @@ reorg|done|Recover a payment after a chain change|The payment returned to pendin
 conflict|done|Handle conflicting payments|When a different spend won, both wallets marked the original payment as conflicted and removed the invalid credit.
 platforms|done|Approve supported platforms|Ubuntu 24.04 x86-64 is the approved initial target for the node and desktop wallet. Native Windows and macOS releases are deferred.
 # Explorer and website
-website|doing|Publish the project website|The existing site remains available. Public testing and developer pages, navigation, metadata access, loading behavior and browser accessibility are being upgraded.
+website|done|Publish the project website|Detailed public tester and miner guides are linked from the homepage, with commands, labelled mining screenshots, checklists and report instructions. Local source testing is open; public networks, mining and binary installers remain closed.
 regionalmap|done|Show the staging network on the homepage|Both maps show New Jersey, Europe and Singapore. Their markers pulse briefly and respect reduced motion. The maps remain usable without JavaScript.
 tracker|done|Publish the project tracker|Roadmap publishing preserves the previous page after failed or incomplete updates. Snapshot-checked saves also reject stale drafts to preserve concurrent changes.
 index|done|Index blocks and transactions|The private index matched the source node even when a payment spent an output listed later in the same block. Checks detected a missing block and a one-unit error.
@@ -74,7 +74,7 @@ block|done|Confirm a hardware-mined test block|Rented hardware produced verified
 rentalsoak|done|Observe the rented hardware session|The rental observation window finished. Hardware work, confirmed payments and node agreement were recorded; setup and test interruptions are documented.
 rentaltraffic|done|Repeat hardware-confirmed payment and recovery checks|Repeated hardware-confirmed transfers, rejection cases and recovery of later payments from an early encrypted backup passed.
 mininghandoff|done|Prepare a reusable private mining handoff|A clean build from the private handoff passed 37 gateway tests. Its block fixture reproduced the final private chain and passed rollback checks.
-minerguide|done|Publish public mining documentation|The website guide covers ASIC setup, pool fields, accepted work, payouts and troubleshooting. Public mining remains closed and no live connection details are issued.
+minerguide|done|Publish public mining documentation|The public miner guide includes labelled reference screenshots, setup and preflight checklists, accepted-work checks, payouts and troubleshooting. The homepage links directly to it. Public mining remains closed.
 regionalminerqa|done|Repeat private mining checks on two hosts|Both hosts passed 37 gateway tests, replayed the final fixture and obtained valid mining jobs from their own isolated test nodes.
 regionalpayment|done|Test payments and recovery across three regions|The current packages confirmed three private test payments. The Europe test node caught up after a restart, and a desktop restored from an encrypted backup recovered both deposits and sent a confirmed return.
 payout|waiting|Verify a spendable payout|Private hardware rewards funded confirmed payments and a recipient spend. Settlement through a real pool still needs operator access.
@@ -119,9 +119,9 @@ commitment|pending|Publish the signed commitment|Publish canonical launch inputs
 start|pending|Verify mainnet genesis|Independent operators must agree on the proof and resulting genesis before public startup.
 first|pending|Confirm the first rewarded block|Verify the block, reward and peer agreement on the public network.
 post|pending|Monitor the public launch|Check block production, transaction relay, explorer updates and wallet behavior.
-handover|waiting|Complete operator handover|The private Ubuntu review packet and mining handoff are verified. Owner access, support coverage and final acceptance remain outstanding.
+handover|waiting|Complete operator handover|The current completion handoff and verified source and testing records are packaged. Owner access, support coverage and independent launch acceptance remain outstanding.
 ubuntupatchrecheck|done|Automate Ubuntu runtime patch rechecks|The offline command reproduced the recorded patch results and both controls. Input checks and command failure cases passed. Qt remediation and independent release acceptance remain waiting.
 ubuntucvecoverage|done|Assess runtime CVE feed coverage|One library matched two notices needing evaluation. Twenty-two runtime entries have no matching CVE rules. Component review and release acceptance remain open.
 # GitHub and local testing
-githubprep|done|Prepare a GitHub prerelease|The unsigned source-only prerelease is public. Default and published-tag CI passed both jobs. Five current downloads matched without a login. Binary signing and connected-network acceptance remain open.
-publictestprep|done|Publish local testing instructions|The final public kit includes verified Ubuntu instructions, CLI/RPC setup and a read-only Python example. A public tag clone passed all 88 quick checks. Payment and encrypted recovery passed at 103. The connected testnet remains closed.
+githubprep|done|Prepare a GitHub prerelease|The public default includes website sources and developer examples. Node, vendor and website CI passed. Three required checks validate changes; signing and connected-network acceptance remain open.
+publictestprep|done|Publish local testing instructions|Public source and developer examples passed 88 quick checks, 17 functional scenarios and payment and encrypted recovery at 103. Anonymous API and download checks passed. Connected testnet access remains closed.

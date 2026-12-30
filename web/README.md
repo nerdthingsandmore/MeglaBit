@@ -5,6 +5,21 @@ reports. The site uses Python's standard library to render static pages.
 The release JSON is a reviewed snapshot; roadmap.tsv here is a source snapshot,
 not a live project-status feed. The live tracker is https://meglabit.org/roadmap.
 
+Public guides:
+
+- [Ubuntu tester walkthrough](https://meglabit.org/testing): setup, exact commands,
+  expected output, recovery and reports.
+- [ASIC miner guide](https://meglabit.org/mining): readiness, pool fields, share
+  checks, troubleshooting and clearly labelled reference screenshots.
+- [Miner visual references](https://meglabit.org/mining#visual-guide): browser-rendered
+  training screens, not ASIC firmware or live results. The original PNGs are
+  [pool settings](mining-settings-guide-v2.png) and
+  [monitoring](mining-monitor-guide-v2.png). They contain no live connection values.
+  Actual Nano 3S device screens are linked in the guide to Canaan's official manual.
+
+Public mining, connected testnet access and binary installers remain closed.
+The live site can receive newer editorial/status updates than this source snapshot.
+
 Build and check from this directory:
 
 ```sh

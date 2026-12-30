@@ -21,7 +21,20 @@ with sync_playwright() as p:
             assert page.locator('h1').count()==1
             if route!='/':
                 assert page.evaluate("performance.getEntriesByType('resource').every(x=>!x.name.includes('meglabit-animated-v1.webp'))"),(width,route)
+            if route=='/':
+                assert page.locator('#public-miners a[href="/mining"]').count()==1
+                assert page.locator('#public-miners a[href="/mining#visual-guide"]').count()==1
+            if route=='/mining':
+                assert page.locator('#visual-guide figure').count()==2
+                assert 'not a specific miner’s firmware or a live mining session' in page.locator('#visual-guide').inner_text()
+                for img in page.locator('#visual-guide img').all():
+                    img.scroll_into_view_if_needed()
+                    page.wait_for_function('(src)=>{const i=document.querySelector(`img[src="${src}"]`);return i.complete&&i.naturalWidth===1280&&i.naturalHeight===900}',arg=img.get_attribute('src'))
+                assert page.locator('#session-checklist').count()==1
+                assert page.locator('#test-record').count()==1
             if route=='/testing':
+                assert page.locator('.workflow>li').count()==8
+                assert page.locator('#troubleshooting details').count()==5
                 assert page.get_by_role('link',name='Sign in on GitHub',exact=True).get_attribute('href').startswith('https://github.com/login?return_to=')
                 assert page.get_by_role('link',name='Create a GitHub account',exact=True).get_attribute('href')=='https://github.com/signup'
                 button=page.locator('[data-copy-command="kit-check"]');button.click()

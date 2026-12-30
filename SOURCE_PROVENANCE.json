@@ -64,7 +64,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "67db3d46d0c0a1a838875d3f523c857bda119c978d88df0072e2303ca7ff3d77"
+      "sha256": "2d9edd261c2911f7861b06645703de7d368a54ddf2948f94b14714839a85ad80"
     },
     {
       "path": "SECURITY.md",
@@ -132,7 +132,7 @@
     },
     {
       "path": "web/README.md",
-      "sha256": "af39c513a77d01944398d7afa18a2e5e3cedc4faa942df62b9405907dc94f11e"
+      "sha256": "3169b627e139ee1f183c9f0207a0fd441ccb52c31cd69b56d9497c807cf04a5b"
     },
     {
       "path": "web/apple-touch-icon.png",
@@ -140,7 +140,7 @@
     },
     {
       "path": "web/build.py",
-      "sha256": "f46cfb6f962a678acaa8413ca4091ad7954433dbbfa2928b15f8ce61f400666a"
+      "sha256": "fd63f886d4073239659a2a54c3960ddca3629a03e5df4eef932a90f72dd70e3a"
     },
     {
       "path": "web/check_stars.py",
@@ -168,7 +168,7 @@
     },
     {
       "path": "web/guide-v1.css",
-      "sha256": "aabacaa5ff99d3da099a889db44e2f53bb937218e79d3b9ba5c2384ff5f84ada"
+      "sha256": "e0f5ab3d3472611d4dca51a62d72ca1e98eae2704c8f4d07348d4e131b30b892"
     },
     {
       "path": "web/icon-192-v1.png",
@@ -184,7 +184,7 @@
     },
     {
       "path": "web/launch_guide.py",
-      "sha256": "ba25f5a79ce095a58868969e329f4e364e13e176fc3c80b322904b088ccef676"
+      "sha256": "5bd98a37ffd68d7617344302bd933ede41b6d4c45e8ad7401ebddece7cf1dce6"
     },
     {
       "path": "web/meglabit-animated-v1.webp",
@@ -195,8 +195,16 @@
       "sha256": "9bc13c25e71f790b864d74cd93af83b1b23395c71536079fdaceddf8953f07bc"
     },
     {
+      "path": "web/mining-monitor-guide-v2.png",
+      "sha256": "e1918772c9e3f6c06b828be9ed4cd4ca649526c67344d335fa98d4a557176562"
+    },
+    {
+      "path": "web/mining-settings-guide-v2.png",
+      "sha256": "965cabd2d848714748b0dd482097d7e3bab1702829738809f1f93d74df871f37"
+    },
+    {
       "path": "web/mining_guide.py",
-      "sha256": "18b661b69595b5fd15c8ccfcad5f8f2e7305f692674a8fd510e0e4d5d18c24af"
+      "sha256": "fa5c7f0d82b17087bccef8e26b60df67a263896c66e7162c786b48d629800e35"
     },
     {
       "path": "web/network-map-v1.webp",
@@ -220,7 +228,7 @@
     },
     {
       "path": "web/nginx.conf",
-      "sha256": "68be6afcdab80131d1f950e7056ed8e833c4c00a4a37d44ea709e71b02f201af"
+      "sha256": "196100ea6d19851b21896b49b277e7a53e09bcd7bda24d83982d3fffd06a0e7e"
     },
     {
       "path": "web/overview-v4.css",
@@ -232,7 +240,7 @@
     },
     {
       "path": "web/portals.py",
-      "sha256": "a628b501277b7119fd766a007ac20133f5492ba446a9ea9ca981ce225b070234"
+      "sha256": "5b412cac473300c403418c06766f6d6b5b873d113a712a5721f26540c57948fd"
     },
     {
       "path": "web/public-release.json",
@@ -244,7 +252,7 @@
     },
     {
       "path": "web/roadmap.tsv",
-      "sha256": "5b5c503f0dd93e74851dcac2a85a110c06451d8ae4c7a5d4ed10b7f41e6dd5c7"
+      "sha256": "3136c27d969349f75fd7b66244547a0a0609b79571a430cfb13a999427dac0e7"
     },
     {
       "path": "web/robots.txt",
@@ -300,11 +308,11 @@
     },
     {
       "path": "web/tests/browser.py",
-      "sha256": "30552ed3a8f9b05a209d27e90cb0b2844e5bf34bc3518d5765f1cae05ac3a58d"
+      "sha256": "47fa47e4dc35fc1b5526d598933b6f55435fe67888193240ff23222e56cb86e0"
     },
     {
       "path": "web/tests/compatibility.py",
-      "sha256": "3cb20039ca34bbb1594183b684375eb6c3176c98f30e715e7a9896088b29f4b2"
+      "sha256": "3835bfd83c017a45e0b4191053ae5db746a7db60ec9b52ce22eab8b5f3fb0497"
     },
     {
       "path": "web/tests/fetch_axe.py",
@@ -339,7 +347,9 @@
       "public website source",
       "read-only release metadata",
       "developer examples",
-      "browser CI"
+      "browser CI",
+      "complete public tester walkthrough",
+      "illustrated public miner preparation guide"
     ],
     "node_consensus_or_crypto_changed": false,
     "public_network_enabled": false,

@@ -18,6 +18,10 @@ def steps(records):
 
 
 def mining_body(arrow):
+    visual_guide = f'''<p>Use these reference screenshots to identify the fields and counters. They were captured from browser-rendered training screens, <strong>not a specific miner’s firmware or a live mining session</strong>. Your device may use different labels and layouts. Bracketed values are placeholders, not connection details.</p>
+<p>For actual Avalon Nano 3S app and browser screens, see <a href="{NANO_MANUAL}#page=7">Canaan’s official device screenshots (PDF, pages 7–11)</a>.</p>
+<figure><a href="/mining-settings-guide-v2.png"><img src="/mining-settings-guide-v2.png" alt="Reference screen with three numbered fields: pool URL from the official announcement, pool-issued worker name and pool-issued password. Public mining is closed." width="1280" height="900" loading="lazy" decoding="async"></a><figcaption><strong>1. Pool settings.</strong> Match the URL, worker and pool-password fields on your miner. Do not copy the example placeholders. <a href="/mining-settings-guide-v2.png">Open the full-size setup screenshot</a>.</figcaption></figure>
+<figure><a href="/mining-monitor-guide-v2.png"><img src="/mining-monitor-guide-v2.png" alt="Illustrative monitoring screen: authorized worker, fresh jobs, accepted shares increasing and rejection reasons to inspect. Sample counters are not measured MeglaBit results." width="1280" height="900" loading="lazy" decoding="async"></a><figcaption><strong>2. Check accepted work.</strong> A connection and hashrate reading alone are insufficient. Compare authorization, jobs and share counters with the pool’s worker view. These sample readings are not a block or payout receipt. <a href="/mining-monitor-guide-v2.png">Open the full-size monitoring screenshot</a>.</figcaption></figure>'''
     availability = table('Public mining availability', ('Item','Current status'), [
         ('Public testnet','Closed. The remaining network settings still need approval.'),
         ('Mainnet','Not launched.'),
@@ -50,6 +54,13 @@ def mining_body(arrow):
             ('A working local network','Use the manufacturer’s power supply and cooling guidance. Connect the miner to a stable network and use its local management interface. A normal pool connection is outbound; do not expose wallet RPC or open inbound ports to join a pool.'),
             ('Confirmed pool details','Before starting, obtain the network name, Stratum URL, worker format, authentication requirements, trial window and payout terms. No pool partnership or public solo service is confirmed here.'),
         ])),
+        ('session-checklist','Before you start','Confirm the session before powering a trial',steps([
+            ('Check the official announcement','Confirm the network, start and end time, supported miner or firmware, pool address and transport. A website or staging map is not an announced mining session.'),
+            ('Get all the required values','You need the exact pool URL, worker format, pool-password instructions and the operator’s reporting route. If payouts are part of the session, confirm the address format, fee, minimum payment, maturity and schedule first.'),
+            ('Ask for a connection preflight','Have the announced pool operator confirm that its endpoint is ready and your model’s work format and share difficulty are supported. An algorithm label alone is insufficient. No fixed share interval is guaranteed.'),
+            ('Start rentals only after readiness','Do not book paid hashrate for this closed public service. For a future approved trial, wait until the connection details and timing are confirmed, and keep a plan to stop or restore the miner at the end.'),
+        ])),
+        ('visual-guide','Screenshots','Pool settings and monitoring at a glance',visual_guide),
         ('pool-settings','Pool settings','What goes in the pool settings',fields+
          '<p>These are field explanations, not live connection values. No public worker or password is supplied on this page.</p>'),
         ('setup','ASIC setup','Connect your ASIC when mining opens',steps([
@@ -58,12 +69,20 @@ def mining_body(arrow):
             ('Enter the announced values','Fill the pool URL, worker and password from the approved session instructions. Configure backups only if the operator supplies them.'),
             ('Apply the change','Save or submit the configuration. Restart the miner if its firmware requires it, then return to its dashboard.'),
             ('Check both sides','Look for a connected worker, incoming jobs and accepted shares on the miner and pool dashboard. Keep an eye on rejections and reconnects. Restore your earlier configuration when the trial ends.'),
-        ])+f'<p>For an Avalon Nano 3S, Canaan’s manual describes the Pool Config screen and applying the values through the app or browser. The MeglaBit-specific Nano 3S trial is still deferred. See the <a href="{NANO_MANUAL}">official Nano 3S quick-start guide</a> for your device’s steps.</p>'),
+        ])+f'<p><strong>Avalon Nano 3S:</strong> Canaan’s browser instructions use <strong>Pool Config</strong>, then <strong>Submit</strong>; return to <strong>Dashboard</strong> and use <strong>Reboot</strong> to apply the configuration. The app uses its own save and device-authentication flow. A management login or confirmation password is separate from the pool password. See pages 7–11 of the <a href="{NANO_MANUAL}">official Nano 3S quick-start guide</a> for the device screens. Follow the manual for your firmware. The MeglaBit-specific Nano 3S trial is still deferred.</p>'),
         ('accepted-work','Accepted work','Check that work is being accepted',steps([
             ('Jobs and authorization','A successful connection should receive fresh work after the pool authorizes the worker. An authorization error needs to be fixed before leaving the miner running.'),
             ('Accepted shares','Check accepted shares and the pool’s worker view over time. Pool hashrate is estimated from submitted work and can differ from the device’s short-term display.'),
             ('Blocks and payments','An accepted share is evidence of work submitted to the pool. It is not proof that a block was found or a payment was sent. Block production and pool payment rules are separate checks.'),
         ])+f'<p>For background, see Braiins’ <a href="{SHARES_REFERENCE}">explanation of shares and estimated hashrate</a>. It describes general pool behavior, not MeglaBit payout terms.</p>'),
+        ('test-record','Test checklist','What counts as a useful mining test',table('Record the stages separately',('Stage','Evidence to record'),[
+            ('Connection','The miner reaches the announced endpoint, authorizes and receives fresh jobs. Record the network and UTC observation window.'),
+            ('Accepted work','Accepted shares increase on the miner and the pool identifies the correct worker. Record start and end counters, rejected or stale counts and their short reasons. Difficulty and elapsed time affect the number of shares.'),
+            ('Recovery','If the operator has approved a reconnect test, reconnect once and check that authorization, jobs and accepted work resume. Do not interrupt a shared pool or repeatedly reboot the miner.'),
+            ('Block result','Only report a found block when the operator supplies a block identifier and its acceptance is verified on the intended chain. Shares alone do not establish this.'),
+            ('Payout result','Only report a payment when there is a transaction ID and the correct wallet or approved explorer confirms it. Record confirmations separately from an unpaid pool balance.'),
+            ('End of trial','Stop the trial or restore the saved pool settings, confirm the destination and send the agreed report. Do not leave rented or physical hardware on an expired session.'),
+        ])+'<p>Report each stage as passed, failed, incomplete or not tested. A successful share test does not imply a block, payout or mainnet launch.</p>'),
         ('rewards','Wallet and payouts','Use the right wallet and payout rules',steps([
             ('Confirm the network','The approved future testnet prefix is <code>meglabittest:</code>. Mainnet uses <code>meglabit:</code>. The current local regtest uses <code>meglabitreg:</code>. Always use a complete address from the correct wallet; a prefix by itself is not an address.'),
             ('Read the pool’s terms','Fees, payout thresholds, maturity and payment schedules have not been published for public MeglaBit mining. Check those terms when an operator announces a pool.'),
@@ -78,14 +97,15 @@ def mining_body(arrow):
          f'<p>Use the <a href="{REPOSITORY}/issues/new/choose">GitHub issue forms</a> for ordinary problems or questions. Keep pool passwords, account details, wallet files, RPC cookies, private server addresses and raw logs out of public reports. Use <a href="{REPOSITORY}/security/advisories/new">private vulnerability reporting</a> for security findings.</p>'),
         ('software-testing','Test the software','You can test the software now',
          '<p>The Ubuntu 24.04 source test builds the node and command-line wallet, sends local test payments and checks encrypted backup recovery. It uses loopback and needs no ASIC, public server login or paid hashrate.</p>'
-         f'<p>Follow the <a href="{REPOSITORY}#build-and-test">GitHub build and test instructions</a>. This local trial does not connect a physical miner or join a public mining network.</p>'),
+         '<p>Follow the <a href="/testing">complete Ubuntu public tester guide</a> for exact commands, expected output and reporting. This local trial does not connect a physical miner or join a public mining network.</p>'),
     ]
     navigation=''.join(f'<a href="#{key}">{label}</a>' for key,label,_,_ in sections)
     articles=''.join(f'<article class="topic" id="{key}"><small>{number:02} / {label}</small><h2>{heading}</h2>{body}</article>'
                      for number,(key,label,heading,body) in enumerate(sections,1))
     return f'''<div class="wrap"><section class="report handbook mining-guide">
-<div class="bulletin"><div><small><i></i>Miner documentation · 29 Dec 2026</small><h1>Mining guide</h1>
-<p>What you need, what goes in the pool settings, and how to check accepted work. Public mining is not open yet.</p>
+<div class="bulletin"><div><small><i></i>Public miner guide · Updated 30 Dec 2026</small><h1>Mining guide</h1>
+<p>Prepare your ASIC, understand the pool fields, follow visual examples and check accepted work. Public mining is not open yet; this guide explains how to prepare for an announced session.</p>
+<a class="text" href="#visual-guide">See the settings screenshots {arrow}</a>
 <a class="text" href="/status">Check network status {arrow}</a></div>
 <dl class="availability"><div><dt>Algorithm</dt><dd>SHA-256d</dd></div><div><dt>Public mining</dt><dd>Closed</dd></div>
 <div><dt>Public pool URL</dt><dd>Not published</dd></div><div><dt>Local source tests</dt><dd>Available</dd></div></dl></div>

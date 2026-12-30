@@ -33,7 +33,7 @@ def page(name, title, desc, body):
 
 release_data=load_release()
 page('testing','MeglaBit public testing | Local payments and wallet recovery',
-     'Download verified source and the developer testing kit. Build on Ubuntu, test local payments and encrypted recovery, then send a result through GitHub.',testing_body(arrow,release_data))
+     'Follow the complete Ubuntu tester guide: requirements, verified downloads, eight steps, expected results, troubleshooting and GitHub test reports.',testing_body(arrow,release_data))
 page('developers','MeglaBit developers | Source kit, CLI and release metadata API',
      'Use the MeglaBit source developer kit, local CLI/RPC reference and anonymous read-only release metadata API. Review the current SDK scope.',developers_body(arrow,release_data))
 Path('release-api.json').write_text(__import__('json').dumps(release_data,indent=2)+'\n')
@@ -43,7 +43,7 @@ page('guide', 'MeglaBit launch guide | Networks, wallets and mining',
      'Prepare for the first MeglaBit release. Check supported systems, address prefixes, wallet backups, node setup and mining requirements.', guide_body(arrow))
 
 page('mining', 'MeglaBit mining guide | ASIC setup, pools and troubleshooting',
-     'Read the MeglaBit miner guide for ASIC requirements, pool settings, accepted shares and troubleshooting. Public mining is not open yet.', mining_body(arrow))
+     'Prepare for MeglaBit mining with ASIC requirements, visual pool-setting references, setup steps, accepted-share checks, payout guidance and troubleshooting. Public mining remains closed.', mining_body(arrow))
 
 write_network_css()
 page('network', 'MeglaBit network map | Regional staging nodes',
@@ -134,8 +134,26 @@ progress = f'''<section class="progress" id="roadmap" aria-label="Launch roadmap
 <div class="headline"><h2>Launch progress</h2><p class="summary">Browse by status</p><span class="stamp"></span>
 <a class="all" href="/roadmap">All steps {arrow}</a></div>
 <div class="strip" aria-hidden="true"></div><div class="phases">{filters}</div>
-<p>Release review is waiting on dependency findings in the command-line runtime, desktop Qt updates and independent acceptance.</p>
-<a class="text" href="{status}#dec30-source">Read the latest source test results {arrow}</a></section>'''
+<p>Release review is waiting on recorded dependency findings, independent acceptance and owner launch decisions.</p>
+<a class="text" href="{status}#dec30-miner-guide">Read the latest testing results {arrow}</a></section>'''
+public_testing_intro=f'''<section class="portal" id="public-testing" aria-labelledby="public-testing-title"><div class="reporting">
+<div><p class="eyebrow">For public testers</p><h2 id="public-testing-title">Start with a local trial</h2>
+<p>The public preview is source software for Ubuntu 24.04 x86-64. Build a node and command-line wallet, confirm two payments and recover an encrypted backup on an isolated chain on your own computer.</p>
+<p>No miner, purchase or account is required to download and test. Allow approximately 4 GiB available memory and 4 GiB free disk. The detailed guide includes setup commands, expected output and help with common errors.</p>
+<div class="button-row"><a class="button primary" href="/testing">Read the full tester guide {arrow}</a><a class="button" href="/testing#reporting">Report your result {arrow}</a></div></div>
+<div><p class="eyebrow">Understand this preview</p><h2>What is available today?</h2>
+<p><strong>Available:</strong> unsigned source downloads, an Ubuntu local payment and recovery trial, developer examples and a read-only release metadata API. Test coins have no monetary value.</p>
+<p><strong>Not available:</strong> a connected public testnet, public mining, mainnet, public explorer or binary installers. The map shows regional staging locations; it does not show public services you can join.</p>
+<p>Find integration details in the <a href="/developers">developer reference</a>, future network requirements in the <a href="/guide">launch guide</a>, and each project step on the <a href="/roadmap">live roadmap</a>. GitHub handles accounts only when you send a report.</p>
+</div></div></section>'''
+public_mining_intro=f'''<section class="portal" id="public-miners" aria-labelledby="public-miners-title"><div class="reporting">
+<div><p class="eyebrow">For public miners</p><h2 id="public-miners-title">Mining guide, with visual examples</h2>
+<p>Learn which ASIC capabilities are needed, what belongs in the pool URL, worker and password fields, how to apply settings, and how to check accepted work. The guide includes reference screenshots, troubleshooting and a report checklist.</p>
+<div class="button-row"><a class="button primary" href="/mining">Read the mining guide {arrow}</a><a class="button" href="/mining#visual-guide">View settings screenshots {arrow}</a></div></div>
+<div><p class="eyebrow">Before connecting hardware</p><h2>Wait for an announced session</h2>
+<p>Public mining is closed. There is no announced public Stratum URL, worker login or payout schedule. The guide explains how to prepare; it does not supply live connection details.</p>
+<p>Confirm the network, endpoint, compatible firmware and test window before changing pools or renting hashrate. A connected miner or an accepted share is not a confirmed block or a payment.</p>
+<a class="text" href="/mining#session-checklist">Read the preflight checklist {arrow}</a></div></div></section>'''
 page('index','MeglaBit (MEGB) | Peer-to-peer digital cash','Explore MeglaBit, a proof-of-work blockchain in private testing. See how payments work, explore MEGB rewards and follow progress toward launch.',f'''
 <div class="scene">{lights}<div class="hero wrap"><div class="intro"><small><i></i>MEGB · Local regtest</small>
 <h1>Megla<span>Bit</span></h1><h2>Peer-to-peer digital cash</h2>
@@ -143,12 +161,13 @@ page('index','MeglaBit (MEGB) | Peer-to-peer digital cash','Explore MeglaBit, a 
 <div class="buttons"><a href="/testing">Start local testing {arrow}</a><a href="/network">Network map</a></div></div>
 <div class="art" aria-hidden="true"><div class="orbit"></div><div class="coin">{logo}</div></div>
 </div></div>
-<div class="wrap">{network_section(status, arrow)}{progress}
+<div class="wrap">{public_testing_intro}{network_section(status, arrow)}{public_mining_intro}{progress}
 <section class="dispatch" id="updates">
 <div><small>30 December 2026</small><h2>Testing updates</h2><a class="text" href="https://github.com/nerdthingsandmore/MeglaBit/releases/tag/regtest-preview-20261229">Get the public testing kit {arrow}</a></div>
 <div class="recent">
-<a href="{status}#dec30-source"><strong>Source startup fix</strong><p>The source prerelease and developer testing kit are public. Download checks, local payments and both current CI jobs passed. Release acceptance remains open.</p>{arrow}</a>
-<a href="/mining"><strong>Mining guide</strong><p>Check ASIC requirements, pool settings and accepted work. Public mining is still closed.</p>{arrow}</a>
+<a href="/testing"><strong>Detailed public tester guide</strong><p>Follow all eight Ubuntu steps on the website, compare expected results, troubleshoot errors and send a useful test receipt.</p>{arrow}</a>
+<a href="{status}#dec30-source"><strong>Source startup fix</strong><p>The tagged source preview refuses failed authentication-cookie writes. Its verified archive and testing kit remain unchanged.</p>{arrow}</a>
+<a href="/mining"><strong>Mining guide with screenshots</strong><p>See pool-field examples, follow the setup checklist and check accepted work, blocks and payments separately. Public mining remains closed.</p>{arrow}</a>
 <a href="/guide#software"><strong>Start local testing</strong><p>Get the Ubuntu source, step-by-step test guide and developer example. No miner, payment or server login is needed.</p>{arrow}</a>
 <a href="{status}#dec29-desktop"><strong>Ubuntu patch checks</strong><p>The patched private candidate passed repeatable checks. Component findings and independent release review remain open.</p>{arrow}</a>
 <a href="{status}#dec26-ubuntu-runtime-cve-feed-coverage"><strong>Earlier runtime review</strong><p>The 26 December assessment recorded two notices and 22 entries without CVE rules. The latest desktop assessment has a separate inventory.</p>{arrow}</a>
@@ -423,11 +442,29 @@ report_groups.insert(0, ('dec30-source', 'Source preview startup fix', [
     ('now','Waiting','Runtime and release acceptance','This source build uses nine stock runtime packages plus static libevent. Repeated assessment against the retained 28 December official feed snapshot completed 1,987 patch rules and all 105 matching CVE rules with controls. Thirteen source-package flags and three coverage gaps remain. The separate private desktop report retains its larger inventory and findings. Independent component, toolchain and license acceptance, final network decisions and owner signing remain open. Public networks and binary releases stay closed.'),
     ('now','Started','Private endurance trial','A bounded 24-hour private batch trial started on 30 December with disposable wallets, software-generated blocks, alternating RPC and command-line payments and relay restarts. Short trials and completion-evidence guards passed. The public soak still needs an approved testnet, independent operators and hardware miners. <a href="https://meglabit.org/roadmap#step-soak">View the current trial status.</a>'),
 ]))
+report_groups.insert(0, ('dec30-platform','Public testing and developer tools',[
+    ('done','Verified','Testing workflow and account handoff','The <a href="/testing">testing hub</a> covers verified downloads, source setup, local payments and encrypted recovery. Downloads need no account. GitHub handles sign-in and signup for public test reports; this site stores no account passwords. Sign-in navigation was checked. Human GitHub signup and account verification remain outside the automated checks.'),
+    ('done','Verified','Browser and accessibility checks','Eight owned pages passed responsive and interaction checks at six widths, including narrow phones. Keyboard focus, native mobile navigation, copy success and fallback, no-script reading and zoom-equivalent reflow passed. Hosted CI passed Chromium, Firefox and Linux WebKit. Sixteen phone and desktop axe scans found no automated violations. Automated checks cover only part of accessibility; this is not a conformity certification.'),
+    ('done','Verified','Release API and delivery','The <a href="/developers#release-api">public release metadata API</a> passed anonymous HTTPS reads, HEAD, cross-origin access and unchanged data after write methods were refused. It returns a dated source-release snapshot, not live chain state. Three content-hashed UI assets matched their bytes and returned repeat CDN cache hits. The shared header image changed from 1,934,844 to 27,903 bytes; the animated homepage coin remains. All 345 stars and all three map pins passed pulse and reduced-motion checks.'),
+    ('done','Verified','Current source and workflow checks','The public default contains the <a href="https://github.com/nerdthingsandmore/MeglaBit/tree/regtest-preview/web">website sources</a> and <a href="https://github.com/nerdthingsandmore/MeglaBit/tree/regtest-preview/contrib/meglabit/sdk">developer examples</a>. All 3,044 tracked source files matched the canonical manifest. The unchanged node core passed a fresh build, hardening, 88 quick checks, all 17 functional scenarios and payment/recovery at block 103. Default node, vendor and website CI passed, including 54 vendor cases, source-boundary and SDK checks. Three required checks protect future changes. The original source tag and download files remain frozen.'),
+    ('now','Waiting','Launch acceptance and sustained testing','The bounded private 24-hour trial is still running. Owner signing custody, final network settings, dependency and independent acceptance, and outside operator checks remain open. Public testnet, mining and mainnet stay closed. Native Windows/macOS releases and prebuilt binary SDKs remain unavailable. Check the <a href="/roadmap">live roadmap</a> for current status; the report above is dated 30 December.'),
+]))
+report_groups.insert(0, ('dec30-tester-guide','Detailed public tester guide',[
+    ('done','Available','A complete public walkthrough','The <a href="/testing">public tester guide</a> explains local regtest, Ubuntu requirements, exact downloads and all eight steps from setup to reporting. It includes expected output, a pass checklist and troubleshooting. The homepage separates available source testing from future public services. The launch guide links directly to the walkthrough.'),
+    ('done','Verified','Instructions and page checks','The package, build, quick-check and payment-trial commands match the unchanged final testing kit. Source identity, checksum destinations and expected results were checked. Responsive layout, keyboard navigation, copy controls, no-script reading and automated accessibility checks passed for the updated pages. Source release files and public-network availability are unchanged.'),
+]))
+report_groups.insert(0, ('dec30-miner-guide','Public mining documentation and visual references',[
+    ('done','Available','Miner guide and homepage links','The <a href="/mining">public miner guide</a> now includes a preflight checklist, two labelled <a href="/mining#visual-guide">reference screenshots</a>, device setup, accepted-work checks and separate block and payout evidence. A dedicated homepage section links to the guide and screenshots. The pictures show training screens, not actual ASIC firmware or live mining results.'),
+    ('done','Verified','Documentation and delivery checks','The updated homepage, guide and report passed site checks, responsive layout, image loading, keyboard navigation, no-script reading and automated accessibility checks. Nano 3S navigation was checked against Canaan’s official manual; the MeglaBit-specific Nano trial remains deferred. Public mining remains closed and no pool URL, worker login or payout terms were issued.'),
+]))
 topics = [(key,title) for key,title,_ in report_groups]+[('regional','18 Dec regional test')]
 jump = ''.join(f'<a href="#{key}">{title}</a>' for key,title in topics)
 reports = ''.join(f'<div class="topic" id="{key}">{date}<h2>{title}</h2>{rows(items, key)}</div>'
                   for key,title,items in report_groups
-                  for date in [{'dec30-source':'<small>30 December 2026</small>',
+                  for date in [{'dec30-miner-guide':'<small>30 December 2026</small>',
+                                'dec30-tester-guide':'<small>30 December 2026</small>',
+                                'dec30-platform':'<small>30 December 2026</small>',
+                                'dec30-source':'<small>30 December 2026</small>',
                                 'dec29-desktop':'<small>29 December 2026</small>',
                                 'dec29-libevent':'<small>29 December 2026</small>',
                                 'dec29-final-review':'<small>29 December 2026</small>',
