@@ -490,6 +490,7 @@ add_library(common
   cashaddr.cpp
   cashaddrenc.cpp
   chainparams.cpp
+  meglabit_mainnet_profile.cpp
   config.cpp
   consensus/abla.cpp
   consensus/merkle.cpp

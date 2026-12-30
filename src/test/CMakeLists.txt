@@ -142,6 +142,7 @@ create_test_suite(meglabit)
 add_boost_unit_tests_to_suite(meglabit test_meglabit TESTS meglabit_tests.cpp)
 gen_json_header(MEGLABIT_DRAFT data/meglabit_testnet_draft.json)
 target_sources(test_meglabit PRIVATE ${MEGLABIT_DRAFT})
+target_sources(test_meglabit PRIVATE meglabit_mainnet_profile_tests.cpp)
 target_link_libraries(test_meglabit server)
 add_custom_target(check-meglabit-profile
     COMMAND "${Python_EXECUTABLE}" -IB "${CMAKE_SOURCE_DIR}/test/functional/test_framework/meglabit_profile.py"

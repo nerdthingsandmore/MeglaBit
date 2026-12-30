@@ -111,6 +111,10 @@
       "sha256": "46eae12e28ac7ce027687809f9a69d389481f85cb1479655a0cfc04324cbd1e0"
     },
     {
+      "path": "doc/meglabit/mainnet-profile.md",
+      "sha256": "6c9bdb58d4912429739f91496e5d13a783cebe32e0930bc305db5d84f2cbb4c6"
+    },
+    {
       "path": "doc/meglabit/public-testing.md",
       "sha256": "45bd6fc445454db1350cb9060c67bdaa0614c7822d52f3d48e1d9ab2dac1e073"
     },
@@ -125,6 +129,26 @@
     {
       "path": "doc/upstream-README.md",
       "sha256": "47ee2f023d8fe6d139b5db71969942204d558a76dee50c1df68e7536e92c32ca"
+    },
+    {
+      "path": "src/CMakeLists.txt",
+      "sha256": "ed3e8a1c62c7987b8e918f87e6b4c39b114c02a955c74355499223d742dc346c"
+    },
+    {
+      "path": "src/meglabit_mainnet_profile.cpp",
+      "sha256": "e139448a133ac113388e8c568e948dbd3d8a71a2fa49508708cb657d21d5bf85"
+    },
+    {
+      "path": "src/meglabit_mainnet_profile.h",
+      "sha256": "c1e5d7d1a99419152a4bb39f62da75060cb042e36e31e1cb4a353db421742086"
+    },
+    {
+      "path": "src/test/CMakeLists.txt",
+      "sha256": "476042e45465c34cafd4f92bf7975d18c28a7c8ddc001633cae02a4692ac2118"
+    },
+    {
+      "path": "src/test/meglabit_mainnet_profile_tests.cpp",
+      "sha256": "3aa79e457c1e26ceb069dda8d74905620f104385df65db5204ec0c68c6c83e0a"
     },
     {
       "path": "web/.gitignore",
@@ -365,5 +389,11 @@
     "immutable_release_tag": "regtest-preview-20261229",
     "canonical_source_manifest": "SOURCE_MANIFEST.json",
     "manifest_verification_in_all_workflows": true
+  },
+  "mainnet_candidate_overlay": {
+    "scope": "Candidate consensus/network parameter builders and validation only; no startup activation",
+    "production_values_selected": false,
+    "genesis_or_signatures_verified": false,
+    "public_network_enabled": false
   }
 }
