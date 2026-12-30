@@ -92,7 +92,7 @@ def testing_body(arrow,data):
 <div class="button-row"><a class="button primary" href="#testing-steps">Start the walkthrough ↓</a>
 <a class="button" href="{escape(kit['url'])}">Download testing kit {arrow}</a></div>
 <p class="notes">No purchase, ASIC, server login or firewall change is needed. Downloads and local tests need no account. Test coins have no monetary value.</p></section>
-<div class="scope-strip" aria-label="Testing scope"><span><b>Available now</b> Local source testing</span><span><b>Platform</b> Ubuntu 24.04 x86-64</span><span><b>Public testnet</b> Closed</span><span><b>Mainnet</b> Not launched</span></div>
+<div class="scope-strip" role="group" aria-label="Testing scope"><span><b>Available now</b> Local source testing</span><span><b>Platform</b> Ubuntu 24.04 x86-64</span><span><b>Public testnet</b> Closed</span><span><b>Mainnet</b> Not launched</span></div>
 <nav class="button-row" aria-label="Tester guide contents"><a class="button" href="#before-you-start">Requirements</a><a class="button" href="#testing-steps">Commands</a><a class="button" href="#expected-results">Pass checklist</a><a class="button" href="#troubleshooting">Troubleshooting</a><a class="button" href="#reporting">Send a result</a></nav>
 <div class="api-layout"><div>
 <section id="before-you-start"><p class="eyebrow">What you are testing</p><h2>A small blockchain on your computer</h2>

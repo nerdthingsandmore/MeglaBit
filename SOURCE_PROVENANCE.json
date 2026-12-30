@@ -240,7 +240,7 @@
     },
     {
       "path": "web/portals.py",
-      "sha256": "5b412cac473300c403418c06766f6d6b5b873d113a712a5721f26540c57948fd"
+      "sha256": "e42bf86bf770c1358cdbcf0392a6997a22bc12998827d38d9a786b0a42826404"
     },
     {
       "path": "web/public-release.json",
