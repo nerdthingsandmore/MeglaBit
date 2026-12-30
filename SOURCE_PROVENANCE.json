@@ -56,7 +56,7 @@
     },
     {
       "path": ".github/workflows/public-site.yml",
-      "sha256": "b0126b806a41f2914b2b7c59e12308751b275a2d39f388523905447eb9a6ce2e"
+      "sha256": "77bb9ab1dcc3d8cb715a845dc56f29579515ef1ae74c9b7e4c6ad36771ffe86f"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -68,7 +68,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "102aa39ec9c4a8b97384481f57bda19ea1b38733c11143b6d65110b794e636df"
+      "sha256": "e2b57018451485f16fd9030c187f8486754e1289e4bb377e7f180b69716a9209"
     },
     {
       "path": "SECURITY.md",
@@ -288,7 +288,7 @@
     },
     {
       "path": "web/build.py",
-      "sha256": "4072b896f78fbaa2eb891ce16e7b46582dfd579dd354bb865be3f93ce9e493da"
+      "sha256": "4541008548ff830fcb16981e5e5ebb73ed4daa95def23f469e5f5085c2b2d530"
     },
     {
       "path": "web/check_stars.py",
@@ -312,11 +312,11 @@
     },
     {
       "path": "web/frame.py",
-      "sha256": "5bd0cc0006bb12a3e174c02a6c63e0d28c8433cdce4ab427fdd066fa3f0a83c0"
+      "sha256": "6dcb49568a94ac7906d667ba7b6b8e680c728fe27b451aeeb279740b061e73b9"
     },
     {
       "path": "web/guide-v1.css",
-      "sha256": "e0f5ab3d3472611d4dca51a62d72ca1e98eae2704c8f4d07348d4e131b30b892"
+      "sha256": "e68ab5938e36588a6388c9f1e3b1bbbda7250e71a2bd099e34ad368d0d2711bd"
     },
     {
       "path": "web/icon-192-v1.png",
@@ -332,7 +332,15 @@
     },
     {
       "path": "web/launch_guide.py",
-      "sha256": "5bd98a37ffd68d7617344302bd933ede41b6d4c45e8ad7401ebddece7cf1dce6"
+      "sha256": "286be0d2c504b72dc6e0ac222c02bcbcdcad7ebbbe76c129ac14be988bf4dea3"
+    },
+    {
+      "path": "web/mainnet-public.json",
+      "sha256": "031b6e436c561a7925b2cbd2e81cfa2c4b936843aa99651f7da3ab340b49c5fe"
+    },
+    {
+      "path": "web/mainnet_public.py",
+      "sha256": "fc5b24460257a36da8a0dfc7954d6ad1c53983a2394d5f9ffc8ffc07c0875cbc"
     },
     {
       "path": "web/meglabit-animated-v1.webp",
@@ -352,7 +360,7 @@
     },
     {
       "path": "web/mining_guide.py",
-      "sha256": "fa5c7f0d82b17087bccef8e26b60df67a263896c66e7162c786b48d629800e35"
+      "sha256": "baebef2267e73d78ddb6fb6d46005009fc4896cfa6b08fc99df0ee5f228ef370"
     },
     {
       "path": "web/network-map-v1.webp",
@@ -376,7 +384,11 @@
     },
     {
       "path": "web/nginx.conf",
-      "sha256": "ec8036734e60c47f18187e654e395aafb276093f0449da20977915deaf99d3a2"
+      "sha256": "fa83c181e8bc91c15aab82817a9105278febda09a7bf68d39f6eee8f7621d685"
+    },
+    {
+      "path": "web/og-meglabit-a7a5ced35515.png",
+      "sha256": "a7a5ced3551514a45d0b608254eee46376b25e3e2090090b0b669ad34f461973"
     },
     {
       "path": "web/overview-v4.css",
@@ -408,7 +420,7 @@
     },
     {
       "path": "web/roadmap.tsv",
-      "sha256": "e51a602b72d6330f2aff94805a0cd4ec5a98f0652e0ade6d029e14ff06aff581"
+      "sha256": "ae98eab732b49d2544d827c4c4f2b4c0bcdf43f774982f401d23d4105d097db7"
     },
     {
       "path": "web/robots.txt",
@@ -455,12 +467,20 @@
       "sha256": "6e6018539dd84afc7e26b4f8a7c4b770c588ad3f18340a519e2faec8db6a1988"
     },
     {
+      "path": "web/test_mainnet_public.py",
+      "sha256": "a9b6b9993679ad569607eca53a5a25e957516038a5f7c0e729e09dc080adf8fe"
+    },
+    {
       "path": "web/test_overview.py",
-      "sha256": "a179d564035d1a492b90458e4862f622ef781aad26bf6186a02c0bf21ba4c3db"
+      "sha256": "0ce9d40249f8d6f9b7f0383070bf6bb6d1531ea8bd6fbc22fce4cb83ad71338b"
     },
     {
       "path": "web/test_portals.py",
       "sha256": "b6b09303c7ae422fce1d43c3df1c5ec8a21d8a8ad27367d9b8383590611720de"
+    },
+    {
+      "path": "web/test_social.py",
+      "sha256": "45f46f41e6d50ba8dac60ab928cf72528d70e2c0f5e44c05f13124567a3c94d7"
     },
     {
       "path": "web/tests/browser.py",
@@ -523,13 +543,13 @@
   "mainnet_launch_overlay": {
     "scope": "Owner-authorized compiled mainnet activation; public future-round proof remains required",
     "production_profile_populated": true,
-    "real_mainnet_live": false
+    "real_mainnet_live": true
   },
   "mainnet_activation_overlay": {
     "compiled_production_profile": true,
     "future_round": 35287912,
     "public_commitment": "2ca91a9fe3b945e0757cc8ad1ec3b90b703a7e32fb0733cfd62543e6fddce838",
-    "real_mainnet_live": false,
+    "real_mainnet_live": true,
     "independent_acceptance_claimed": false
   }
 }

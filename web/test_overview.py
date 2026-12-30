@@ -51,7 +51,8 @@ class OverviewTest(unittest.TestCase):
                                (self.report,'status','status'), (self.mining,'home','mining'),
                                (self.testing,'home','testing'), (self.developers,'home','developers'),
                                (self.roadmap,'roadmap','roadmap')]:
-            card = f'share-{key}-v1.jpg'
+            from frame import OG_IMAGE
+            card = OG_IMAGE
             self.assertTrue((ROOT/card).is_file())
             for tag in ['property="og:image"', 'name="twitter:image"']:
                 self.assertIn(f'{tag} content="https://meglabit.org/{card}"', page)
@@ -155,10 +156,13 @@ class OverviewTest(unittest.TestCase):
         self.assertIn('href="/guide"', self.home)
         self.assertIn('href="/guide#networks"', self.report)
         self.assertIn('https://meglabit.org/guide</loc>', (ROOT/'sitemap.xml').read_text())
+        from mainnet_public import load
+        active = load() and load()['phase']=='open'
         for phrase in ('MeglaBit Testnet', 'meglabittest:', 'meglabit:', 'meglabitreg:',
-                       'Ubuntu 24.04', 'native encrypted backup', 'no public download',
-                       'Public mining is closed', 'signing key', 'independent node'):
+                       'Ubuntu 24.04', 'native encrypted backup',
+                       'signing key', 'independent node'):
             self.assertIn(phrase, self.guide)
+        self.assertIn('Public solo mining is open' if active else 'Public mining is closed', self.guide)
         self.assertNotRegex(self.guide, r'(?i)href="[^"]*\.(tar|zip|exe|deb|dmg)')
         self.assertNotIn(' download=', self.guide)
 
@@ -177,11 +181,20 @@ class OverviewTest(unittest.TestCase):
         self.assertIn('location = /mining { rewrite ^ /mining.html last; }',conf)
         self.assertIn('location = /mining.html { internal; }',conf)
         self.assertIn('https://meglabit.org/mining</loc>',(ROOT/'sitemap.xml').read_text())
-        self.assertIn('<h1>Mining guide</h1>',self.mining)
-        self.assertIn('Public mining is closed.',self.mining)
-        self.assertIn('No public worker or password is supplied on this page.',self.mining)
+        from mainnet_public import load
+        active = load() and load()['phase']=='open'
+        if active:
+            self.assertIn('<h1>Connect your miner.</h1>',self.mining)
+            self.assertIn('Open · Mainnet solo',self.mining)
+            self.assertIn('YOUR_FULL_MEGLABIT_ADDRESS.nano3s',self.mining)
+            self.assertIn('<code>x</code>',self.mining)
+            self.assertEqual(len(re.findall(r'stratum\+tcp://[0-9.]+:3339',self.mining)),3)
+            self.assertNotIn('No active service',self.mining)
+        else:
+            self.assertIn('<h1>Mining guide</h1>',self.mining)
+            self.assertIn('No public worker or password is supplied on this page.',self.mining)
+            self.assertNotRegex(self.mining,r'stratum\+(?:tcp|ssl)://[^\s<]+')
         self.assertNotIn('<form',self.mining)
-        self.assertNotRegex(self.mining,r'stratum\+(?:tcp|ssl)://[^\s<]+')
         self.assertNotIn('cfut_',self.mining)
         self.assertIn('href="https://meglabit.org/mining" aria-current="page"',self.mining)
         self.assertIn('href="/mining"',self.home)

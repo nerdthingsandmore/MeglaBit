@@ -34,3 +34,10 @@
  .handbook li p {grid-column:1/-1;font-size:15px}
  .handbook .topic .text {margin-left:0}
 }
+
+/* Long public chain identities wrap within narrow guide columns. */
+.handbook .topic code{overflow-wrap:anywhere}
+
+.handbook .topics,.handbook .topic{min-width:0}.handbook .command{max-width:100%;min-width:0}.handbook .command pre{max-width:100%;overflow-x:auto}.handbook .topic a{overflow-wrap:anywhere}
+
+.handbook figure{margin:1.5rem 0}.handbook figure img{display:block;max-width:100%;height:auto}

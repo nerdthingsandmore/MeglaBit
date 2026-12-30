@@ -12,6 +12,8 @@ from hashlib import sha256
 from frame import arrow, html_page, icon, logo, roadmap, site, status
 from portals import developers_body, load_release, testing_body
 from site_assets import MAP_SCRIPT
+from mainnet_public import load as load_mainnet, banner as mainnet_banner, rewrite_current
+mainnet_state = load_mainnet()
 
 
 def page(name, title, desc, body):
@@ -27,7 +29,29 @@ def page(name, title, desc, body):
     if name in ('index','network'):
         pin = b64encode(sha256(Path(MAP_SCRIPT).read_bytes()).digest()).decode()
         assets += f'<script defer src="/{MAP_SCRIPT}" integrity="sha256-{pin}"></script>'
+    if mainnet_state and mainnet_state['phase']=='open':
+        live_descriptions = {
+            'index': ('MeglaBit (MEGB) | Peer-to-peer digital cash', 'Explore MeglaBit mainnet and SHA-256d solo mining. Find verified miner settings, production source, network information and project progress.'),
+            'mining': ('MeglaBit mining | Live SHA-256d solo miner guide', 'Connect a SHA-256d ASIC to MeglaBit mainnet. Use three verified Stratum endpoints, your full CashAddr payout address and zero pool fee.'),
+            'network': ('MeglaBit network | Mainnet regions and connectivity', 'Explore the three owner-managed MeglaBit mainnet regions in New Jersey, Europe and Singapore. View network information and mining instructions.'),
+            'guide': ('MeglaBit guide | Mainnet, wallets and mining', 'Get MeglaBit mainnet source, verify its beacon proof and prepare an encrypted native wallet backup. Follow the public solo mining guide.'),
+            'status': ('MeglaBit status | Mainnet service checks and test results', 'Read verified MeglaBit mainnet service checks, genesis proof and engineering results. Hardware mining and independent release acceptance are recorded separately.'),
+        }
+        if name in live_descriptions: title,desc=live_descriptions[name]
     markup = html_page(name, title, desc, body).replace('</head>', assets+'</head>')
+    if mainnet_state:
+        markup = markup.replace('<main', '<main', 1)
+        position = markup.index('>', markup.index('<main')) + 1
+        markup = markup[:position] + mainnet_banner(mainnet_state) + markup[position:]
+        if mainnet_state['phase'] == 'open':
+            current = {
+                'Mainnet has no launch date.': 'Mainnet is active. See the mining guide for verified connection settings.',
+                '<span><b>Mainnet</b> Not launched</span>': '<span><b>Mainnet</b> Active — see the mining guide</span>',
+                '<dt>Mainnet</dt><dd>Not launched</dd>': '<dt>Mainnet</dt><dd>Active · public solo mining</dd>',
+                'MEGB · Local regtest': 'MEGB · Mainnet',
+            }
+            for old,new in current.items(): markup = markup.replace(old,new)
+    markup = rewrite_current(name, markup, mainnet_state)
     Path(name+'.html').write_text(markup)
 
 
@@ -475,10 +499,10 @@ report_groups.insert(0, ('dec30-regression','Fresh regression: node, wallet, sit
     ('done','Verified','Three private staging servers','New Jersey, Europe and Singapore again agreed at block 109, including complete chain, work and UTXO state. Full chain verification, service startup settings, historical payment checks and fresh peer replies passed. Existing data links remained connected after the check. This verifies the existing private staging build, not an upgrade or independent public participation.'),
     ('now','Waiting','Actual elapsed time and outside acceptance','At the 09:38 UTC checkpoint, the separate private endurance trial had completed 11 batches and 1,980 payments. Its full 24-hour result is still pending. Public testnet, public mining, mainnet and signed binary releases remain closed. Fresh hardware and independent operator, signing and component acceptance still require their actual environments. <a href="/roadmap">Follow the live roadmap.</a>'),
 ]))
-report_groups.insert(0, ('dec30-mainnet-readiness','Mainnet engineering and miner preparation',[
-    ('done','Verified','Candidate startup and delayed miner arrival','The separate engineering candidate passed 26 native cases, 59,465 assertions, 92 quick checks and 17 functional scenarios. Historical two-node fixtures verified proof-before-startup handling, mainnet address formats and a one-day delayed bootstrap policy. Default stale-tip, expired-window and disconnected-node protection remained in effect.'),
-    ('done','Verified','Candidate gateway and payout boundaries','A clean build passed all 20 native gateway tests. Isolated node/gateway tests accepted height-one proposals for two different miner payout addresses and refused invalid workers, wrong network identities and unsafe pool modes. Restricted mining credentials could obtain work but could not call wallet methods; wrong passwords were refused. Proposal checks created no rewarded blocks.'),
-    ('now','Waiting','Production rollout and physical mining','The owner expects physical miners in about a day. The previously discussed 6 TH/s unit is a planning reference, not connected capacity. The actual production profile, future beacon commitment/proof, three-region rollout, hardware acceptance and release acceptance remain open. Mainnet and public mining are not live. The <a href="https://github.com/nerdthingsandmore/MeglaBit/tree/engineering/mainnet-readiness-20261230">candidate engineering source</a> is separate from the released local-regtest preview. <a href="/roadmap#step-mainnetimpl">Follow the launch step.</a>'),
+report_groups.insert(0, ('dec30-mainnet-readiness','Mainnet and public solo mining are active',[
+    ('done','Verified','Actual genesis and three-region startup','The committed Quicknet round 35287912 arrived at 21:45 UTC on 30 December. All three servers verified its actual signature and derived the same genesis. A separate Python serializer agreed with the C++ result. The public precommitment was retrievable before the round. <a href="/mainnet-commitment-20261230.json">Commitment</a> · <a href="/mainnet-beacon-20261230.json">Beacon</a> · <a href="/mainnet-proof-20261230.bin">Verified proof</a>.'),
+    ('done','Verified','Three nodes and three public solo gateways','New Jersey, Europe and Singapore are running mainnet nodes and public Stratum gateways. Direct checks found matching genesis, tip, chain work and UTXO state; full chain checks and peer connectivity passed. Six miner-specific payout proposals were accepted and invalid workers were refused. Wallet RPC is disabled on production nodes. The <a href="/mining">live mining guide</a> has connection settings, worker format and wallet instructions.'),
+    ('now','Waiting','Physical work, rewards and release acceptance','The verified network is at genesis; no rewarded block was created by QA. Physical ASIC acceptance, confirmed rewards, spendable payouts, independent operator acceptance and owner release signing remain open. Six TH/s is a planning reference, not measured connected capacity. The older tagged local-regtest preview remains separate from the production activation source.'),
 ]))
 topics = [(key,title) for key,title,_ in report_groups]+[('regional','18 Dec regional test')]
 jump = ''.join(f'<a href="#{key}">{title}</a>' for key,title in topics)

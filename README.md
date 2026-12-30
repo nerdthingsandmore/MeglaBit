@@ -4,24 +4,24 @@
 
 MeglaBit is a BCHN-derived blockchain in early development. This repository
 lets you build the node and command-line wallet, send local test payments
-and check encrypted wallet recovery. It currently runs in **regtest mode**.
-Test coins have no monetary value.
+and check encrypted wallet recovery. Mainnet nodes and public solo mining are active. The separate local-regtest preview uses test coins with no monetary value.
 
 The local trial also checks that failed RPC cookie writes and publication errors
 stop startup. The ordinary payment trial verifies successful cookie authentication.
 
 Public resources: [downloads](https://meglabit.org/downloads), [tester guide](https://meglabit.org/testing), [miner guide](https://meglabit.org/mining) and [dated QA results](https://meglabit.org/reports/qa-20261230-v1.txt). Source and local testing are open; a connected public testnet, public mining and signed binary installers are separate release steps.
 
-This activation branch contains the owner-requested production profile. Its
-commitment was published before drand Quicknet round 35287912, scheduled for
-30 December 2026 at 21:45 UTC. Starting mainnet requires the exact round's verified
+This source contains the owner-requested production profile. Its commitment was
+published before drand Quicknet round 35287912 on 30 December 2026 at 21:45 UTC.
+The actual signed round and canonical genesis verified on all three servers.
+Starting mainnet requires the exact round's verified
 `mainnet.proof`; historical fixtures are refused. See
 [the production profile](doc/meglabit/mainnet-production.json),
 [profile verification](doc/meglabit/mainnet-profile.md) and
 [gateway preparation](contrib/meglabit/mining/README.md).
 The old tagged regtest preview and its downloads remain unchanged. This source
 activation is unsigned; owner release signing and independent acceptance are not
-being claimed. Check the live mining page for actual service availability.
+being claimed. See [the live mining guide](https://meglabit.org/mining) for the three verified Stratum endpoints, full-address worker format and password `x`. Physical ASIC and spendable-reward acceptance remain pending.
 
 ## Build and test
 

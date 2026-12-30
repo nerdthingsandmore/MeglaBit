@@ -1,5 +1,6 @@
 """Shared HTML wrapper for the static site and the isolated checklist renderer."""
 from urllib.parse import quote
+from html import escape
 from site_assets import UI_CSS, UI_SCRIPT, UI_SCRIPT_PIN
 
 site='https://meglabit.org/'
@@ -20,16 +21,11 @@ share_pin = 'sha256-3LhenXCidJK3mKlB1eDD5Heo9vmtC7pwrJKKlY2wu1Q='
 share_icon = icon('M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2')
 share_button = (f'<button class="share-open" type="button" popovertarget="share-sheet" '
                 f'aria-label="Share this page" title="Share this page">{share_icon}</button>')
-previews = {
-    'testing': ('home', 'MeglaBit coin and the words Peer-to-peer digital cash'),
-    'developers': ('home', 'MeglaBit coin and the words Peer-to-peer digital cash'),
-    'mining': ('home', 'MeglaBit coin and the words Peer-to-peer digital cash'),
-    'guide': ('home', 'MeglaBit coin and the words Peer-to-peer digital cash'),
-    'index': ('home', 'MeglaBit coin and the words Peer-to-peer digital cash'),
-    'network': ('status', 'MeglaBit coin and private network test results'),
-    'roadmap': ('roadmap', 'MeglaBit coin and launch roadmap'),
-    'status': ('status', 'MeglaBit coin and private network test results'),
-}
+OG_IMAGE = 'og-meglabit-a7a5ced35515.png'
+OG_WIDTH = 1731
+OG_HEIGHT = 909
+OG_ALT = 'Gold and silver MeglaBit coin beside MeglaBit and Peer-to-peer digital cash'
+
 
 
 def share_sheet(name, url, title):
@@ -62,26 +58,30 @@ def share_sheet(name, url, title):
 
 
 def social_metadata(name, url, title, desc):
-    card, alt = previews[name]
-    image = site+'share-'+card+'-v1.jpg'
+    image = site+OG_IMAGE
+    title,desc,url,image,alt = [escape(value, quote=True) for value in (title,desc,url,image,OG_ALT)]
     return f'''<meta property="og:type" content="website"><meta property="og:site_name" content="MeglaBit">
-<meta property="og:title" content="{title}"><meta property="og:url" content="{url}">
-<meta property="og:description" content="{desc}"><meta property="og:image" content="{image}">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}">
+<meta property="og:locale" content="en_US"><meta property="og:title" content="{title}">
+<meta property="og:url" content="{url}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="{image}"><meta property="og:image:secure_url" content="{image}">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="{OG_WIDTH}">
+<meta property="og:image:height" content="{OG_HEIGHT}"><meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:domain" content="meglabit.org">
+<meta name="twitter:url" content="{url}"><meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{image}">
-<meta name="twitter:image:alt" content="{alt}">'''
+<meta name="twitter:image:alt" content="{alt}"><link rel="image_src" href="{image}">'''
 
 
 def html_page(name,title,desc,body):
     url=site if name=='index' else site+name
+    safe_title,safe_desc=escape(title),escape(desc,quote=True)
     extra='<link rel="stylesheet" href="/tracker-v1.css"><script defer src="/tracker-v1.js" integrity="sha256-Hk//J250Rz4Rk63dahWS3ZvrN90pKCJoYsdd4XmRI78="></script>' if name=='roadmap' else ''
     navigation=(nav+mobile_nav).replace(f'href="{url}">',f'href="{url}" aria-current="page">')
     action=f'<a class="status" href="{status}" aria-label="Network status">{pulse}<span class="desktop-word">Network </span>status</a>' if name!='status' else f'<a class="status" href="{site}">Home</a>'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#050a14">
+<title>{safe_title}</title><meta name="description" content="{safe_desc}">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#050a14">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32-v1.png">
@@ -94,7 +94,7 @@ def html_page(name,title,desc,body):
 {social_metadata(name, url, title, desc)}
 </head><body id="top"><a class="skip" href="#content">Skip to content</a><header><div class="wrap">{brand}{navigation}<div class="header-actions">{share_button}{action}</div></div></header>
 {share_sheet(name, url, title)}
-<main id="content" tabindex="-1">{body}</main><footer class="wrap site-footer">{brand}<span>MEGB · Local regtest preview</span><div class="footer-links"><a href="{site}testing">Start testing</a><a href="{site}developers">Developers</a><a href="{site}roadmap">Roadmap</a><a href="{status}">Network status</a><a href="#top">Back to top ↑</a></div></footer></body></html>'''
+<main id="content" tabindex="-1">{body}</main><footer class="wrap site-footer">{brand}<span>MEGB · Mainnet</span><div class="footer-links"><a href="{site}testing">Start testing</a><a href="{site}developers">Developers</a><a href="{site}roadmap">Roadmap</a><a href="{status}">Network status</a><a href="#top">Back to top ↑</a></div></footer></body></html>'''
 
 
 def roadmap(body):

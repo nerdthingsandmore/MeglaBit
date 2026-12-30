@@ -18,16 +18,21 @@ def steps(records):
 
 
 def mining_body(arrow):
+    from mainnet_public import load, live_body
+    from portals import command
+    state = load()
+    if state and state['phase'] == 'open':
+        return live_body(arrow, state, table, command)
     visual_guide = f'''<p>Use these reference screenshots to identify the fields and counters. They were captured from browser-rendered training screens, <strong>not a specific miner’s firmware or a live mining session</strong>. Your device may use different labels and layouts. Bracketed values are placeholders, not connection details.</p>
 <p>For actual Avalon Nano 3S app and browser screens, see <a href="{NANO_MANUAL}#page=7">Canaan’s official device screenshots (PDF, pages 7–11)</a>.</p>
 <figure><a href="/mining-settings-guide-v2.png"><img src="/mining-settings-guide-v2.png" alt="Reference screen with three numbered fields: pool URL from the official announcement, pool-issued worker name and pool-issued password. Public mining is closed." width="1280" height="900" loading="lazy" decoding="async"></a><figcaption><strong>1. Pool settings.</strong> Match the URL, worker and pool-password fields on your miner. Do not copy the example placeholders. <a href="/mining-settings-guide-v2.png">Open the full-size setup screenshot</a>.</figcaption></figure>
 <figure><a href="/mining-monitor-guide-v2.png"><img src="/mining-monitor-guide-v2.png" alt="Illustrative monitoring screen: authorized worker, fresh jobs, accepted shares increasing and rejection reasons to inspect. Sample counters are not measured MeglaBit results." width="1280" height="900" loading="lazy" decoding="async"></a><figcaption><strong>2. Check accepted work.</strong> A connection and hashrate reading alone are insufficient. Compare authorization, jobs and share counters with the pool’s worker view. These sample readings are not a block or payout receipt. <a href="/mining-monitor-guide-v2.png">Open the full-size monitoring screenshot</a>.</figcaption></figure>'''
     availability = table('Public mining availability', ('Item','Current status'), [
-        ('Public testnet','Closed. The remaining network settings still need approval.'),
-        ('Mainnet','Not launched.'),
-        ('Pool / Stratum URL','Not published.'),
+        ('Public testnet','Closed — its public network profile is not implemented.'),
+        ('Mainnet','Not launched — dedicated production parameters and genesis are not implemented.'),
+        ('Pool / Stratum URL','No active mainnet endpoint. A working address will follow deployment and verification.'),
         ('Worker and pool password','Not issued for public mining.'),
-        ('Fees and payout terms','Not approved or published.'),
+        ('Fees and payout terms','Not defined for a live public pool.'),
         ('Source testing','Available on Ubuntu using a local regtest. No ASIC is needed.'),
     ])
     fields = table('Miner and pool-account settings', ('Field','What to enter when mining opens'), [
@@ -47,7 +52,7 @@ def mining_body(arrow):
     ])
     sections = [
         ('availability','Availability','Can I mine MeglaBit now?',
-         '<p><strong>Public mining is closed.</strong> There is no public pool address or Stratum endpoint to enter in a miner yet. The private hardware trial does not provide public access.</p>'+availability+
+         '<p><strong>Mainnet mining is not live.</strong> The published software currently runs local regtest chains only. Dedicated MeglaBit mainnet parameters, a fresh production genesis and production mining integration still need implementation and verification. The earlier ASIC trial used disposable test coins.</p><p>The owner has requested a production launch. <a href="/status#dec30-mainnet-readiness">Read the actual implementation gaps</a> and follow the <a href="/roadmap#step-mainnetimpl">mainnet implementation step</a>. A working public pool URL will be published after the production service is deployed and tested.</p>'+availability+
          '<p>Wait for a confirmed session and connection details before booking rented hashrate for a MeglaBit trial. Check the <a href="/status">network status</a> for changes.</p>'),
         ('requirements','Requirements','What you need',steps([
             ('A suitable ASIC','MeglaBit uses SHA-256d. A miner needs compatible SHA-256 work support and custom pool settings. Matching the algorithm alone does not confirm that every model and firmware will work with the pool.'),
@@ -107,7 +112,7 @@ def mining_body(arrow):
 <p>Prepare your ASIC, understand the pool fields, follow visual examples and check accepted work. Public mining is not open yet; this guide explains how to prepare for an announced session.</p>
 <a class="text" href="#visual-guide">See the settings screenshots {arrow}</a>
 <a class="text" href="/status">Check network status {arrow}</a></div>
-<dl class="availability"><div><dt>Algorithm</dt><dd>SHA-256d</dd></div><div><dt>Public mining</dt><dd>Closed</dd></div>
-<div><dt>Public pool URL</dt><dd>Not published</dd></div><div><dt>Local source tests</dt><dd>Available</dd></div></dl></div>
+<dl class="availability"><div><dt>Algorithm</dt><dd>SHA-256d</dd></div><div><dt>Public mining</dt><dd>Closed — mainnet incomplete</dd></div>
+<div><dt>Public pool URL</dt><dd>No active service</dd></div><div><dt>Local source tests</dt><dd><a href="/testing">Available — start here</a></dd></div></dl></div>
 <div class="log"><aside><small>In this guide</small><nav aria-label="Mining guide chapters">{navigation}</nav></aside>
 <div class="topics">{articles}</div></div></section></div>'''

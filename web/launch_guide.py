@@ -54,7 +54,7 @@ def guide_body(arrow):
 <p>The source prerelease and developer testing kit are available for local regtest on Ubuntu. Start with the <a href="/testing">complete public tester walkthrough</a> for requirements, commands, expected results and troubleshooting. The chapters below explain future launch prerequisites. There is no public download of release binaries, public mining or connected testnet to join.</p>
 <a class="text" href="/status">Check network status {arrow}</a></div>
 <dl class="availability"><div><dt>First platform</dt><dd>Ubuntu 24.04 x86-64</dd></div>
-<div><dt>Testnet</dt><dd>Closed</dd></div><div><dt>Mainnet</dt><dd>Not launched</dd></div>
+<div><dt>Testnet</dt><dd>Closed</dd></div><div><dt>Mainnet</dt><dd>Not launched — production profile is incomplete</dd></div>
 <div><dt>Wallet downloads</dt><dd>Unavailable</dd></div></dl></div>
 <div class="log"><aside><small>In this guide</small><nav aria-label="Guide chapters">{nav}</nav></aside>
 <div class="topics">{''.join(content)}</div></div></section></div>'''

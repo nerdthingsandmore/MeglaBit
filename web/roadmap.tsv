@@ -5,7 +5,7 @@ tests|done|Run the baseline test suite|All 191 upstream functional tests passed 
 ipv6|done|Repeat IPv6 binding tests|All eight binding checks passed across both Linux builds. The tests used an isolated network. Public IPv6 reachability remains unverified.
 provenance|done|Verify upstream provenance|Two release signatures verified. Rebuilding the BCHN v29.2.0 source archive from the pinned revision reproduced it byte for byte.
 isolation|done|Separate the development network|Tests rejected incompatible network messages and data directories.
-mainnetimpl|doing|Implement and verify production mainnet|Candidate startup and gateway passed private checks, including delayed arrival, direct miner payouts and restricted RPC. Production rollout and hardware acceptance remain open. Mainnet is not live.
+mainnetimpl|doing|Implement and verify production mainnet|Mainnet nodes and public solo gateways are running in three regions with verified genesis and payout templates. Physical mining, confirmed rewards and independent release acceptance remain open.
 local|done|Confirm a two-node payment|Two nodes mined 102 test blocks and retained the payment and balance after restart.
 # Monetary rules and addresses
 spec|waiting|Finalize the chain specification|Confirmed MEGB economics are recorded. Production genesis, work targets, ASERT half-life and activation settings remain incomplete; development-only tests do not establish mainnet readiness.
@@ -126,3 +126,5 @@ ubuntucvecoverage|done|Assess runtime CVE feed coverage|One library matched two 
 # GitHub and local testing
 githubprep|done|Prepare a GitHub prerelease|Public source includes the complete download section and shareable QA snapshots. Required review and default-branch checks passed. The existing unsigned source release links all public resources; signed software and connected networks remain separate steps.
 publictestprep|done|Publish local testing instructions|The public download entry point, complete Ubuntu walkthrough, developer examples and shareable QA reports are published. Anonymous access, exact report bytes, read-only routes and mobile checks passed. Connected public testnet access remains closed.
+productionactivation|done|Activate mainnet nodes and public solo mining|Three owner-managed nodes and three public gateways passed live connectivity, chain agreement, payout-template and invalid-worker checks. Physical ASIC acceptance remains separate.
+socialcards|done|Publish complete social sharing previews|All eight pages have Open Graph and Twitter large-image cards, canonical URLs and refreshed share artwork. Crawler-style page and image checks passed.
