@@ -396,6 +396,7 @@ add_custom_command(
 
 # Various completely unrelated features shared by all executables.
 add_library(util
+  meglabit_mainnet_release.cpp
   chainparamsbase.cpp
   clientversion.cpp
   compat/glibc_sanity.cpp
@@ -493,7 +494,6 @@ add_library(common
   chainparams.cpp
   meglabit_mainnet_profile.cpp
   meglabit_mainnet_launch.cpp
-  meglabit_mainnet_release.cpp
   config.cpp
   consensus/abla.cpp
   consensus/merkle.cpp

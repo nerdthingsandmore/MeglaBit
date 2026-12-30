@@ -23,6 +23,8 @@ BOOST_AUTO_TEST_SUITE(meglabit_mainnet_launch)
 BOOST_AUTO_TEST_CASE(canonical_historical_proof_has_one_zero_reward_genesis) {
     const auto p = megb_fixture::Profile(); const auto proof = megb_fixture::Proof(p);
     BOOST_REQUIRE(megb::MainnetBeaconVerifierAvailable());
+    // Independent Python serialization, not a digest copied from this function.
+    BOOST_CHECK_EQUAL(HexStr(p.commitment_sha256), "da45b351dd435db1157f1f17f21cbc2eb84437886671af2c5a831be09f83aa9a");
     const auto block = megb::VerifyMainnetGenesis(p, proof);
     BOOST_CHECK_EQUAL(block.GetHash().GetHex(), "00047474bf82579c8d44ba15c5f46da21e7a383b7da1351627047167b6acc1cd");
     BOOST_CHECK_EQUAL(block.nNonce, 204U);

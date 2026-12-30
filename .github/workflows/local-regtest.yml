@@ -43,6 +43,14 @@ jobs:
           assert '25 test cases out of 25 passed' in result
           assert 'Checked 29105 ASERT targets' in result and 'External vectors omitted' not in result
           PY_NATIVE
+      - name: Exercise mainnet startup with isolated historical fixtures
+        run: |
+          cmake --build "$RUNNER_TEMP/meglabit-preview-build" -j2 --target meglabit-proof meglabit-mainnet-fixture meglabit-mainnet-client-fixture meglabit-proof-fixture
+          sudo -n unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- python3 -IB "$2" --build "$3" --work "$4"
+          ' _ "$(id -un)" "$GITHUB_WORKSPACE/contrib/meglabit/public-testing/mainnet_startup.py" "$RUNNER_TEMP/meglabit-preview-build" "$RUNNER_TEMP/meglabit-mainnet-startup-fixture"
       - name: Exercise local payments and encrypted recovery
         run: python3 -IB contrib/meglabit/public-testing/smoke.py --build "$RUNNER_TEMP/meglabit-preview-build" --work "$RUNNER_TEMP/meglabit-demo-trial"
   libevent:

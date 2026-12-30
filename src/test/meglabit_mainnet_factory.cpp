@@ -7,19 +7,21 @@
 #include <util/time.h>
 #include <net/if.h>
 #include <cstring>
+#include <cstdio>
+#include <cstdlib>
 #include <stdexcept>
 
 const std::optional<megb::MainnetLaunchProfile> &megb::CompiledMainnetProfile() {
     // This executable must never run in a public/host network namespace.
     static const std::optional<MainnetLaunchProfile> fixture = [] {
         auto *interfaces = if_nameindex();
-        if (!interfaces) throw std::runtime_error("Fixture requires a loopback-only namespace");
+        if (!interfaces) { std::fprintf(stderr, "Fixture requires a loopback-only namespace\n"); std::exit(1); }
         bool only_loopback = true;
         for (auto *i = interfaces; i->if_index; ++i) {
             if (std::strcmp(i->if_name, "lo")) only_loopback = false;
         }
         if_freenameindex(interfaces);
-        if (!only_loopback) throw std::runtime_error("Fixture requires a loopback-only namespace");
+        if (!only_loopback) { std::fprintf(stderr, "Fixture requires a loopback-only namespace\n"); std::exit(1); }
         auto p = megb_fixture::Profile();
         // A historical mock clock belongs only to this explicitly linked test
         // factory. Neither this factory nor its fixtures enter the release binary.
@@ -27,4 +29,8 @@ const std::optional<megb::MainnetLaunchProfile> &megb::CompiledMainnetProfile() 
         return std::optional<MainnetLaunchProfile>(p);
     }();
     return fixture;
+}
+
+void RestoreMainnetFixtureClock() {
+    SetMockTime(megb::CompiledMainnetProfile()->genesis.header_time + 300);
 }

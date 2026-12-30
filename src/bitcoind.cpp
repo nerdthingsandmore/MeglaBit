@@ -38,6 +38,10 @@ void TestOfflineFirstJob(const Config &config);
 #endif
 #endif
 
+#ifdef MEGB_MAINNET_FIXTURE_BUILD
+void RestoreMainnetFixtureClock();
+#endif
+
 const std::function<std::string(const char *)> G_TRANSLATION_FUN = nullptr;
 
 /* Introduction text for doxygen: */
@@ -191,6 +195,9 @@ static bool AppInit(int argc, char *argv[]) {
             // up on console
             return false;
         }
+#ifdef MEGB_MAINNET_FIXTURE_BUILD
+        RestoreMainnetFixtureClock();
+#endif
         if (!AppInitSanityChecks()) {
             // InitError will have been called with detailed error, which ends
             // up on console

@@ -80,7 +80,10 @@ std::unique_ptr<CBaseChainParams> CreateInheritedBaseChainParams(const std::stri
 std::unique_ptr<CBaseChainParams> CreateBaseChainParams(const std::string &chain) {
     if (chain == CBaseChainParams::MAIN && megb::CompiledMainnetProfile()) {
         const auto &p = megb::CompiledMainnetProfile()->network;
-        megb::ValidateMainnetNetwork(p);
+        // Client metadata needs only bounded ports. Full consensus/network checks
+        // run before daemon selection, without making libutil depend on libcommon.
+        if (p.rpc_port < 1024 || p.rpc_port > 65535 || p.onion_port < 1024 || p.onion_port > 65535 ||
+            p.rpc_port == p.onion_port) throw std::runtime_error("Invalid compiled mainnet client ports");
         return std::make_unique<CBaseChainParams>("mainnet", p.rpc_port, p.onion_port);
     }
     return CreateInheritedBaseChainParams(chain);
