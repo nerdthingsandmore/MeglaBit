@@ -795,7 +795,21 @@ if(BUILD_BITCOIN_DAEMON)
 
   install_target(bitcoind)
 
+  add_executable(meglabit-proof EXCLUDE_FROM_ALL meglabit_mainnet_proof.cpp)
+  target_link_libraries(meglabit-proof common)
+  add_to_security_check(meglabit-proof)
   if(MEGB_BLST_DIR)
+    # Explicit test executables link a historical factory in place of the empty
+    # release factory. That factory refuses every non-loopback network namespace.
+    add_executable(meglabit-mainnet-fixture EXCLUDE_FROM_ALL bitcoind.cpp test/meglabit_mainnet_factory.cpp)
+    target_compile_definitions(meglabit-mainnet-fixture PRIVATE MEGB_MAINNET_FIXTURE_BUILD)
+    target_link_libraries(meglabit-mainnet-fixture server)
+    add_executable(meglabit-mainnet-client-fixture EXCLUDE_FROM_ALL bitcoin-cli.cpp test/meglabit_mainnet_factory.cpp)
+    target_compile_definitions(meglabit-mainnet-client-fixture PRIVATE MEGB_MAINNET_FIXTURE_BUILD)
+    target_link_libraries(meglabit-mainnet-client-fixture common rpcclient Event::event)
+    add_executable(meglabit-proof-fixture EXCLUDE_FROM_ALL meglabit_mainnet_proof.cpp test/meglabit_mainnet_factory.cpp)
+    target_compile_definitions(meglabit-proof-fixture PRIVATE MEGB_MAINNET_FIXTURE_BUILD)
+    target_link_libraries(meglabit-proof-fixture common)
     # A separate chainparams object keeps the genesis-only test profile out of libcommon.
     add_executable(meglabit-startuptest EXCLUDE_FROM_ALL bitcoind.cpp chainparams.cpp rehearsal.cpp test/meglabit_startup.cpp)
     target_compile_definitions(meglabit-startuptest PRIVATE MEGB_OFFLINE_REHEARSAL MEGB_CEREMONY_V2 MEGB_STARTUP_TEST)

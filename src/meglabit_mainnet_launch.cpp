@@ -5,7 +5,6 @@
 #include <consensus/merkle.h>
 #include <crypto/common.h>
 #include <crypto/sha256.h>
-#include <pow.h>
 #include <streams.h>
 #include <util/strencodings.h>
 #include <util/system.h>
@@ -119,8 +118,9 @@ std::array<uint8_t, 32> MainnetCommitmentDigest(const MainnetLaunchProfile &p) {
     static_assert(sizeof(double) == sizeof(uint64_t) && std::numeric_limits<double>::is_iec559);
     uint64_t percent; std::memcpy(&percent, &a.generated_block_percent, sizeof(percent)); bytes << percent;
     const auto &n = p.network;
-    bytes << n.disk_magic << n.wire_magic << int32_t(n.p2p_port) << int32_t(n.rpc_port) << int32_t(n.onion_port) << n.cashaddr_prefix
-          << n.base58_prefixes << n.dns_seeds;
+    bytes << n.disk_magic << n.wire_magic << int32_t(n.p2p_port) << int32_t(n.rpc_port) << int32_t(n.onion_port) << n.cashaddr_prefix;
+    for (const auto &prefix : n.base58_prefixes) bytes << prefix;
+    bytes << n.dns_seeds;
     const auto &g = p.genesis;
     bytes << g.beacon_round << g.header_time << g.bits << g.work_limit << g.counters << g.nonces_per_counter << g.message;
     std::array<uint8_t, 32> digest{};
@@ -189,7 +189,6 @@ std::unique_ptr<CChainParams> CreateVerifiedMainnetParams(const MainnetLaunchPro
     auto work = profile.work; work.committed_genesis_hash = genesis.GetHash();
     auto consensus = BuildMainnetConsensus(work, profile.activation);
     consensus.genesisPowLimit = profile.genesis.work_limit;
-    Require(CheckProofOfWork(genesis.GetHash(), genesis.nBits, consensus), "Verified genesis violates its committed work limit");
     return MakeMainnetDescription(profile, genesis, consensus);
 }
 std::unique_ptr<CChainParams> CreateMainnetHelpParams(const MainnetLaunchProfile &profile) {

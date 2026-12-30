@@ -136,7 +136,7 @@
     },
     {
       "path": "src/CMakeLists.txt",
-      "sha256": "3891e813b1dd72f2ee22358695cad52071dd275c42016712a7c7874bbede03cc"
+      "sha256": "fa6a5d47b18cfb3bfdda0ed839f2d80ab81dffa68d51d0a73815340fd7ecfeba"
     },
     {
       "path": "src/chainparams.cpp",
@@ -160,7 +160,7 @@
     },
     {
       "path": "src/meglabit_mainnet_launch.cpp",
-      "sha256": "1c30148b436f069770662aaf64fe605a6698f81824b932249f2b0761cc7b8a0d"
+      "sha256": "8093bec8aa24360c91aa4e16b628326d249683c885f34c7d81eb6cbc6fb44b2e"
     },
     {
       "path": "src/meglabit_mainnet_launch.h",
@@ -173,6 +173,10 @@
     {
       "path": "src/meglabit_mainnet_profile.h",
       "sha256": "31e2cc4bb6aec349ea4da06745a696f122f499fe6225053badf0423f44b9ab7b"
+    },
+    {
+      "path": "src/meglabit_mainnet_proof.cpp",
+      "sha256": "675d5e9812830828798a3edbbb8701c35a2f16ba1a474c8058168aa1368869d5"
     },
     {
       "path": "src/meglabit_mainnet_release.cpp",
@@ -189,6 +193,10 @@
     {
       "path": "src/test/data/meglabit_asert_vectors.txt",
       "sha256": "7bb9505c8d845088ca94313e3f9d032e4fbed9953b08521f401530fe15f86d40"
+    },
+    {
+      "path": "src/test/meglabit_mainnet_factory.cpp",
+      "sha256": "c1437dd0718e606b212e1891cc0fd3019c1bc9857d8d00707882e0ec73deaa18"
     },
     {
       "path": "src/test/meglabit_mainnet_fixture.h",
