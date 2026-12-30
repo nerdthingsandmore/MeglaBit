@@ -52,7 +52,7 @@
     },
     {
       "path": ".github/workflows/public-site.yml",
-      "sha256": "3ca366140947258222f535e352b3baac5657408dfb2f6b020b6eb8c8ccfa62b7"
+      "sha256": "b0126b806a41f2914b2b7c59e12308751b275a2d39f388523905447eb9a6ce2e"
     },
     {
       "path": "CONTRIBUTING.md",

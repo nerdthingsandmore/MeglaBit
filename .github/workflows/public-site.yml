@@ -1,15 +1,7 @@
 name: Public site and developer examples
 on:
   push:
-    paths:
-      - 'web/**'
-      - 'contrib/meglabit/sdk/**'
-      - '.github/workflows/public-site.yml'
   pull_request:
-    paths:
-      - 'web/**'
-      - 'contrib/meglabit/sdk/**'
-      - '.github/workflows/public-site.yml'
   workflow_dispatch:
 permissions:
   contents: read
