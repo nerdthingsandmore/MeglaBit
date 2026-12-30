@@ -216,7 +216,7 @@
     },
     {
       "path": "src/test/meglabit_mainnet_factory.cpp",
-      "sha256": "bc118da5e7808be8df5f41b9c046d0d19690b3aa9c4f10b28270ef213d33c921"
+      "sha256": "8ccd6ea64157a96aa92d8ae86fb91ade69005eca464a4397bd66ed7ddfb9441b"
     },
     {
       "path": "src/test/meglabit_mainnet_fixture.h",

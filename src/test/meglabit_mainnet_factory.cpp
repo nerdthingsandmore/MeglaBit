@@ -35,6 +35,9 @@ const std::optional<megb::MainnetLaunchProfile> &megb::CompiledMainnetProfile() 
 void RestoreMainnetFixtureClock() {
     int64_t age = 300;
     if (const char *value = std::getenv("MEGB_TEST_FIXTURE_AGE")) {
+        // Interoperability tests need the real wall clock while retaining an
+        // explicitly historical genesis and a separate large tip-age policy.
+        if (!std::strcmp(value, "system")) { SetMockTime(0); return; }
         const char *end = value + std::strlen(value);
         const auto parsed = std::from_chars(value, end, age);
         if (parsed.ec != std::errc() || parsed.ptr != end || age < 0 || age > 7*86400) {
