@@ -4,6 +4,7 @@
 #include <crypto/common.h>
 #include <univalue.h>
 #include <util/strencodings.h>
+#include <util/system.h>
 #include <algorithm>
 #include <cstdio>
 #include <cstring>

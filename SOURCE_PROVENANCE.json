@@ -140,7 +140,7 @@
     },
     {
       "path": "src/CMakeLists.txt",
-      "sha256": "ef974439ec057c156a1b6ae3c8aa964e320c84f149934a38e6720f55abbb63d5"
+      "sha256": "3baaef89efe65ec17168d7c60fef4f309b9ffb4ad9da44979293f710b127742a"
     },
     {
       "path": "src/bitcoind.cpp",
@@ -184,7 +184,7 @@
     },
     {
       "path": "src/meglabit_mainnet_proof.cpp",
-      "sha256": "bc8d88a625eac98b8896ffa1daa03f6ed23694afd7b8caed32957f47a56beb62"
+      "sha256": "6f46605aa163150ebbd93489c318c346f319aa2e4b03f8fc970d71aebd4d82a4"
     },
     {
       "path": "src/meglabit_mainnet_release.cpp",
