@@ -5,9 +5,10 @@ tests|done|Run the baseline test suite|All 191 upstream functional tests passed 
 ipv6|done|Repeat IPv6 binding tests|All eight binding checks passed across both Linux builds. The tests used an isolated network. Public IPv6 reachability remains unverified.
 provenance|done|Verify upstream provenance|Two release signatures verified. Rebuilding the BCHN v29.2.0 source archive from the pinned revision reproduced it byte for byte.
 isolation|done|Separate the development network|Tests rejected incompatible network messages and data directories.
+mainnetimpl|doing|Implement and verify production mainnet|Candidate startup and gateway passed private checks, including delayed arrival, direct miner payouts and restricted RPC. Production rollout and hardware acceptance remain open. Mainnet is not live.
 local|done|Confirm a two-node payment|Two nodes mined 102 test blocks and retained the payment and balance after restart.
 # Monetary rules and addresses
-spec|waiting|Finalize the chain specification|The development rules passed 59,196 native checks, including adaptive block size limits. Final mining parameters and independent consensus review are outstanding.
+spec|waiting|Finalize the chain specification|Confirmed MEGB economics are recorded. Production genesis, work targets, ASERT half-life and activation settings remain incomplete; development-only tests do not establish mainnet readiness.
 rewards|done|Test block rewards|Genesis pays zero. The first rewarded block pays 25 MEGB and the subsidy halves every 420,000 blocks.
 supply|done|Check the supply limit|Boundary tests and an independent calculation verified scheduled issuance below 21 million MEGB.
 invalid|done|Reject invalid rewards|Three private nodes rejected a reward one atomic unit above the subsidy plus fees. Leaving one unit unclaimed reduced issuance by exactly one unit.
@@ -15,7 +16,7 @@ addresses|done|Test address separation|In two private trials, the wallet blocked
 encoding|done|Review production wallet formats|The approved wallet policy uses full CashAddr addresses and native encrypted backups. Legacy formats are for tests only. Third-party key exchange is deferred.
 difficulty|done|Compare difficulty calculations|The difficulty adjustment code passed 14,000 reference cases and 15,105 additional comparisons.
 forkchoice|done|Test how nodes choose between competing chains|Five private tests covered competing branches and equal work. After a restart, the wallet and explorer agreed on which payment survived a chain change.
-target|waiting|Choose production mining settings|Nine simulated scenarios tested how delays and outages affect the first block. Final settings need measured mining capacity and an approved wait limit.
+target|waiting|Choose production mining settings|Production mainnet has been requested. Committed mining capacity, initial work targets, ASERT half-life and the acceptable first-block wait remain unresolved.
 # Genesis and fair start
 historical|done|Verify historical randomness|The proof verifier accepted the reference round and rejected six invalid cases.
 startup|done|Test proof checks at startup|The offline checks rejected missing or invalid proofs before startup and required the proof again after a restart.
@@ -27,7 +28,7 @@ cold|waiting|Test production-style startup|Offline trials verified the first job
 inventory|done|Verify the three staging hosts|New Jersey, Europe and Singapore were checked before deployment.
 nodes|done|Deploy wallet-free regional nodes|All three regions run the same private test build with isolated service accounts.
 links|done|Connect the regional peers|Three fresh nodes using the current Ubuntu package each synced through one private regional route. All matched block 109 and the unspent outputs.
-regional|done|Verify regional transaction relay|All three nodes received the payment and confirmed it in block 102.
+regional|done|Verify regional transaction relay|All three private staging nodes passed fresh full chain and UTXO agreement, service checks and live peer responses. Existing data connections remained attached after the check. This does not establish independent public participation.
 restart|done|Test service recovery|Europe and Singapore caught up after separate restarts. New Jersey reconnected to both regions.
 direct|skipped|Connect Europe directly to Singapore|Deferred for now. Testing currently uses New Jersey as the hub.
 provider|done|Simulate loss of a region|We isolated Singapore and Europe separately. Each missed one test block and caught up automatically. New Jersey stayed online.
@@ -48,7 +49,7 @@ reorg|done|Recover a payment after a chain change|The payment returned to pendin
 conflict|done|Handle conflicting payments|When a different spend won, both wallets marked the original payment as conflicted and removed the invalid credit.
 platforms|done|Approve supported platforms|Ubuntu 24.04 x86-64 is the approved initial target for the node and desktop wallet. Native Windows and macOS releases are deferred.
 # Explorer and website
-website|done|Publish the project website|Detailed public tester and miner guides are linked from the homepage, with commands, labelled mining screenshots, checklists and report instructions. Local source testing is open; public networks, mining and binary installers remain closed.
+website|done|Publish the project website|Public guides, downloads and QA reports are live. Header navigation is streamlined and verified on mobile and desktop, with the Menu, Share and Network status actions available.
 regionalmap|done|Show the staging network on the homepage|Both maps show New Jersey, Europe and Singapore. Their markers pulse briefly and respect reduced motion. The maps remain usable without JavaScript.
 tracker|done|Publish the project tracker|Roadmap publishing preserves the previous page after failed or incomplete updates. Snapshot-checked saves also reject stale drafts to preserve concurrent changes.
 index|done|Index blocks and transactions|The private index matched the source node even when a payment spent an output listed later in the same block. Checks detected a missing block and a one-unit error.
@@ -60,14 +61,14 @@ scope|done|Choose the public explorer scope|The approved read-only explorer cove
 explorertls|done|Test private explorer recovery over HTTPS|Four local clients completed 128 reads across eight routes. The explorer hid outdated balances and recovered after a restart in this private trial.
 explorerhardware|done|Verify explorer history from hardware-mined blocks|The explorer matched 605 blocks, 48 recorded payments and balances at 54 addresses. It withheld stale results during rollback and recovered after the original chain returned.
 explorerindexload|done|Test explorer reads while the index rebuilds|Two private trials completed 256 HTTPS reads and withheld 192 during index recovery. Both recovered indexes matched a full rebuild.
-publicexplorer|pending|Publish the public explorer|Private load and index recovery checks passed. Hosting approval and outside checks of search and recovery are still pending.
+publicexplorer|pending|Publish the public explorer|Private read-only explorer load and recovery checks passed. Public hosting approval and independent search and recovery checks are still required before publication.
 # Mining and pool integration
 template|done|Validate software mining jobs|Four private nodes agreed on a block containing two transfers. The reward matched the subsidy plus both fees.
 poolrpc|done|Test restricted mining access|Wallet-free nodes served mining jobs and accepted valid blocks with restricted credentials. Invalid credentials and unrelated methods were refused.
 minerrpcfailover|done|Verify mining node failover|The rented miner kept working after the primary mining node stopped. Two validators confirmed blocks from the backup, and private checks refused foreign networks.
 pool|skipped|Confirm NerdPool participation|Coordination is deferred. Operator agreement, a test endpoint and payout terms remain outstanding.
 asic|done|Connect a physical SHA-256d miner|Rented SHA256 hardware connected and submitted accepted shares. The rental path is verified; Nano 3S testing remains deferred.
-gateway|done|Test the mining gateway|Direct miner version negotiation and real rented shares passed on the corrected gateway. Both nodes verified the resulting blocks.
+gateway|done|Test the mining gateway|Private ASIC and failover tests passed. The production-gateway candidate passed isolated payout and backend-identity checks; it is not publicly deployed.
 minerdifficulty|done|Check adjustable mining share difficulty|Rented hardware adjusted its share difficulty automatically and continued submitting accepted work. Two private nodes confirmed blocks after the change.
 gatewaypayment|done|Spend a private gateway reward|Hardware rewards matured and funded a payment and recipient return confirmed by three private nodes. Fee accounting and encrypted backup recovery passed.
 block|done|Confirm a hardware-mined test block|Rented hardware produced verified blocks and confirmed two test transfers. Both mining nodes matched block hashes and rewards.
@@ -94,7 +95,7 @@ profile|waiting|Freeze the testnet identity|MeglaBit Testnet and the meglabittes
 testnetpackageguard|done|Verify testnet startup checks on private Ubuntu packages|The portable daemon, client and desktop wallet refused 27 unsupported starts. RPC and CLI trials rejected wrong-network payments and retained a valid regtest payment after restart.
 bootstrap|waiting|Test peer discovery|Twelve fresh clients synced through three private regions. Public discovery needs an approved testnet and outside testers.
 external|waiting|Verify outside participation|Independent testers need access to the test network to compare the chain and confirm restored-wallet payments.
-publictest|pending|Open the public testnet|Publish verified software, connection instructions and a support route.
+publictest|pending|Open the public testnet|Open the connected testnet after network approval, independent software acceptance and publication of connection and support instructions. Local source testing is available now.
 soak|doing|Observe sustained operation|A bounded private 24-hour payment and restart trial is running on disposable data. Public sustained testing still requires an approved testnet, independent operators and hardware miners.
 packagesoak|done|Run sustained payments on the current private packages|The portable wallet confirmed 360 payments and retained pending work through six relay restarts. Full regression and abrupt wallet and relay recovery checks passed.
 # Release and launch rehearsal
@@ -115,13 +116,13 @@ mirrors|waiting|Verify primary and backup downloads|Private tests rejected four 
 guide|waiting|Publish launch documentation|The launch guide covers networks, software, payments, backups and mining. Final installation and connection steps need signed software, public peers and a support route.
 # Mainnet and handover
 decision|waiting|Approve the launch window|Final consensus settings, mining readiness and the public proof round require approval. No launch date is set.
-commitment|pending|Publish the signed commitment|Publish canonical launch inputs before the selected randomness round.
-start|pending|Verify mainnet genesis|Independent operators must agree on the proof and resulting genesis before public startup.
-first|pending|Confirm the first rewarded block|Verify the block, reward and peer agreement on the public network.
-post|pending|Monitor the public launch|Check block production, transaction relay, explorer updates and wallet behavior.
+commitment|pending|Publish the signed commitment|Publish canonical launch inputs before an approved future proof round, after software acceptance and owner signing are ready. No public commitment has been published.
+start|pending|Verify mainnet genesis|Verify public genesis after the signed commitment, agreed proof and independent reconstruction are available. Local and historical trials do not establish public startup.
+first|pending|Confirm the first rewarded block|Confirm the first rewarded block after approved public startup, with physical mining and independent peer agreement on the block and reward.
+post|pending|Monitor the public launch|Begin after the approved public launch; verify block production, transaction relay, explorer and wallet behavior with independent monitoring.
 handover|waiting|Complete operator handover|The current completion handoff and verified source and testing records are packaged. Owner access, support coverage and independent launch acceptance remain outstanding.
 ubuntupatchrecheck|done|Automate Ubuntu runtime patch rechecks|The offline command reproduced the recorded patch results and both controls. Input checks and command failure cases passed. Qt remediation and independent release acceptance remain waiting.
 ubuntucvecoverage|done|Assess runtime CVE feed coverage|One library matched two notices needing evaluation. Twenty-two runtime entries have no matching CVE rules. Component review and release acceptance remain open.
 # GitHub and local testing
-githubprep|done|Prepare a GitHub prerelease|The public default includes website sources and developer examples. Node, vendor and website CI passed. Three required checks validate changes; signing and connected-network acceptance remain open.
-publictestprep|done|Publish local testing instructions|Public source and developer examples passed 88 quick checks, 17 functional scenarios and payment and encrypted recovery at 103. Anonymous API and download checks passed. Connected testnet access remains closed.
+githubprep|done|Prepare a GitHub prerelease|Public source includes the complete download section and shareable QA snapshots. Required review and default-branch checks passed. The existing unsigned source release links all public resources; signed software and connected networks remain separate steps.
+publictestprep|done|Publish local testing instructions|The public download entry point, complete Ubuntu walkthrough, developer examples and shareable QA reports are published. Anonymous access, exact report bytes, read-only routes and mobile checks passed. Connected public testnet access remains closed.

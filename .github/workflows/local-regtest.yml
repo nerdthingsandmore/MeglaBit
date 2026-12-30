@@ -20,7 +20,7 @@ jobs:
       - name: Install Ubuntu build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake ninja-build git pkg-config python3 python3-cryptography libboost-chrono-dev libboost-filesystem-dev libboost-test-dev libboost-thread-dev libssl-dev libgmp-dev zlib1g-dev libdb5.3++-dev
+          sudo apt-get install -y build-essential cmake ninja-build git pkg-config python3 python3-cryptography libboost-chrono-dev libboost-filesystem-dev libboost-test-dev libboost-thread-dev libssl-dev libgmp-dev zlib1g-dev libdb5.3++-dev autoconf automake libtool libzmq3-dev
       - name: Verify canonical source coverage
         run: |
           python3 -IB contrib/meglabit/verify_source.py
@@ -51,6 +51,21 @@ jobs:
             ip link set lo up
             exec runuser -u "$1" -- python3 -IB "$2" --build "$3" --work "$4"
           ' _ "$(id -un)" "$GITHUB_WORKSPACE/contrib/meglabit/public-testing/mainnet_startup.py" "$RUNNER_TEMP/meglabit-preview-build" "$RUNNER_TEMP/meglabit-mainnet-startup-fixture"
+      - name: Check out the pinned gateway source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: cashstratum/cashstratum
+          ref: 6ff40293a0aa6c80da50942aece7c931e5e90aad
+          path: gateway-upstream
+          persist-credentials: false
+      - name: Build and test the candidate public gateway
+        run: |
+          python3 -IB contrib/meglabit/mining/build_gateway.py --source-checkout "$GITHUB_WORKSPACE/gateway-upstream" --work "$RUNNER_TEMP/meglabit-gateway-build"
+          sudo -n unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- python3 -IB "$2" --build "$3" --gateway "$4" --work "$5"
+          ' _ "$(id -un)" "$GITHUB_WORKSPACE/contrib/meglabit/mining/mainnet_gateway.py" "$RUNNER_TEMP/meglabit-preview-build" "$RUNNER_TEMP/meglabit-gateway-build/build/src/ckpool" "$RUNNER_TEMP/meglabit-gateway-interop"
       - name: Exercise local payments and encrypted recovery
         run: python3 -IB contrib/meglabit/public-testing/smoke.py --build "$RUNNER_TEMP/meglabit-preview-build" --work "$RUNNER_TEMP/meglabit-demo-trial"
   libevent:

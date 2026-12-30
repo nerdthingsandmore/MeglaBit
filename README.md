@@ -12,6 +12,11 @@ stop startup. The ordinary payment trial verifies successful cookie authenticati
 
 Public resources: [downloads](https://meglabit.org/downloads), [tester guide](https://meglabit.org/testing), [miner guide](https://meglabit.org/mining) and [dated QA results](https://meglabit.org/reports/qa-20261230-v1.txt). Source and local testing are open; a connected public testnet, public mining and signed binary installers are separate release steps.
 
+Candidate mainnet startup, delayed-bootstrap and address-based gateway code is
+under review on this engineering branch. Its private fixture checks do not enable
+the production network. See [the gateway preparation notes](contrib/meglabit/mining/README.md)
+and [the profile specification](doc/meglabit/mainnet-profile.md).
+
 ## Build and test
 
 Use **Ubuntu 24.04 x86-64** with a regular user account. Allow about 4 GiB of

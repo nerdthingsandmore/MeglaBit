@@ -48,7 +48,7 @@
     },
     {
       "path": ".github/workflows/local-regtest.yml",
-      "sha256": "362ca03834f6539dcc45ef1901c6ba41cd89984ba31c32ad266cae48656c6852"
+      "sha256": "6036f60df0deda6436d3f552e8a51f3c9bf971a9312555cecb7f446d4ee40582"
     },
     {
       "path": ".github/workflows/public-site.yml",
@@ -64,7 +64,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "596e947156c30657a40682c8b39e6dc38af770b4742a98db6b2cef0663edb9eb"
+      "sha256": "027281da32297c7565e8938718151f289511d60a17d98e55ef85ee895c9aced6"
     },
     {
       "path": "SECURITY.md",
@@ -73,6 +73,30 @@
     {
       "path": "contrib/meglabit/check_qa.py",
       "sha256": "b985dcfaa49fa093f93e3b7f609036ce5b03794046ffbc1f57ab21a8e78bec0d"
+    },
+    {
+      "path": "contrib/meglabit/mining/COPYING.cashstratum",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "contrib/meglabit/mining/README.md",
+      "sha256": "e8e4ac509a546b9619a7f9958d08a1e474c951e6ecca1ebc901b8c599c3595c9"
+    },
+    {
+      "path": "contrib/meglabit/mining/build_gateway.py",
+      "sha256": "1a14f8eb2fc86156f8cd31fbbb9d3aa9922cabc5434ba3582873e64e82a7ab5b"
+    },
+    {
+      "path": "contrib/meglabit/mining/cashstratum-mainnet.patch",
+      "sha256": "063c5380686461c314a2d519fafe1aad2189b3694f2dd693b960f37890fb2aa3"
+    },
+    {
+      "path": "contrib/meglabit/mining/gateway-source.json",
+      "sha256": "ac021f51519abf5f1615062c67f4f1644ba4235834daf68e9b025e00e8b02307"
+    },
+    {
+      "path": "contrib/meglabit/mining/mainnet_gateway.py",
+      "sha256": "9fed7a6d7d5fe3541fc9ee87cd4324db8968677c2abc34de23bf3cd402647299"
     },
     {
       "path": "contrib/meglabit/public-testing/blst.py",
@@ -244,7 +268,7 @@
     },
     {
       "path": "web/build.py",
-      "sha256": "f3f41ccd56e69d100053b067793dbeaed4d71ee8f74826f1fa53f6d4f743180a"
+      "sha256": "4072b896f78fbaa2eb891ce16e7b46582dfd579dd354bb865be3f93ce9e493da"
     },
     {
       "path": "web/check_stars.py",
@@ -364,7 +388,7 @@
     },
     {
       "path": "web/roadmap.tsv",
-      "sha256": "3136c27d969349f75fd7b66244547a0a0609b79571a430cfb13a999427dac0e7"
+      "sha256": "e51a602b72d6330f2aff94805a0cd4ec5a98f0652e0ade6d029e14ff06aff581"
     },
     {
       "path": "web/robots.txt",

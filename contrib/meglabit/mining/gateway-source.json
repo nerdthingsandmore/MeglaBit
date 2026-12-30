@@ -1,0 +1,11 @@
+{
+  "schema": "meglabit-gateway-source-v1",
+  "upstream_url": "https://github.com/cashstratum/cashstratum",
+  "upstream_commit": "6ff40293a0aa6c80da50942aece7c931e5e90aad",
+  "upstream_license": "GPL-3.0-or-later",
+  "patch_sha256": "063c5380686461c314a2d519fafe1aad2189b3694f2dd693b960f37890fb2aa3",
+  "scope": "Candidate address-based solo gateway; no production profile or operational configuration included",
+  "stratum_v1": true,
+  "stratum_v2": false,
+  "mainnet_live": false
+}
