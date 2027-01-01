@@ -23,6 +23,7 @@
 """
 
 import binascii
+import argparse
 import asyncio
 import zmq
 import zmq.asyncio
@@ -34,12 +35,8 @@ if not (sys.version_info.major >= 3 and sys.version_info.minor >= 5):
     print("This example only works with Python 3.5 and greater")
     sys.exit(1)
 
-port = 28332
-ip = "172.31.9.161"
-
-
 class ZMQHandler():
-    def __init__(self):
+    def __init__(self, endpoint):
         self.loop = asyncio.get_event_loop()
         self.zmqContext = zmq.asyncio.Context()
 
@@ -48,7 +45,7 @@ class ZMQHandler():
         self.zmqSubSocket.setsockopt_string(zmq.SUBSCRIBE, "hashtx")
         self.zmqSubSocket.setsockopt_string(zmq.SUBSCRIBE, "rawblock")
         self.zmqSubSocket.setsockopt_string(zmq.SUBSCRIBE, "rawtx")
-        self.zmqSubSocket.connect(f"tcp://{ip}:{port}")
+        self.zmqSubSocket.connect(endpoint)
 
     async def handle(self):
         msg = await self.zmqSubSocket.recv_multipart()
@@ -83,5 +80,8 @@ class ZMQHandler():
         self.zmqContext.destroy()
 
 
-daemon = ZMQHandler()
-daemon.start()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Subscribe to node block and transaction notifications.')
+    parser.add_argument('--endpoint', default='tcp://127.0.0.1:28332')
+    daemon = ZMQHandler(parser.parse_args().endpoint)
+    daemon.start()

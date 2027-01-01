@@ -1,7 +1,18 @@
 #!/bin/bash
 set -euo pipefail
 test "$(id -u)" -ne 0
-test "$#" -eq 1 || { echo 'Usage: build.sh NEW_BUILD_DIRECTORY' >&2; exit 2; }
+if [[ $# -lt 1 || $# -gt 2 || ($# -eq 2 && $2 != --with-zmq) ]]; then
+  echo 'Usage: build.sh NEW_BUILD_DIRECTORY [--with-zmq]' >&2
+  exit 2
+fi
+build_zmq=OFF
+if [[ ${2:-} == --with-zmq ]]; then
+  pkg-config --exists libzmq || {
+    echo 'ZeroMQ build requires pkg-config and libzmq3-dev on Ubuntu.' >&2
+    exit 1
+  }
+  build_zmq=ON
+fi
 source_dir=$(realpath "$(dirname "$0")/../../..")
 output=$(realpath -m -- "$1")
 test ! -e "$output"
@@ -26,7 +37,7 @@ export CMAKE_PREFIX_PATH="$output/libevent/prefix${CMAKE_PREFIX_PATH:+:$CMAKE_PR
 export PKG_CONFIG_PATH="$output/libevent/prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 cmake -S "$source_dir" -B "$output" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS_RELEASE=-O1 -DCMAKE_CXX_FLAGS_RELEASE=-O1 \
-  -DBUILD_BITCOIN_QT=OFF -DBUILD_BITCOIN_WALLET=ON -DBUILD_BITCOIN_ZMQ=OFF \
+  -DBUILD_BITCOIN_QT=OFF -DBUILD_BITCOIN_WALLET=ON -DBUILD_BITCOIN_ZMQ="$build_zmq" \
   -DENABLE_UPNP=OFF -DENABLE_NATPMP=OFF -DENABLE_QRCODE=OFF \
   -DENABLE_HARDENING=ON -DENABLE_MAN=OFF -DENABLE_TEST=ON \
   -DMEGB_BLST_DIR="$output/blst/blst-e7f90de551e8df682f3cc99067d204d8b90d27ad" \
@@ -54,3 +65,11 @@ for program in sys.argv[1:]:
     if re.search(r'Shared library:\s+\[libevent',dynamic):
         raise SystemExit('Unexpected system libevent dependency: '+program)
 PY
+if [[ "$build_zmq" == ON ]]; then
+  # Check the daemon itself. CMake can disable optional components during discovery.
+  daemon_help=$("$output/src/meglabitd" -help)
+  if [[ "$daemon_help" != *-zmqpubhashblock* ]]; then
+    echo 'The built daemon does not advertise ZeroMQ support.' >&2
+    exit 1
+  fi
+fi

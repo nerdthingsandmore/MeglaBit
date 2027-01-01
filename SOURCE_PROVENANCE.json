@@ -52,7 +52,7 @@
     },
     {
       "path": ".github/workflows/local-regtest.yml",
-      "sha256": "6036f60df0deda6436d3f552e8a51f3c9bf971a9312555cecb7f446d4ee40582"
+      "sha256": "f9c693495aed86eac8e7efd630406b8d348904b672251f735513a23213f12861"
     },
     {
       "path": ".github/workflows/public-site.yml",
@@ -107,12 +107,16 @@
       "sha256": "9fed7a6d7d5fe3541fc9ee87cd4324db8968677c2abc34de23bf3cd402647299"
     },
     {
+      "path": "contrib/meglabit/public-testing/ZEROMQ.md",
+      "sha256": "49901079ced12b8d2da33d4b5d2b4c8efef1bbd0b3d04c96eb959bd708b727e4"
+    },
+    {
       "path": "contrib/meglabit/public-testing/blst.py",
       "sha256": "54d39a36e0d1ad84729f4ce42a24557a7fa565c0965709f84c82085ff15277c9"
     },
     {
       "path": "contrib/meglabit/public-testing/build.sh",
-      "sha256": "645fa8d064dd34a84d2050444cbe247234076433806df908ea4e136e57537ce6"
+      "sha256": "09ae1c27379b17e3551f57850fc2eb0e50f04c66f4231c37e8bbf730a7484237"
     },
     {
       "path": "contrib/meglabit/public-testing/mainnet_startup.py",
@@ -149,6 +153,10 @@
     {
       "path": "contrib/meglabit/verify_source.py",
       "sha256": "0f68924945853a26b5022cdbaf5fe704bf6909ccb1d3c8d7b146dea1be08c5c0"
+    },
+    {
+      "path": "contrib/zmq/zmq_sub.py",
+      "sha256": "917b5a2cf0d70da58271331c740a0053cf13d95e4731c4a46b06cc312f1a9c95"
     },
     {
       "path": "doc/dependencies.md",
