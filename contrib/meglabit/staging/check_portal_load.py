@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from index import mark_synchronized
-from history import GENESIS, History, Observation, address_for
+from history import GENESIS, REGTEST, History, Observation, address_for
 from portal import Portal
 
 
@@ -30,11 +30,11 @@ def key(kind, height, position=0):
     return sha256(f"{kind}-{height}-{position}".encode('ascii')).hexdigest()
 
 
-def fixture(path, *, replaced=False):
+def fixture(path, *, replaced=False, network=REGTEST):
     """Populate read tables directly. Synthetic rows exercise queries, not block validation."""
-    with closing(History(path).db) as db, db:
+    with closing(History(path, network=network).db) as db, db:
         for h in range(1001):
-            digest = key('block', h) if h else GENESIS
+            digest = key('block', h) if h else network.genesis
             if replaced and h == 1000:
                 digest = key('alternate', h)
             db.execute('INSERT INTO blocks VALUES(?,?,?)', (h, digest, 1_600_000_000+h*300))
@@ -67,9 +67,9 @@ def request(port, path, expected=200):
         return json.loads(response.read())
 
 
-def cases():
+def cases(network=REGTEST):
     block, tx = key('block', 1000), key('tx', 1000, 55)
-    activity = '/v1/addresses/' + quote(address_for(DEST), safe='')
+    activity = '/v1/addresses/' + quote(address_for(DEST, network), safe='')
     return [
         ('/v1/tip', lambda d: d['ready'] and d['hash'] == d['indexed_hash'] == block),
         ('/v1/blocks', lambda d: d['items'][0]['hash'] == block and len(d['items']) == 20),
@@ -83,8 +83,8 @@ def cases():
 
 
 @contextmanager
-def serving(path, observe, *, port=0):
-    with Portal(path, observe, port=port) as server:
+def serving(path, observe, *, port=0, network=REGTEST):
+    with Portal(path, observe, port=port, network=network) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -95,9 +95,9 @@ def serving(path, observe, *, port=0):
             assert not thread.is_alive()
 
 
-def workload(fetch, set_fresh, server):
+def workload(fetch, set_fresh, server, network=REGTEST):
     """Identical HTTP and HTTPS clients, request order, rate and assertions."""
-    routes = cases()
+    routes = cases(network)
     gate = Barrier(WORKERS, timeout=10)
 
     def measure(i):

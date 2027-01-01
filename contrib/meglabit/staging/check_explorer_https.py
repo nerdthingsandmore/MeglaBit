@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_portal_load import AMOUNT, DEST, cases, fixture, key, serving, workload
 from index import mark_synchronized
-from history import GENESIS, Observation, address_for, cashaddr, read
+from history import REGTEST, Observation, address_for, cashaddr, read
 
 HOST = '127.0.0.1'
 OLD = key('block', 1000)
@@ -131,12 +131,13 @@ def proxy(folder, backend):
 
 class Source:
     """Change only the trusted observation seen by the disposable read adapter."""
-    def __init__(self):
+    def __init__(self, network=REGTEST):
         self.tip = OLD
         self.fresh = True
+        self.network = network
 
     def observe(self):
-        return Observation(GENESIS, 1000, self.tip, int(time.time()) if self.fresh else 0, frozenset())
+        return Observation(self.network.genesis, 1000, self.tip, int(time.time()) if self.fresh else 0, frozenset())
 
     def update(self, fresh):
         self.fresh = fresh
@@ -175,10 +176,10 @@ def replacement(path, source, fetch):
                    (MOVED, UNIT, '76a914'+key('script',1000,55)[:40]+'88ac'))
         db.execute('INSERT INTO spends VALUES(?,0,?,0)', (MOVED,key('tx',1000,54)))
         # Readers can only see the last commit. Stop showing figures as soon as the node moves.
-        for route, check in cases():
+        for route, check in cases(source.network):
             assert check(fetch(route)), route
         source.tip = NEW
-        for route,_ in cases():
+        for route,_ in cases(source.network):
             result = fetch(route,503)
             assert not {'balance_atomic','items','inputs','outputs'} & result.keys()
         assert fetch('/readyz',503)['ready'] is False
@@ -187,8 +188,9 @@ def replacement(path, source, fetch):
     assert fetch('/v1/tip')['indexed_hash'] == NEW
     assert fetch('/v1/transactions/'+PAID)['status'] == 'orphaned'
     assert fetch('/v1/transactions/'+MOVED)['status'] == 'confirmed'
-    assert fetch(ACTIVITY)['balance_atomic'] == str(899*UNIT)
-    for route in ('/v1/blocks','/v1/transactions','/v1/blocks/1000',ACTIVITY):
+    activity = '/v1/addresses/'+quote(address_for(DEST, source.network),safe='')
+    assert fetch(activity)['balance_atomic'] == str(899*UNIT)
+    for route in ('/v1/blocks','/v1/transactions','/v1/blocks/1000',activity):
         assert fetch(route+'?limit=10&offset=10&tip='+OLD,409) == {'error':'chain changed'}
     fetch('/v1/blocks/'+OLD,404)
 
@@ -199,10 +201,11 @@ def fingerprint(path):
 
 
 def compare(db, fresh, source, fetch):
+    activity = '/v1/addresses/'+quote(address_for(DEST, source.network),safe='')
     routes=['/v1/blocks','/v1/blocks/'+NEW,'/v1/blocks/1000?offset=50',
-            '/v1/transactions','/v1/transactions/'+MOVED,ACTIVITY, ACTIVITY+'?offset=880&tip='+NEW]
+            '/v1/transactions','/v1/transactions/'+MOVED,activity, activity+'?offset=880&tip='+NEW]
     for route in routes:
-        status, expected = read(fresh,source.observe(),route)
+        status, expected = read(fresh,source.observe(),route,network=source.network)
         assert status == 200 and expected == fetch(route)
     with closing(sqlite3.connect(db)) as conn:
         assert conn.execute('PRAGMA integrity_check').fetchone() == ('ok',)

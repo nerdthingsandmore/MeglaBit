@@ -160,7 +160,23 @@
     },
     {
       "path": "contrib/meglabit/staging/MAINNET_EXPLORER_PREFLIGHT.md",
-      "sha256": "031f530c4abbd0fedc56f81fa20e449fe0dc1c0fa29fa8319bf796d8f29e4509"
+      "sha256": "98cf7ea036bf161130bd0a188204c8e2c1c454ffe117bb6459ee72ab52c049f5"
+    },
+    {
+      "path": "contrib/meglabit/staging/check_explorer_https.py",
+      "sha256": "061287cf03400dddf3aa0181d82b90bbc80e11b6855d76a798af97e0f00dea99"
+    },
+    {
+      "path": "contrib/meglabit/staging/check_mainnet_explorer_https.py",
+      "sha256": "a1d817f9746dda713abff3f37c30cf855b0ad0df629f92c65d3cf5ea033262bd"
+    },
+    {
+      "path": "contrib/meglabit/staging/check_portal_load.py",
+      "sha256": "08708b92f2c49f041ba2695135ecb0ad4459ef4404afb8204e4dc55a0b3344d9"
+    },
+    {
+      "path": "contrib/meglabit/staging/explorer-trial.conf",
+      "sha256": "92810ee56c44abbd8038afdd4be835318354afa86d90c7796fd992c5134ac10b"
     },
     {
       "path": "contrib/meglabit/staging/history.py",
