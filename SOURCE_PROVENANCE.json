@@ -107,6 +107,10 @@
       "sha256": "9fed7a6d7d5fe3541fc9ee87cd4324db8968677c2abc34de23bf3cd402647299"
     },
     {
+      "path": "contrib/meglabit/public-testing/TESTNET_PREFLIGHT.md",
+      "sha256": "e21e3185b1663d5a6729d8ecb2d317fc318ee4d8b36d1dfe4d46a66079557310"
+    },
+    {
       "path": "contrib/meglabit/public-testing/ZEROMQ.md",
       "sha256": "49901079ced12b8d2da33d4b5d2b4c8efef1bbd0b3d04c96eb959bd708b727e4"
     },
@@ -200,15 +204,15 @@
     },
     {
       "path": "src/chainparams.cpp",
-      "sha256": "e8dfc0a036f650de07c678772ce6106fb26b1d9d1ec94ee677701dc599518149"
+      "sha256": "72c477c57acdb77487e2ac5d2d1a0d4ec3739e54e6ef7ec6640df660d06c323e"
     },
     {
       "path": "src/chainparamsbase.cpp",
-      "sha256": "21fcd27a6d7dffead2682f0b4968b377bc729a416f04a2976f9ae2aee80d9fad"
+      "sha256": "9e2f8a9ebf7aa132e531378f43347dffb242c4224191eef6d9df6201bddec67a"
     },
     {
       "path": "src/chainparamsbase.h",
-      "sha256": "4ad3e5ae88252294e25abc9b66147b6f65dcf36cec778a33a1da9f9bb369f5ad"
+      "sha256": "89975c1606e1cc7af0b0c5dece034d73cfe98e2d88e657abb1b2231d3e2855ed"
     },
     {
       "path": "src/consensus/params.h",
@@ -247,6 +251,10 @@
       "sha256": "ba58406040d0c11f71cd3ca09ae699d2512559cd85e8e987874ed2c7eb05ee28"
     },
     {
+      "path": "src/qt/networkstyle.cpp",
+      "sha256": "5d08d3daea06569ebac7ee201b554012d4b708b5ecb0ed2d5b68c9a1bd25a3a8"
+    },
+    {
       "path": "src/rpc/blockchain.cpp",
       "sha256": "da69934d9d2bd58ca5391beeba2ad29811aae854025315e29a6a7452a95d370a"
     },
@@ -277,6 +285,10 @@
     {
       "path": "src/test/meglabit_tests.cpp",
       "sha256": "66672987bdf428439ea6b4d847da3dd54b79fd1510e11a851af8b89e0e01d175"
+    },
+    {
+      "path": "src/util/system.cpp",
+      "sha256": "8af576fddee4bbb4a48a12b41afc76f80305817bf495f5c00afb7a9dce568371"
     },
     {
       "path": "test/functional/feature_meglabit_regtest.py",

@@ -15,6 +15,7 @@
 #include <memory>
 
 const std::string CBaseChainParams::MAIN = "main";
+const std::string CBaseChainParams::MEGLABIT_TESTNET = "meglabittest";
 const std::string CBaseChainParams::TESTNET = "test";
 const std::string CBaseChainParams::TESTNET4 = "test4";
 const std::string CBaseChainParams::SCALENET = "scale";
@@ -22,6 +23,8 @@ const std::string CBaseChainParams::CHIPNET = "chip";
 const std::string CBaseChainParams::REGTEST = "regtest";
 
 void SetupChainParamsBaseOptions() {
+    gArgs.AddArg("-meglabit-testnet", "Use the separate MeglaBit Testnet candidate",
+                 ArgsManager::ALLOW_ANY, OptionsCategory::CHAINPARAMS);
     gArgs.AddArg("-regtest",
                  "Enter regression test mode, which uses a special chain in "
                  "which blocks can be solved instantly. This is intended for "
@@ -78,6 +81,9 @@ std::unique_ptr<CBaseChainParams> CreateInheritedBaseChainParams(const std::stri
 }
 
 std::unique_ptr<CBaseChainParams> CreateBaseChainParams(const std::string &chain) {
+    if (chain == CBaseChainParams::MEGLABIT_TESTNET) {
+        return std::make_unique<CBaseChainParams>("meglabittest", 19432, 19434);
+    }
     if (chain == CBaseChainParams::MAIN && megb::CompiledMainnetProfile()) {
         const auto &p = megb::CompiledMainnetProfile()->network;
         // Client metadata needs only bounded ports. Full consensus/network checks
@@ -90,7 +96,8 @@ std::unique_ptr<CBaseChainParams> CreateBaseChainParams(const std::string &chain
 }
 
 void SelectBaseParams(const std::string &chain) {
-    if (chain != CBaseChainParams::REGTEST && !(chain == CBaseChainParams::MAIN && megb::CompiledMainnetProfile())) {
+    if (chain != CBaseChainParams::REGTEST && chain != CBaseChainParams::MEGLABIT_TESTNET &&
+        !(chain == CBaseChainParams::MAIN && megb::CompiledMainnetProfile())) {
         throw std::runtime_error("MeglaBit development build supports only -regtest; mainnet and public testnet are not configured");
     }
     globalChainBaseParams = CreateBaseChainParams(chain);

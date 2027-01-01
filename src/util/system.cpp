@@ -407,7 +407,7 @@ std::set<std::string> ArgsManager::GetUnsuitableSectionOnlyArgs() const {
 const std::list<SectionInfo> ArgsManager::GetUnrecognizedSections() const {
     // Section names to be recognized in the config file.
     static const std::set<std::string> available_sections{
-        CBaseChainParams::REGTEST,
+        CBaseChainParams::REGTEST, CBaseChainParams::MEGLABIT_TESTNET,
         CBaseChainParams::TESTNET, CBaseChainParams::TESTNET4, CBaseChainParams::SCALENET, CBaseChainParams::CHIPNET,
         CBaseChainParams::MAIN};
 
@@ -1150,10 +1150,14 @@ std::string ArgsManager::GetChainName() const {
     bool fTestNet4 = ArgsManagerHelper::GetNetBoolArg(*this, "-testnet4");
     bool fScaleNet = ArgsManagerHelper::GetNetBoolArg(*this, "-scalenet");
     bool fChipNet = ArgsManagerHelper::GetNetBoolArg(*this, "-chipnet");
+    bool fMeglaBitTest = ArgsManagerHelper::GetNetBoolArg(*this, "-meglabit-testnet");
 
-    if (fTestNet + fTestNet4 + fScaleNet + fRegTest + fChipNet > 1) {
+    if (fTestNet + fTestNet4 + fScaleNet + fRegTest + fChipNet + fMeglaBitTest > 1) {
         throw std::runtime_error(
-            "Invalid combination of -regtest, -testnet, -testnet4, -scalenet, and -chipnet.");
+            "Invalid combination of -regtest, -testnet, -testnet4, -scalenet, -chipnet, and -meglabit-testnet.");
+    }
+    if (fMeglaBitTest) {
+        return CBaseChainParams::MEGLABIT_TESTNET;
     }
     if (fRegTest) {
         return CBaseChainParams::REGTEST;

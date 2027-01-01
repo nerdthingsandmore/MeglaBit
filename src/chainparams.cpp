@@ -1229,6 +1229,40 @@ public:
     }
 };
 
+class CMeglaBitTestNetParams final : public CRegTestParams {
+public:
+    CMeglaBitTestNetParams() {
+        strNetworkID = CBaseChainParams::MEGLABIT_TESTNET;
+        diskMagic = {{0xce,0x4d,0x47,0x54}};
+        netMagic = {{0xd7,0x4d,0x47,0x54}};
+        nDefaultPort = 19433;
+        cashaddrPrefix = "meglabittest";
+        base58Prefixes[PUBKEY_ADDRESS] = {66};
+        base58Prefixes[SCRIPT_ADDRESS] = {126};
+        base58Prefixes[SECRET_KEY] = {194};
+        base58Prefixes[EXT_PUBLIC_KEY] = {0x04,0x70,0xbc,0x11};
+        base58Prefixes[EXT_SECRET_KEY] = {0x04,0x70,0xbc,0x12};
+
+        // Testnet follows the production retarget policy with a separate
+        // first target. The easier limit is specific to the pinned genesis.
+        consensus.fPowNoRetargeting = false;
+        consensus.fPowAllowMinDifficultyBlocks = false;
+        consensus.powLimit = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.genesisPowLimit = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.nASERTHalfLife = 7200;
+        constexpr uint32_t genesisTime = 1798819200;
+        consensus.asertAnchorParams = Consensus::Params::ASERTAnchor{1, 0x1b019999, genesisTime};
+        genesis = CreateGenesisBlock("MeglaBit Testnet isolated candidate 2027-01-01",
+                                     CScript() << OP_RETURN, genesisTime, 0, 0x207fffff,
+                                     1, Amount::zero());
+        consensus.hashGenesisBlock = genesis.GetHash();
+        if (consensus.hashGenesisBlock != BlockHash::fromHex(
+                "0fcb8de9538b6ed92fb5bc9c794b392e9d762b7d3753e7fa714fd17755f62a36")) {
+            throw std::runtime_error("MeglaBit Testnet candidate genesis mismatch");
+        }
+        checkpointData = {{{0, consensus.hashGenesisBlock}}};
+    }
+};
 
 static std::unique_ptr<CChainParams> globalChainParams;
 
@@ -1266,6 +1300,9 @@ std::unique_ptr<CChainParams> CreateChainParams(const std::string &chain) {
     if (chain == CBaseChainParams::MAIN) {
         return std::make_unique<CMainParams>();
     }
+    if (chain == CBaseChainParams::MEGLABIT_TESTNET) {
+        return std::make_unique<CMeglaBitTestNetParams>();
+    }
 
     if (chain == CBaseChainParams::TESTNET) {
         return std::make_unique<CTestNetParams>();
@@ -1301,6 +1338,18 @@ void SelectParams(const std::string &network) {
         SelectBaseParams(network);
         globalChainParams = std::move(verified);
         return;
+    }
+    if (network == CBaseChainParams::MEGLABIT_TESTNET) {
+        gArgs.SelectConfigNetwork(network);
+        for (const char *arg : {"-walletdir", "-blocksdir", "-mocktime",
+                               "-axionactivationtime", "-upgrade9activationheight",
+                               "-upgrade10activationheight", "-upgrade11activationheight",
+                               "-upgrade12activationheight", "-upgrade2027activationtime",
+                               "-forceblocksize"}) {
+            if (gArgs.IsArgSet(arg)) {
+                throw std::runtime_error(strprintf("MeglaBit Testnet candidate rejects %s", arg));
+            }
+        }
     }
     SelectBaseParams(network);
     globalChainParams = CreateChainParams(network);

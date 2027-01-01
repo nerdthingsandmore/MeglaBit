@@ -23,7 +23,8 @@ static const struct {
                       {"test4",   QAPP_APP_NAME_TESTNET4, 300, QT_TRANSLATE_NOOP("SplashScreen", "[testnet4]")},
                       {"scale",   QAPP_APP_NAME_SCALENET, 240, QT_TRANSLATE_NOOP("SplashScreen", "[scalenet]")},
                       {"chip",    QAPP_APP_NAME_CHIPNET,   60, QT_TRANSLATE_NOOP("SplashScreen", "[chipnet]")},
-                      {"regtest", "MeglaBit-Qt-regtest", 0, "[REGTEST - TEST FUNDS ONLY]"                                   }};
+                      {"regtest", "MeglaBit-Qt-regtest", 0, "[REGTEST - TEST FUNDS ONLY]"                                   },
+                      {"meglabittest", "MeglaBit-Qt-testnet", 120, "[MEGLABIT TESTNET - TEST FUNDS ONLY]"                    }};
 static const unsigned network_styles_count =
     sizeof(network_styles) / sizeof(*network_styles);
 
