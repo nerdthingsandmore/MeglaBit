@@ -283,6 +283,10 @@
       "sha256": "748c65d9de9697ae6f23fd1ad6d6fa52b51262177d926b80431636ab69936935"
     },
     {
+      "path": "test/functional/interface_zmq.py",
+      "sha256": "e7eb530ba40eb79aaca2a69c5dae028c974be393be1b2ac4932827a0fdebf0e5"
+    },
+    {
       "path": "web/.gitignore",
       "sha256": "ea7cb8e0b7b65c53ed318fb71b3ee382d7aad032db63b57fb83d56be0a098fbe"
     },

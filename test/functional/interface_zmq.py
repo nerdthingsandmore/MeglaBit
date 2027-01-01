@@ -5,6 +5,7 @@
 """Test the ZMQ notification interface."""
 import struct
 from io import BytesIO
+from time import sleep
 
 from test_framework.blocktools import create_raw_transaction
 from test_framework.test_framework import BitcoinTestFramework
@@ -21,7 +22,7 @@ ADDRESS = "tcp://127.0.0.1:28332"
 
 class ZMQSubscriber:
     def __init__(self, socket, topic):
-        self.sequence = 0
+        self.sequence = None
         self.socket = socket
         self.topic = topic
 
@@ -33,14 +34,17 @@ class ZMQSubscriber:
         # Topic should match the subscriber topic.
         assert_equal(topic, self.topic)
         # Sequence should be incremental.
-        assert_equal(struct.unpack('<I', seq)[-1], self.sequence)
-        self.sequence += 1
+        sequence, = struct.unpack('<I', seq)
+        if self.sequence is not None:
+            assert_equal(sequence, self.sequence)
+        self.sequence = sequence + 1
         return body
 
 
 class ZMQTest (BitcoinTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
+        self.setup_clean_chain = True
 
     def skip_test_if_missing_module(self):
         self.skip_if_no_py3_zmq()
@@ -50,27 +54,28 @@ class ZMQTest (BitcoinTestFramework):
     def setup_nodes(self):
         import zmq
 
-        # Initialize ZMQ context and socket.
-        # All messages are received in the same socket which means that this
-        # test fails if the publishing order changes.
-        # Note that the publishing order is not defined in the documentation and
-        # is subject to change.
+        # Check order and sequence within each topic. The order between
+        # different topics is not part of the notification interface.
         self.zmq_context = zmq.Context()
-        socket = self.zmq_context.socket(zmq.SUB)
-        socket.set(zmq.RCVTIMEO, 60000)
-        socket.connect(ADDRESS)
 
-        # Subscribe to all available topics.
-        self.hashblock = ZMQSubscriber(socket, b"hashblock")
-        self.hashtx = ZMQSubscriber(socket, b"hashtx")
-        self.rawblock = ZMQSubscriber(socket, b"rawblock")
-        self.rawtx = ZMQSubscriber(socket, b"rawtx")
-        self.hashds = ZMQSubscriber(socket, b"hashds")
-        self.rawds = ZMQSubscriber(socket, b"rawds")
+        def subscribe(topic):
+            socket = self.zmq_context.socket(zmq.SUB)
+            socket.set(zmq.RCVTIMEO, 60000)
+            subscriber = ZMQSubscriber(socket, topic)
+            socket.connect(ADDRESS)
+            return subscriber
 
+        self.hashblock = subscribe(b"hashblock")
+        self.hashtx = subscribe(b"hashtx")
+        self.rawblock = subscribe(b"rawblock")
+        self.rawtx = subscribe(b"rawtx")
+        self.hashds = subscribe(b"hashds")
+        self.rawds = subscribe(b"rawds")
+
+        self.subscribers = [self.hashblock, self.hashtx, self.rawblock,
+                            self.rawtx, self.hashds, self.rawds]
         self.extra_args = [
-            ["-zmqpub{}={}".format(sub.topic.decode(), ADDRESS) for sub in [
-                self.hashblock, self.hashtx, self.rawblock, self.rawtx, self.hashds, self.rawds]],
+            ["-zmqpub{}={}".format(sub.topic.decode(), ADDRESS) for sub in self.subscribers],
             [],
         ]
         self.add_nodes(self.num_nodes, self.extra_args)
@@ -85,10 +90,20 @@ class ZMQTest (BitcoinTestFramework):
             self.zmq_context.destroy(linger=None)
 
     def _zmq_test(self):
-        num_blocks = 5
+        # Fund the second wallet with mature coinbase outputs using an address
+        # from this regtest chain, without the upstream cached chain.
+        num_blocks = 105
+        # PUB/SUB establishes subscriptions asynchronously after node startup.
+        sleep(1)
+        # The initial genesis notification can arrive during startup. Only
+        # assert payloads for blocks and transactions produced by this test.
+        for subscriber in self.subscribers:
+            while subscriber.socket.poll(0):
+                subscriber.receive()
         self.log.info(
             "Generate {0} blocks (and {0} coinbase txes)".format(num_blocks))
-        genhashes = self.generate(self.nodes[0], num_blocks)
+        genhashes = self.generatetoaddress(
+            self.nodes[0], num_blocks, self.nodes[1].getnewaddress())
         self.sync_all()
 
         for x in range(num_blocks):
