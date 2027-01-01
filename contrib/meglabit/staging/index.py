@@ -42,6 +42,8 @@ def mark_synchronized(db, digest):
 
 
 class Index:
+    genesis = GENESIS
+
     def __init__(self, path):
         self.db = sqlite3.connect(path)
         self.db.executescript("""
@@ -86,8 +88,8 @@ class Index:
             mark_synchronized(db, digest)
 
     def sync(self, node):
-        if node.getblockhash(0) != GENESIS:
-            raise ValueError('regtest only')
+        if node.getblockhash(0) != self.genesis:
+            raise ValueError('wrong source chain')
         with self.db as db:
             height = node.getblockcount()
             goal = node.getblockhash(height)

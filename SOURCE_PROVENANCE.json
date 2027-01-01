@@ -159,6 +159,26 @@
       "sha256": "095ba54fdead6d81d6cc733aa6cebaaefd7c0c9490bf6579586510a3fc75ff06"
     },
     {
+      "path": "contrib/meglabit/staging/MAINNET_EXPLORER_PREFLIGHT.md",
+      "sha256": "1fc0d92763bb2406f4a85a3acac75e6262bff2cda65819fc6d1375408df05e26"
+    },
+    {
+      "path": "contrib/meglabit/staging/history.py",
+      "sha256": "f06cc61307c7cde87136eaa47b8909964d94d725ce8bc5c522d59c06d9618a0e"
+    },
+    {
+      "path": "contrib/meglabit/staging/index.py",
+      "sha256": "6771e758bcbd3b3800f2c14236f61c1cea9646d42c451dd9d673a23989ac781f"
+    },
+    {
+      "path": "contrib/meglabit/staging/mainnet_index.py",
+      "sha256": "e6f7b45280b9858e21cceeeb6df9c91fd2ddd1b7ccf52125e3486b28138a0bce"
+    },
+    {
+      "path": "contrib/meglabit/staging/test_mainnet_index.py",
+      "sha256": "f65ed2a576da627554d952f7f32b97a0c5fd5f65aae533e44516164796ffbdbb"
+    },
+    {
       "path": "contrib/meglabit/test_verify_source.py",
       "sha256": "ebbce6c5b9043a8273d7f863accc1634d33b837e8388a4dc13d95a8c67ad0ae4"
     },
