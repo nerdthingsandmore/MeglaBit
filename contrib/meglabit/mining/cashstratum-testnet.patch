@@ -1,0 +1,180 @@
+diff --git a/src/ckpool.c b/src/ckpool.c
+index d3f6f5c..f15d6bf 100644
+--- a/src/ckpool.c
++++ b/src/ckpool.c
+@@ -2547,13 +2547,9 @@ int main(int argc, char **argv)
+ #ifdef MEGB_PUBLIC_MAINNET
+     if (!ckpool.btcsolo || ckpool.proxy || ckpool.remote || ckpool.node || ckpool.poolfee != 0)
+         quit(1, "Public MEGB build requires solo mode, zero fee and no proxy/node/remote mode");
+-    {
+-        const char *genesis = getenv("MEGB_MAINNET_GENESIS");
+-        const char *commitment = getenv("MEGB_MAINNET_COMMITMENT");
+-        if (!genesis || strlen(genesis) != 64 || strspn(genesis, "0123456789abcdef") != 64 ||
+-            !commitment || strlen(commitment) != 64 || strspn(commitment, "0123456789abcdef") != 64)
+-            quit(1, "Public MEGB build requires the verified genesis and commitment receipt");
+-    }
++    if (!ckpool.btcaddress || !megb_public_worker_address(ckpool.btcaddress) ||
++        strpbrk(ckpool.btcaddress, "._"))
++        quit(1, "MEGB Testnet requires a complete testnet bootstrap address without a worker suffix");
+ #endif
+ 	if (!ckpool.btcaddress && !ckpool.btcsolo && !ckpool.proxy)
+ 		quit(0, "Non solo mining must have a bchaddress in config, aborting!");
+diff --git a/src/generator.c b/src/generator.c
+index ad74be4..5cb30c0 100644
+--- a/src/generator.c
++++ b/src/generator.c
+@@ -317,19 +317,11 @@ static bool verify_private_chain(connsock_t *cs)
+ 
+ #ifdef MEGB_PUBLIC_MAINNET
+     {
+-        const char *expected_genesis = getenv("MEGB_MAINNET_GENESIS");
+-        const char *expected_commitment = getenv("MEGB_MAINNET_COMMITMENT");
+         const char *prefix = yyjson_get_str(yyjson_obj_get(res_val, "cashaddr_prefix"));
+-        const char *commitment = yyjson_get_str(yyjson_obj_get(res_val, "chain_commitment_sha256"));
+         char genesis[68] = {0};
+-        if (strcmp(chain, "main") || !prefix || strcmp(prefix, "meglabit") ||
+-            !expected_genesis || strlen(expected_genesis) != 64 ||
+-            strspn(expected_genesis, "0123456789abcdef") != 64 ||
+-            !expected_commitment || strlen(expected_commitment) != 64 ||
+-            strspn(expected_commitment, "0123456789abcdef") != 64 ||
+-            !commitment || strcmp(commitment, expected_commitment) ||
+-            !get_blockhash(cs, 0, genesis) || strcmp(genesis, expected_genesis)) {
+-            LOGWARNING("Refusing backend with wrong MEGB mainnet identity");
++        if (strcmp(chain, MEGB_TESTNET_PREFIX) || !prefix || strcmp(prefix, MEGB_TESTNET_PREFIX) ||
++            !get_blockhash(cs, 0, genesis) || strcmp(genesis, MEGB_TESTNET_GENESIS)) {
++            LOGWARNING("Refusing backend with wrong MEGB testnet identity");
+             goto out_free;
+         }
+         matches = true;
+@@ -6425,7 +6417,7 @@ static void setup_servers(void)
+ 	/* This private build accepts only the MeglaBit regtest chain. Backends
+ 	 * still prove the chain and genesis independently before serving jobs. */
+ 	#ifdef MEGB_PUBLIC_MAINNET
+-    ckpool.cashaddr_prefix = strdup("meglabit");
++    ckpool.cashaddr_prefix = strdup(MEGB_TESTNET_PREFIX);
+ #else
+     ckpool.cashaddr_prefix = strdup("meglabitreg");
+ #endif
+diff --git a/src/libckpool.c b/src/libckpool.c
+index 73d7864..08a983d 100644
+--- a/src/libckpool.c
++++ b/src/libckpool.c
+@@ -2232,7 +2232,9 @@ bool bch_addr_is_cashaddr_shaped(const char *addr)
+ 	if (colon) {
+ 		size_t prefix_len = colon - addr;
+ 
+-		return (prefix_len == 8 && strncasecmp(addr, "meglabit", 8) == 0) ||
++		return (prefix_len == sizeof(MEGB_TESTNET_PREFIX)-1 &&
++                 strncasecmp(addr, MEGB_TESTNET_PREFIX, prefix_len) == 0) ||
++               (prefix_len == 8 && strncasecmp(addr, "meglabit", 8) == 0) ||
+ 		       (prefix_len == 11 && strncasecmp(addr, "meglabitreg", 11) == 0) ||
+ 		       (prefix_len == 11 && strncasecmp(addr, "bitcoincash", 11) == 0) ||
+ 		       (prefix_len == 7 && strncasecmp(addr, "bchtest", 7) == 0) ||
+@@ -3176,7 +3178,7 @@ void gen_hash(uchar *data, uchar *hash, int len)
+ 	sha256(hash1, 32, hash);
+ }
+ 
+-/* Public MEGB mining accepts only complete, payable mainnet CashAddr users.
++/* Testnet mining accepts only complete, payable testnet CashAddr users.
+  * Worker suffixes are routing labels, never a fallback payout instruction. */
+ bool megb_public_worker_address(const char *workername)
+ {
+@@ -3189,7 +3191,9 @@ bool megb_public_worker_address(const char *workername)
+     for (size_t i = 0; i < total; ++i)
+         if ((unsigned char)workername[i] < 32 || (unsigned char)workername[i] > 126) return false;
+     length = strcspn(workername, "._");
+-    if (length < 10 || length >= sizeof(address) || strncasecmp(workername, "meglabit:", 9)) return false;
++    const size_t prefix_len = sizeof(MEGB_TESTNET_PREFIX ":") - 1;
++    if (length <= prefix_len || length >= sizeof(address) ||
++        strncasecmp(workername, MEGB_TESTNET_PREFIX ":", prefix_len)) return false;
+     if (length < total) {
+         size_t label_len = total - length - 1;
+         if (!label_len || label_len > 32) return false;
+@@ -3200,5 +3204,5 @@ bool megb_public_worker_address(const char *workername)
+         }
+     }
+     memcpy(address, workername, length); address[length] = 0;
+-    return bch_classify_address(address, "meglabit", hash, &hash_len) != BCH_ADDR_INVALID;
++    return bch_classify_address(address, MEGB_TESTNET_PREFIX, hash, &hash_len) != BCH_ADDR_INVALID;
+ }
+diff --git a/src/libckpool.h b/src/libckpool.h
+index 3928556..f60f0d9 100644
+--- a/src/libckpool.h
++++ b/src/libckpool.h
+@@ -755,4 +755,7 @@ void gen_hash(uchar *data, uchar *hash, int len);
+ #endif /* LIBCKPOOL_H */
+ 
+ /* Strict public MEGB address/worker boundary; no RPC or fallback. */
++/* This overlay is installed only for the dedicated testnet build. */
++#define MEGB_TESTNET_PREFIX "meglabittest"
++#define MEGB_TESTNET_GENESIS "0fcb8de9538b6ed92fb5bc9c794b392e9d762b7d3753e7fa714fd17755f62a36"
+ bool megb_public_worker_address(const char *workername);
+diff --git a/src/stratifier.c b/src/stratifier.c
+index b6560bf..657d0d6 100644
+--- a/src/stratifier.c
++++ b/src/stratifier.c
+@@ -7455,7 +7455,8 @@ static bool looks_like_address(const char *username)
+ 	if (!len)
+ 		return false;
+ 
+-	if (!strncasecmp(username, "meglabit:", 9) ||
++	if (!strncasecmp(username, MEGB_TESTNET_PREFIX ":", sizeof(MEGB_TESTNET_PREFIX ":") - 1) ||
++        !strncasecmp(username, "meglabit:", 9) ||
+ 	    !strncasecmp(username, "meglabitreg:", 12) ||
+ 	    !strncasecmp(username, "bitcoincash:", 12) ||
+ 	    !strncasecmp(username, "bchtest:", 8) ||
+@@ -7850,7 +7851,7 @@ static bool parse_authorise(stratum_instance_t *client, yyjson_mut_val *params_v
+ 	pass = yyjson_mut_get_str(yyjson_mut_arr_get(params_val, 1));
+ #ifdef MEGB_PUBLIC_MAINNET
+     if (!megb_public_worker_address(buf)) {
+-        *err_doc = yyjson_string("Use a complete payable meglabit: address followed by an optional worker name");
++        *err_doc = yyjson_string("Use a complete payable meglabittest: address followed by an optional worker name");
+         goto out;
+     }
+ #else
+@@ -7873,7 +7874,7 @@ static bool parse_authorise(stratum_instance_t *client, yyjson_mut_val *params_v
+ 	}
+ #ifdef MEGB_PUBLIC_MAINNET
+     if (!ckpool.btcsolo || !user->btcaddress || user->pool_fallback) {
+-        *err_doc = yyjson_string("Public mainnet requires a miner-owned payout address");
++        *err_doc = yyjson_string("Testnet requires a miner-owned payout address");
+         goto out;
+     }
+ #endif
+diff --git a/test/megb_public.c b/test/megb_public.c
+index b16a3e8..c5435ca 100644
+--- a/test/megb_public.c
++++ b/test/megb_public.c
+@@ -6,14 +6,14 @@
+ #include <stdio.h>
+ int main(void) {
+     uint8_t hash[20] = {0}; char address[128], other[128], worker[256], script[35];
+-    assert(cashaddr_encode(address,sizeof(address),"meglabit",false,hash,20));
++    assert(cashaddr_encode(address,sizeof(address),MEGB_TESTNET_PREFIX,false,hash,20));
+     snprintf(worker,sizeof(worker),"%s.nano3s",address);
+     assert(megb_public_worker_address(address)); assert(megb_public_worker_address(worker));
+-    assert(bch_address_to_script(script,address,"meglabit")==25);
+-    assert(cashaddr_encode(other,sizeof(other),"meglabitreg",false,hash,20));
+-    assert(!megb_public_worker_address(other)); assert(!megb_public_worker_address(address+9));
++    assert(bch_address_to_script(script,address,MEGB_TESTNET_PREFIX)==25);
++    assert(cashaddr_encode(other,sizeof(other),"meglabit",false,hash,20));
++    assert(!megb_public_worker_address(other)); assert(!megb_public_worker_address(address+sizeof(MEGB_TESTNET_PREFIX ":")-1));
+     assert(!megb_public_worker_address("rig01")); assert(!megb_public_worker_address(NULL));
+-    assert(!megb_public_worker_address("")); assert(!megb_public_worker_address("meglabit:bad.worker"));
++    assert(!megb_public_worker_address("")); assert(!megb_public_worker_address("meglabittest:bad.worker"));
+     snprintf(worker,sizeof(worker),"%s.rig/../../escape",address); assert(!megb_public_worker_address(worker));
+     snprintf(worker,sizeof(worker),"%s.rig.back",address); assert(!megb_public_worker_address(worker));
+     snprintf(worker,sizeof(worker),"%s.",address); assert(!megb_public_worker_address(worker));
+diff --git a/test/socket_dir.sh b/test/socket_dir.sh
+index 0208f26..7328060 100755
+--- a/test/socket_dir.sh
++++ b/test/socket_dir.sh
+@@ -19,7 +19,7 @@ trap 'rm -rf "$tmp"' EXIT INT TERM
+ cat > "$tmp/test.conf" <<EOF
+ {
+ "btcd" : [ { "url" : "127.0.0.1:18443", "auth" : "user", "pass" : "pass" } ],
+-"bchaddress" : "meglabit:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq6zanlj86",
++"bchaddress" : "meglabittest:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqfv3wt3p9",
+ "poolfee" : 0,
+ "logdir" : "$tmp/logs"
+ }

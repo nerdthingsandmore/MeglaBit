@@ -99,6 +99,10 @@
       "sha256": "063c5380686461c314a2d519fafe1aad2189b3694f2dd693b960f37890fb2aa3"
     },
     {
+      "path": "contrib/meglabit/mining/cashstratum-testnet.patch",
+      "sha256": "69a70598de2aeaada7ba7aa12cb7cd948ce48b07281fba78d93213c3144c66de"
+    },
+    {
       "path": "contrib/meglabit/mining/gateway-source.json",
       "sha256": "37a99d8faf7471ec4e0a292ec724091e704d728f91b63e30e9fa5390c9841dce"
     },
