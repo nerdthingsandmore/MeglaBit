@@ -7,5 +7,6 @@
   "scope": "Candidate address-based solo gateway; no production profile or operational configuration included",
   "stratum_v1": true,
   "stratum_v2": false,
-  "mainnet_live": false
+  "mainnet_live": false,
+  "testnet_overlay_sha256": "69a70598de2aeaada7ba7aa12cb7cd948ce48b07281fba78d93213c3144c66de"
 }

@@ -31,4 +31,16 @@ cli=(../meglabit-build/src/meglabit-cli -meglabit-testnet
 
 Wait for a peer connection before requesting the template. Compare block zero with the candidate genesis and verify that the first template uses the testnet work bits. Stop each daemon using its own data directory and RPC port. The built-in seed list is empty at preflight.
 
-Public rollout requires assigned seeds, outside tests of network separation and recovery, and a testnet Stratum gateway that checks chain identity and only accepts complete testnet payout addresses. The existing production gateway checks mainnet identity. A rental session requires the confirmed network, cost and window.
+## Testnet Stratum gateway
+
+Build the gateway from the pinned CashStratum checkout using the dedicated overlay. The testnet binary pins the candidate genesis, accepts complete `meglabittest:` worker addresses, and requires solo mode with zero fee.
+
+```sh
+python3 -IB contrib/meglabit/mining/build_gateway.py \
+  --source-checkout /path/to/pinned/cashstratum \
+  --work ../meglabit-testnet-gateway --testnet
+```
+
+Use an explicit, unused loopback listen port for preflight. Use a separate testnet node with private RPC, a restricted mining identity and a testnet bootstrap address from a disposable wallet. The gateway integration exercise verifies correct and wrong-network backends, wallet RPC denial and templates that pay the worker address. It requires the candidate node build, the built testnet gateway, and a copy of the public mainnet proof to boot a disposable negative-test node inside the loopback namespace. See `contrib/meglabit/mining/testnet_gateway.py --help` for inputs.
+
+Public rollout requires assigned seeds, outside tests of network separation and recovery, and a scheduled test window. The production gateway remains a separate build. A rental session requires the confirmed network, cost and window.

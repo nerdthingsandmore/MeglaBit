@@ -92,7 +92,7 @@
     },
     {
       "path": "contrib/meglabit/mining/build_gateway.py",
-      "sha256": "1a14f8eb2fc86156f8cd31fbbb9d3aa9922cabc5434ba3582873e64e82a7ab5b"
+      "sha256": "33a4f8aaabb56d1cb26d260dbb8ba093e62c110536bab7d848c5421b03c27ba8"
     },
     {
       "path": "contrib/meglabit/mining/cashstratum-mainnet.patch",
@@ -100,15 +100,19 @@
     },
     {
       "path": "contrib/meglabit/mining/gateway-source.json",
-      "sha256": "ac021f51519abf5f1615062c67f4f1644ba4235834daf68e9b025e00e8b02307"
+      "sha256": "37a99d8faf7471ec4e0a292ec724091e704d728f91b63e30e9fa5390c9841dce"
     },
     {
       "path": "contrib/meglabit/mining/mainnet_gateway.py",
       "sha256": "9fed7a6d7d5fe3541fc9ee87cd4324db8968677c2abc34de23bf3cd402647299"
     },
     {
+      "path": "contrib/meglabit/mining/testnet_gateway.py",
+      "sha256": "a8addbbb423e46be62a78dc916f9bbee3e0dd79f854ae1fa58bbf10dfb8be2e0"
+    },
+    {
       "path": "contrib/meglabit/public-testing/TESTNET_PREFLIGHT.md",
-      "sha256": "e21e3185b1663d5a6729d8ecb2d317fc318ee4d8b36d1dfe4d46a66079557310"
+      "sha256": "8e44d07ce394b7ec6a92b5208ee5bce78b2a5f2e19cc042664391f2b84a6a638"
     },
     {
       "path": "contrib/meglabit/public-testing/ZEROMQ.md",
