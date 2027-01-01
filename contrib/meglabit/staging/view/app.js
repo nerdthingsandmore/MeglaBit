@@ -32,9 +32,9 @@ const summary = pairs => '<div class="summary">'+pairs.map(([label,val])=>'<div>
 function validateAddress(raw) {
     if(raw!==raw.toLowerCase() && raw!==raw.toUpperCase()) throw fail(400,'Use a single letter case throughout the address.');
     const s=raw.toLowerCase();
-    if(!s.startsWith('meglabitreg:')) throw fail(400,'This explorer accepts only addresses beginning with meglabitreg:.');
+    if(!s.startsWith(NETWORK.prefix+':')) throw fail(400,'This explorer accepts only addresses beginning with '+NETWORK.prefix+':.');
     const payload=s.split(':')[1], chars='qpzry9x8gf2tvdw0s3jn54khce6mua7l';
-    if(!/^meglabitreg:[a-z0-9]+$/.test(s) || ![42,61].includes(payload.length)) throw fail(400);
+    if(!/^[a-z0-9]+$/.test(s.slice(NETWORK.prefix.length+1)) || ![42,61].includes(payload.length)) throw fail(400);
     // CashAddr checksum and supported script kinds, matching the index's address decoder.
     const data=Array.from(payload,c=>chars.indexOf(c));
     const version=(data[0]<<3)|(data[1]>>2);
@@ -42,7 +42,7 @@ function validateAddress(raw) {
        (data[data.length-9] & (data.length===42?3:1))) throw fail(400);
     let c=1n;
     const generators=[0x98f2bc8e61n,0x79b76d99e2n,0xf33e5fb3c4n,0xae2eabe2a8n,0x1e4f43e470n];
-    for(const n of [...Array.from('meglabitreg',c=>c.charCodeAt(0)&31),0,...data]){
+    for(const n of [...Array.from(NETWORK.prefix,c=>c.charCodeAt(0)&31),0,...data]){
         const top=c>>35n;
         c=((c&0x7ffffffffn)<<5n)^BigInt(n);
         generators.forEach((g,i)=>{if(top & (1n<<BigInt(i))) c^=g;});
@@ -151,7 +151,7 @@ function io(part,input) {
 function transaction(t,page,tip) {
     if(page>1 && (t.status!=='confirmed' || (!t.inputs.items.length && !t.outputs.items.length))) throw fail(404);
     let title='<div class="detail">'+back+'<h2>Transaction'+badge(t.status==='confirmed'?'Confirmed':t.status==='orphaned'?'Orphaned':'Unconfirmed',t.status==='confirmed'?'':'warn')+'</h2>'+codeId(t.txid);
-    if(t.status!=='confirmed') return title+'<p class="explain">'+(t.status==='orphaned'?'A competing block displaced this transaction. Its outputs are no longer part of the indexed balance.':'This transaction is in the test mempool. It has no confirmations yet.')+'</p></div>';
+    if(t.status!=='confirmed') return title+'<p class="explain">'+(t.status==='orphaned'?'A competing block displaced this transaction. Its outputs are no longer part of the indexed balance.':'This transaction is in the mempool. It has no confirmations yet.')+'</p></div>';
     return title+summary([['Block',blockLink(t.height)],['Confirmations',t.confirmations],['Total output',money(t.total_atomic)],['Fee',t.coinbase?'Coinbase':money(t.fee_atomic)]])+
       (t.coinbase?'<p class="explain">The first transaction in this block records its mining reward. Genesis has no reward.</p>':'')+
       '</div>'+(t.coinbase?'':io(t.inputs,true))+io(t.outputs,false)+tail(pager('tx/'+t.txid,page,t.inputs.next_offset??t.outputs.next_offset,tip));
@@ -174,7 +174,7 @@ function parseRoute(){
 }
 function errors(error,firstPage){
     const msg={
-        400:['Check your search','Enter a block height, a full 64-character hash or an address beginning with meglabitreg:.'],
+        400:['Check your search','Enter a block height, a full 64-character hash or an address beginning with '+NETWORK.prefix+':.'],
         404:['No match in this history','Check the network and identifier, or browse the most recent blocks.'],
         409:['The chain changed','Return to the first page for the latest results.'],
         429:['Too many requests','Wait a moment before trying again.'],
@@ -184,7 +184,8 @@ function errors(error,firstPage){
     return '<div class="error"><h2>'+title+'</h2><p class="explain">'+esc(error.status===400&&error.message?error.message:note)+'</p>'+(error.status===409 && firstPage?firstPage:back)+'</div>';
 }
 function about(){
-    return '<div class="detail">'+back+'<h2>About this explorer</h2><p class="explain">These records belong to the private MeglaBit test chain. Test funds have no monetary value.</p><h3>Read a block</h3><p class="explain">Height counts from the genesis block at zero. The newest block has one confirmation. Select any block to inspect its transactions.</p><p class="explain">Each layer in the block diagram represents one transaction, up to five layers. Gold marks the latest indexed block.</p><h3>Follow a payment</h3><p class="explain">An input spends a previous output. Select a linked transaction ID to follow it. Amounts show all eight decimal places. Transaction totals include change.</p><h3>Check an address</h3><p class="explain">History groups outputs by locking script. An address is shown in its standard regtest form. This explorer does not create payment requests or accept private keys.</p></div>';
+    const scope=NETWORK.mainnet?'This read-only view shows confirmed MeglaBit mainnet history.':'These records belong to the private MeglaBit test chain. Test funds have no monetary value.';
+    return '<div class="detail">'+back+'<h2>About this explorer</h2><p class="explain">'+scope+'</p><h3>Read a block</h3><p class="explain">Height counts from the genesis block at zero. The newest block has one confirmation. Select any block to inspect its transactions.</p><p class="explain">Each layer in the block diagram represents one transaction, up to five layers. Gold marks the latest indexed block.</p><h3>Follow a payment</h3><p class="explain">An input spends a previous output. Select a linked transaction ID to follow it. Amounts show all eight decimal places. Transaction totals include change.</p><h3>Check an address</h3><p class="explain">History groups outputs by locking script. The unspent balance can include immature mining rewards.</p></div>';
 }
 
 
@@ -197,7 +198,7 @@ async function draw(refresh=false){
     try {
         const tip=await query('/v1/tip');
         if(turn!==sequence) return;
-        if(!tip.ready || !hex.test(tip.hash) || tip.hash!==tip.indexed_hash) throw fail(503);
+        if(!tip.ready || tip.network!==NETWORK.prefix || !hex.test(tip.hash) || tip.hash!==tip.indexed_hash) throw fail(503);
         if(activeTip && activeTip!==tip.hash){
             // Never pair a new header with details left on screen from the old chain.
             update(content,'<p class="explain">Updating the indexed history…</p>');
@@ -212,9 +213,9 @@ async function draw(refresh=false){
         if(turn!==sequence) return;
         healthy=true;
         recent=blocks.items;
-        update(el('sync'),'Indexed through <strong>block #'+esc(tip.indexed_height)+'</strong> · Test funds only');
+        update(el('sync'),'Indexed through <strong>block #'+esc(tip.indexed_height)+'</strong> · '+esc(NETWORK.label));
         el('when').textContent=(ARCHIVE?'Snapshot':'Observed')+' · '+dateText(tip.observed)+' · '+stamp(tip.observed).slice(11,16)+' UTC';
-        el('foot').textContent=ARCHIVE?'Offline copy · Private regtest':'Local read-only view · Private regtest';
+        el('foot').textContent=ARCHIVE?'Offline copy · '+NETWORK.name:'Read-only view · '+NETWORK.name;
         const sample=transactions.items.find(t=>!t.coinbase);
         const example=sample?await query('/v1/transactions/'+sample.txid,0,tip):null;
         if(turn!==sequence) return;
@@ -260,8 +261,8 @@ async function draw(refresh=false){
         if(!healthy || !err.status || err.status>=500 || err.status===409){
             el('chain').replaceChildren();
             el('examples').replaceChildren();
-            update(el('sync'),'Waiting for a current index · Test funds only');
-            el('when').textContent='Private regtest';
+            update(el('sync'),'Waiting for a current index · '+esc(NETWORK.label));
+            el('when').textContent=NETWORK.name;
         }else if(recent?.length){
             renderChain(recent,recent[0].height,null);
         }

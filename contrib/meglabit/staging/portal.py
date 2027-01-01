@@ -10,7 +10,7 @@ import sys
 from threading import Lock
 import time
 
-from history import GENESIS, Observation, _read_at, address_for, cashaddr, read
+from history import GENESIS, MAINNET, REGTEST, Observation, _read_at, address_for, cashaddr, read
 
 VIEW = Path(__file__).with_name('view')
 PAGE = 10
@@ -20,10 +20,17 @@ def json_bytes(value):
     return json.dumps(value, separators=(',', ':'), ensure_ascii=True, allow_nan=False).encode()
 
 
-def markup(data=None):
+def markup(data=None, *, network=REGTEST):
+    if network not in (REGTEST, MAINNET) or (network == MAINNET and data is not None):
+        raise ValueError('Unsupported explorer view')
+    mainnet = network == MAINNET
+    name = 'MeglaBit mainnet' if mainnet else 'Private regtest'
+    context = dict(prefix=network.prefix, name=name,
+                   label='Mainnet' if mainnet else 'Test funds only', mainnet=mainnet)
     css = (VIEW/'screen.css').read_text()
     js = (VIEW/'app.js').read_text()
-    script = 'const ARCHIVE=' + json_bytes(data).decode().replace('<', r'\u003c') + ';\n' + js
+    script = ('const ARCHIVE=' + json_bytes(data).decode().replace('<', r'\u003c') + ';\n'
+              + 'const NETWORK=' + json_bytes(context).decode() + ';\n' + js)
     picture = 'data:image/webp;base64,' + b64encode((VIEW/'coin.webp').read_bytes()).decode()
 
     def pin(text):
@@ -33,7 +40,8 @@ def markup(data=None):
     policy = (f"default-src 'none'; img-src data:; script-src {pin(script)}; style-src {pin(css)}; "
               f"connect-src {connect}; form-action 'none'; base-uri 'none'; object-src 'none'")
     raw = (VIEW/'screen.html').read_text()
-    for tag, value in (('POLICY', policy), ('CSS', css), ('COIN', picture), ('SCRIPT', script)):
+    for tag, value in (('POLICY', policy), ('CSS', css), ('COIN', picture), ('SCRIPT', script),
+                       ('NETWORK_NAME', name), ('NETWORK_LABEL', context['label'])):
         assert raw.count('%%'+tag+'%%') == 1
         raw = raw.replace('%%'+tag+'%%', value)
     return raw.encode(), policy
@@ -122,11 +130,12 @@ class Quota:
 
 class Portal(HTTPServer):
     """Transient integration fixture. Bind exclusively to the IPv4 loopback interface."""
-    def __init__(self, path, observe, quota=None, *, port=0):
+    def __init__(self, path, observe, quota=None, *, port=0, network=REGTEST):
         self.path = path
         self.observe = observe
+        self.network = network
         self.quota = quota or Quota()
-        self.body, self.policy = markup()
+        self.body, self.policy = markup(network=network)
         super().__init__(('127.0.0.1', port), Handler)
 
 
@@ -155,7 +164,7 @@ class Handler(BaseHTTPRequestHandler):
             state = self.server.observe()
         except (OSError, ValueError, RuntimeError):
             state = None
-        return self.output(*read(self.server.path, state, self.path))
+        return self.output(*read(self.server.path, state, self.path, network=self.server.network))
 
     do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = do_GET
 

@@ -12,7 +12,7 @@
 <header>
   <div class="wrap top">
     <a href="#blocks" class="brand" aria-label="MeglaBit explorer home"><img src="%%COIN%%" width="40" height="40" alt="">MeglaBit</a>
-    <span class="network">Private regtest</span>
+    <span class="network">%%NETWORK_NAME%%</span>
     <span id="when"></span>
   </div>
 </header>
@@ -24,7 +24,7 @@
         <div class="lookup">
           <form role="search" id="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
-            <input id="term" name="term" aria-label="Block height, block hash, transaction ID or test address" placeholder="Height, block hash, transaction ID or address" type="search" required autocomplete="off" spellcheck="false" maxlength="140">
+            <input id="term" name="term" aria-label="Block height, block hash, transaction ID or address" placeholder="Height, block hash, transaction ID or address" type="search" required autocomplete="off" spellcheck="false" maxlength="140">
             <button>Search</button>
           </form>
           <div class="examples" id="examples"></div>
@@ -35,11 +35,11 @@
   </div>
   <div class="wrap">
     <section class="sheet" id="content" aria-label="Explorer results" tabindex="-1" aria-live="polite">
-       <noscript>Enable JavaScript to browse this private test history.</noscript>
+       <noscript>Enable JavaScript to browse this indexed history.</noscript>
     </section>
   </div>
 </main>
-<footer class="wrap"><strong>Test funds only</strong><span id="foot"></span><a href="#about">How to read this data</a></footer>
+<footer class="wrap"><strong>%%NETWORK_LABEL%%</strong><span id="foot"></span><a href="#about">How to read this data</a></footer>
 <script>%%SCRIPT%%</script>
 </body>
 </html>

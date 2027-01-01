@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from tempfile import NamedTemporaryFile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -79,16 +80,33 @@ def update(path, node):
     return observation
 
 
+def publish_observation(path, state):
+    record = dict(genesis=state.genesis, height=state.height, tip=state.tip, observed=state.observed)
+    with NamedTemporaryFile(mode='w', dir=path.parent, prefix='.observation-', delete=False) as stream:
+        pending = Path(stream.name)
+        try:
+            json.dump(record,stream)
+            stream.write('\n')
+            stream.flush()
+            pending.chmod(0o644)
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rpc-port',type=int,default=19332)
     parser.add_argument('--rpc-auth-file',type=Path,required=True)
     parser.add_argument('--index',type=Path,required=True)
+    parser.add_argument('--observation-output',type=Path)
     parser.add_argument('--query',action='append',default=[])
     args = parser.parse_args()
     try:
         node = LocalReader(args.rpc_port,args.rpc_auth_file)
         state = update(args.index,node)
+        if args.observation_output:
+            publish_observation(args.observation_output,state)
         output = {'network':MAINNET.prefix,'genesis':state.genesis,'height':state.height,
                   'tip':state.tip,'observed':state.observed,'queries':{}}
         for route in args.query:
